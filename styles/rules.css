@@ -1,0 +1,103 @@
+.dialog-scroll {
+    margin: 5px;
+    padding: 5px;
+    width: 360px;
+    height: 250px;
+    overflow: auto;
+    text-align: justify;
+}
+
+
+.spell-message {
+    font-weight: 700;
+
+    background: rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--color-border-light-2);
+    border-radius: 3px;
+    box-shadow: 0 0 2px #fff inset;
+    word-break: break-all;
+}
+
+.spell-message li img {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    margin-right: 3px;
+}
+
+.spell-message ul {
+    list-style-type: none;
+    padding: 0 0 0 0.2em;
+}
+
+.dismiss-spell-item, sustain-spell-item {
+    display: flex;
+}
+
+.spell-message-item {
+    padding: 0 0 1em 0;
+}
+
+.spell-message-item-sub {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.message-metadata {
+    a.message-ping {
+        margin-right: 2px;
+    }
+}
+
+#effects-panel .effect-item > .icon .value-dc {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    max-width: calc(100% + 2px);
+    padding: 0px 2px;
+    color: var(--text-light);
+    background-color: rgba(0, 0, 0, 0.75);
+    font-size: var(--font-size-11);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.failed-flat-check, .failed-flat-check [data-visibility="gm"],
+.failed-flat-check button,
+.failed-flat-check .content-link,
+.partial-flat-check, .failed-flat-check [data-visibility="gm"],
+.partial-flat-check button,
+.partial-flat-check .content-link {
+    background: linear-gradient(rgb(218 216 204 / 50%) 0 0);
+}
+
+.failed-flat-check .flat-check-hint {
+    color: #790707;
+}
+
+.partial-flat-check .partial-check-hint {
+    color: #955353;
+}
+
+.pd5 {
+    padding-top: 5px;
+}
+
+.roll-min-damage, .roll-max-damage {
+    font-family: "Font Awesome 6 Pro";
+    flex: 1;
+}
+
+.muertes-automations-settings-menu {
+    .form-group {
+        .form-fields {
+            display: flex;
+            justify-content: space-between;
+        }
+        p {
+            color: gray;
+        }
+    }
+}

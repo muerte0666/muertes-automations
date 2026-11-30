@@ -1,0 +1,56 @@
+## 14.0.6
+
+- Distribution packaging: Foundry v14 only; public GitHub release delivery.
+- Runtime files unchanged from 14.0.5.
+
+# Changelog
+
+## 14.0.5 — 2026-11-01
+
+- Remove the $10 discount pill and referral link from Home.
+- Apply Taunt's existing effect to every selected actor, retaining per-target range checks and existing world rule edits.
+- Add Collect Spirit Remnant with prerequisite confirmation, source level and one removable record per remnant.
+- Add Hampering Stance with a 5-foot enemy aura, preferring a native system stance when available. The fallback marks difficult terrain; movement cost remains manual. End the managed stance on encounter deletion, unconsciousness or another stance.
+- Enforce Eternal Legend's chosen clumsy, drained or enfeebled reduction on condition creation and increases: block value 1 and reduce higher values by 1. Existing choices work without reselection. Success upgrades remain native or manual.
+- Fix the build's relocated Eternal Legend macro source path.
+
+## 14.0.4 — 2026-10-20
+
+- Replace the Godling’s direct Cry action with Designate Hierophant / Set Domain.
+- Grant the selected domain spell to the targeted hierophant. Destruction automatically grants Cry of Destruction; other domains offer an initial focus-spell picker.
+- Use the hierophant’s spellcasting/class DC and level, while spending the source Godling’s Focus Point through an active GM.
+- Clean up replaced grants, migrate obsolete direct Cry actions, validate requesting ownership and serialize shared-pool spending.
+- Add designation, domain, reassignment, migration, cross-owner casting and concurrent-focus tests.
+
+
+## 14.0.3 — 2026-10-20
+
+- Grant campaign ability actions from their matching source feats or Radiance, with individual library toggles.
+- Add Focus/DC-aware Cry of Destruction, celestial light and fear aura, targeted Bless Ally, configurable Castle AC aura, and Shelter effects with resource/recharge checks.
+- Adapt the supplied Eternal Legend choice macro to the owning character action.
+- Document remaining manual mechanics and add focused grant, targeting and resource tests.
+
+## 14.0.2 — 2026-10-20
+
+- Keep splash icons only on the four bottom creator pills.
+- Shorten the splash system badge to PF2e.
+- Reduce the splash title to 20px and card headings to 16px.
+
+## 14.0.1 — 2026-10-20
+
+- Replace the separate source registries with one 593-group automation library, saved schema and dispatcher.
+- Convert the 40 retained feature files into ordinary editable handler rules; move Frightened into the same library.
+- Replace both original editors with one searchable Automations manager, with common enable/edit/import/export controls.
+- Migrate existing disabled choices, custom rules and edits without overwriting them; changes refresh all clients immediately.
+- Match Troops' outlined orange creator pills, blue hover treatment and action buttons; restore the matching link icons and add section/control icons.
+- Remove the legacy registry/editor code and templates from the runtime release; preserve the shared effect and reroll utilities.
+- Verify unified execution order, predicates, state changes, handler bindings, migration and local visual rendering.
+
+## 14.0.0 — 2026-10-20
+
+- Combine the supplied Assistant and Automations sources in one PF2e module.
+- Assign shared features to one provider; eagerly initialize unique Assistant features.
+- Rebase settings, flags, sockets, templates, translations and compendium references to the Muerte namespace.
+- Add Home, startup preferences, world conflict handling and the Muerte action macro.
+- Guard turn condition changes with active-GM authority; retain bundled licenses and release provenance.
+- Initial preview; live multiplayer, reroll, effect timing and full feature parity tests remain required.

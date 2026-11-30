@@ -1,0 +1,2647 @@
+[
+  {
+    "path": "../data/actions/bon-mot.ts",
+    "labels": [
+      "Actions",
+      "Bon Mot"
+    ],
+    "owner": "unified",
+    "rule": "BDehZxMxmnYUKlQQ",
+    "ruleName": "Bon Mot"
+  },
+  {
+    "path": "../data/actions/demoralize.ts",
+    "labels": [
+      "Actions",
+      "Demoralize"
+    ],
+    "owner": "unified",
+    "rule": "U9Q2FaTPFzYadYRh",
+    "ruleName": "Demoralize"
+  },
+  {
+    "path": "../data/actions/disarm.ts",
+    "labels": [
+      "Actions",
+      "Disarm"
+    ],
+    "owner": "unified",
+    "rule": "lsJtAJeJbckpzaXK",
+    "ruleName": "Disarm"
+  },
+  {
+    "path": "../data/actions/drop-prone.ts",
+    "labels": [
+      "Actions",
+      "Drop Prone"
+    ],
+    "owner": "unified",
+    "rule": "rCdEPJakwigU4Fr7",
+    "ruleName": "Drop Prone"
+  },
+  {
+    "path": "../data/actions/feint.ts",
+    "labels": [
+      "Actions",
+      "Feint"
+    ],
+    "owner": "unified",
+    "rule": "exAxS6uZWbUuQbKK",
+    "ruleName": "Feint"
+  },
+  {
+    "path": "../data/actions/grapple.ts",
+    "labels": [
+      "Actions",
+      "Grapple"
+    ],
+    "owner": "unified",
+    "rule": "mNaC4TAAXt4hZ9d3",
+    "ruleName": "Grapple"
+  },
+  {
+    "path": "../data/actions/kip-up.ts",
+    "labels": [
+      "Actions",
+      "Kip Up"
+    ],
+    "owner": "unified",
+    "rule": "GxbD7KM7tVxvXTRh",
+    "ruleName": "Kip Up"
+  },
+  {
+    "path": "../data/actions/stand.ts",
+    "labels": [
+      "Actions",
+      "Stand"
+    ],
+    "owner": "unified",
+    "rule": "2vSmocaSPiQWtQRc",
+    "ruleName": "Stand"
+  },
+  {
+    "path": "../data/actions/trip.ts",
+    "labels": [
+      "Actions",
+      "Trip"
+    ],
+    "owner": "unified",
+    "rule": "T6q5MRSso9mN4QW3",
+    "ruleName": "Trip"
+  },
+  {
+    "path": "../data/class-features/champion/champions-reaction.ts",
+    "labels": [
+      "Class Features",
+      "Champion",
+      "Champion's Reaction"
+    ],
+    "owner": "unified",
+    "rule": "c8e1d0f157a36992",
+    "ruleName": "Champion's Reaction"
+  },
+  {
+    "path": "../data/class-features/monk/stunning-blows.ts",
+    "labels": [
+      "Class Features",
+      "Monk",
+      "Stunning Blows"
+    ],
+    "owner": "unified",
+    "rule": "dVgcStzvtPqhozbA",
+    "ruleName": "Stunning Blows"
+  },
+  {
+    "path": "../data/class-features/rogue/debilitating-strike.ts",
+    "labels": [
+      "Class Features",
+      "Rogue",
+      "Debilitating Strike"
+    ],
+    "owner": "unified",
+    "rule": "DaQcS2bQlAE3Co5p",
+    "ruleName": "Debilitating Strike"
+  },
+  {
+    "path": "../data/class-features/swashbuckler/panache.ts",
+    "labels": [
+      "Class Features",
+      "Swashbuckler",
+      "Panache"
+    ],
+    "owner": "unified",
+    "rule": "wmvqDMawtx5dcYHd",
+    "ruleName": "Panache"
+  },
+  {
+    "path": "../data/conditions/frightened.ts",
+    "labels": [
+      "Conditions",
+      "Frightened"
+    ],
+    "owner": "unified",
+    "rule": "mauFrightened001",
+    "ruleName": "Frightened"
+  },
+  {
+    "path": "../data/critical-specializations/axe.ts",
+    "labels": [
+      "Critical Specializations",
+      "Axe"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/bow.ts",
+    "labels": [
+      "Critical Specializations",
+      "Bow"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/brawling.ts",
+    "labels": [
+      "Critical Specializations",
+      "Brawling"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/crossbow.ts",
+    "labels": [
+      "Critical Specializations",
+      "Crossbow"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/firearm.ts",
+    "labels": [
+      "Critical Specializations",
+      "Firearm"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/flail.ts",
+    "labels": [
+      "Critical Specializations",
+      "Flail"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/hammer.ts",
+    "labels": [
+      "Critical Specializations",
+      "Hammer"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/sling.ts",
+    "labels": [
+      "Critical Specializations",
+      "Sling"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/spear.ts",
+    "labels": [
+      "Critical Specializations",
+      "Spear"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/critical-specializations/sword.ts",
+    "labels": [
+      "Critical Specializations",
+      "Sword"
+    ],
+    "owner": "unified",
+    "rule": "uYv7S8tdeXXpmd8a",
+    "ruleName": "Critical Specialization"
+  },
+  {
+    "path": "../data/feats/accelerating-touch.ts",
+    "labels": [
+      "Feats",
+      "Accelerating Touch"
+    ],
+    "owner": "unified",
+    "rule": "wy7VJQszChc6AJp5",
+    "ruleName": "Accelerating Touch"
+  },
+  {
+    "path": "../data/feats/aura-of-courages.ts",
+    "labels": [
+      "Feats",
+      "Aura of Courage"
+    ],
+    "owner": "unified",
+    "rule": "MRqI1XauFriOOyQO",
+    "ruleName": "Aura of Courage"
+  },
+  {
+    "path": "../data/feats/crushing-grab.ts",
+    "labels": [
+      "Feats",
+      "Crushing Grab"
+    ],
+    "owner": "unified",
+    "rule": "1ae082593c1df7b1",
+    "ruleName": "Crushing Grab"
+  },
+  {
+    "path": "../data/feats/terrified-retreat.ts",
+    "labels": [
+      "Feats",
+      "Terrified Retreat"
+    ],
+    "owner": "unified",
+    "rule": "9959d9294b986033",
+    "ruleName": "Terrified Retreat"
+  },
+  {
+    "path": "../data/feats/tumble-behind.ts",
+    "labels": [
+      "Feats",
+      "Tumble Behind"
+    ],
+    "owner": "unified",
+    "rule": "QGDwAgRWiGy3UyEu",
+    "ruleName": "Tumble Behind"
+  },
+  {
+    "path": "../data/items/consumables/ablative-armor-plating.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ablative Armor Plating"
+    ],
+    "owner": "unified",
+    "rule": "wdPJrc2D6Npg6RfX",
+    "ruleName": "Ablative Armor Plating"
+  },
+  {
+    "path": "../data/items/consumables/alloy-orb.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Alloy Orb"
+    ],
+    "owner": "unified",
+    "rule": "hmb6vFXiNl28nlZ4",
+    "ruleName": "Alloy Orb"
+  },
+  {
+    "path": "../data/items/consumables/amphisbaena-spittle.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Amphisbaena Spittle"
+    ],
+    "owner": "unified",
+    "rule": "3sFti5KlBmcJzcPm",
+    "ruleName": "Amphisbaena Spittle"
+  },
+  {
+    "path": "../data/items/consumables/antidote.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Antidote"
+    ],
+    "owner": "unified",
+    "rule": "xDSaoArF3RRriyJg",
+    "ruleName": "Antidote"
+  },
+  {
+    "path": "../data/items/consumables/antifungal-salve.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Antifungal Salve"
+    ],
+    "owner": "unified",
+    "rule": "YQggQB82mfH239N5",
+    "ruleName": "Antifungal Salve"
+  },
+  {
+    "path": "../data/items/consumables/antiplague.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Antiplague"
+    ],
+    "owner": "unified",
+    "rule": "7D2kESP2jle9xaZn",
+    "ruleName": "Antiplague"
+  },
+  {
+    "path": "../data/items/consumables/applereed-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Applereed Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "hmyY335AmUcYkRsA",
+    "ruleName": "Applereed Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/apricot-of-bestial-might.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Apricot of Bestial Might"
+    ],
+    "owner": "unified",
+    "rule": "RhqQDH7wujqWwJrz",
+    "ruleName": "Apricot of Bestial Might"
+  },
+  {
+    "path": "../data/items/consumables/arbor-wine.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Arbor Wine"
+    ],
+    "owner": "unified",
+    "rule": "dbf77e35c3959649",
+    "ruleName": "Arbor Wine"
+  },
+  {
+    "path": "../data/items/consumables/aromatic-ammunition.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Aromatic Ammunition"
+    ],
+    "owner": "unified",
+    "rule": "GwpCkD9FeYB9bWXK",
+    "ruleName": "Aromatic Ammunition"
+  },
+  {
+    "path": "../data/items/consumables/ascendant-dragon-spirit.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ascendant Dragon Spirit"
+    ],
+    "owner": "unified",
+    "rule": "MQKTbvNofs4cVU4K",
+    "ruleName": "Ascendant Dragon Spirit"
+  },
+  {
+    "path": "../data/items/consumables/auric-noodles.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Auric Noodles"
+    ],
+    "owner": "unified",
+    "rule": "xaJYqiHpNiR6TqTP",
+    "ruleName": "Auric Noodles"
+  },
+  {
+    "path": "../data/items/consumables/bendy-arm-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bendy-Arm Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "BlhDi95AY6gvCHlz",
+    "ruleName": "Choker Arm Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/bestial-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bestial Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "T84wzAqFvbhhr84g",
+    "ruleName": "Bestial Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/blight-breath.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Blight Breath"
+    ],
+    "owner": "unified",
+    "rule": "SngfKv5z3BAJRdQ4",
+    "ruleName": "Blight Breath"
+  },
+  {
+    "path": "../data/items/consumables/blood-booster.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Blood Booster"
+    ],
+    "owner": "unified",
+    "rule": "RVsxuvJ8rX2Hrczy",
+    "ruleName": "Blood Booster"
+  },
+  {
+    "path": "../data/items/consumables/bloodhound-mask.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bloodhound Mask"
+    ],
+    "owner": "unified",
+    "rule": "yf2f5CFWtYS9Bjww",
+    "ruleName": "Bloodhound Mask"
+  },
+  {
+    "path": "../data/items/consumables/bombers-eye-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bomber's Eye Elixir"
+    ],
+    "owner": "unified",
+    "rule": "wBaHVA2aaoZFaGdz",
+    "ruleName": "Bomber's Eye"
+  },
+  {
+    "path": "../data/items/consumables/bottled-lightning.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bottled Lightning"
+    ],
+    "owner": "unified",
+    "rule": "1bf7bcf3ddbeb32b",
+    "ruleName": "Bottled Lightning"
+  },
+  {
+    "path": "../data/items/consumables/bottled-omen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bottled Omen"
+    ],
+    "owner": "unified",
+    "rule": "2jb59lhinQuQoiJ5",
+    "ruleName": "Bottled Omen"
+  },
+  {
+    "path": "../data/items/consumables/boulderhead-bock.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Boulderhead Bock"
+    ],
+    "owner": "unified",
+    "rule": "ZKD5BqkElXY9FzGi",
+    "ruleName": "Boulderhead Bock"
+  },
+  {
+    "path": "../data/items/consumables/bravos-brew.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bravo's Brew"
+    ],
+    "owner": "unified",
+    "rule": "rplCblpoDlnABhWo",
+    "ruleName": "Bravo's Brew"
+  },
+  {
+    "path": "../data/items/consumables/brewers-regret.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Brewer's Regret"
+    ],
+    "owner": "unified",
+    "rule": "JGeUVM6dP56PKTbJ",
+    "ruleName": "Brewer's Regret"
+  },
+  {
+    "path": "../data/items/consumables/bronze-bull-pendant.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Bronze Bull Pendant"
+    ],
+    "owner": "unified",
+    "rule": "m3CX5qRKCkJdNsrb",
+    "ruleName": "Bronze Bull Pendant"
+  },
+  {
+    "path": "../data/items/consumables/cats-eye-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Cat's Eye Elixir"
+    ],
+    "owner": "unified",
+    "rule": "fz84MkVFxKCDGtcQ",
+    "ruleName": "Cat's Eye Elixir"
+  },
+  {
+    "path": "../data/items/consumables/cheetahs-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Cheetah's Elixir"
+    ],
+    "owner": "unified",
+    "rule": "Jbvtbo5Qu7V8yqQi",
+    "ruleName": "Cheetah's Elixir"
+  },
+  {
+    "path": "../data/items/consumables/chivalric-emblem.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Chivalric Emblem"
+    ],
+    "owner": "unified",
+    "rule": "5FjNT8sSMtxfDtfh",
+    "ruleName": "Chivalric Emblem"
+  },
+  {
+    "path": "../data/items/consumables/chromatic-jellyfish-oil.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Chromatic Jellyfish Oil"
+    ],
+    "owner": "unified",
+    "rule": "46c6f178d6506425",
+    "ruleName": "Chromatic Jellyfish Oil"
+  },
+  {
+    "path": "../data/items/consumables/cinnamon-seers.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Cinnamon Seers"
+    ],
+    "owner": "unified",
+    "rule": "Vh72Uiq2GYmsksPX",
+    "ruleName": "Cinnamon Seers"
+  },
+  {
+    "path": "../data/items/consumables/cloud-buns.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Cloud Buns"
+    ],
+    "owner": "unified",
+    "rule": "iGNNia7fgZHpl63v",
+    "ruleName": "Cloud Buns"
+  },
+  {
+    "path": "../data/items/consumables/cognitive-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Cognitive Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "nDHQPcaffisrmF3J",
+    "ruleName": "Cognitive Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/cold-iron-blanch.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Cold Iron Blanch"
+    ],
+    "owner": "unified",
+    "rule": "gBfg2cV6eBJqsRvA",
+    "ruleName": "Cold Iron Blanch"
+  },
+  {
+    "path": "../data/items/consumables/covenant-tea.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Covenant Tea"
+    ],
+    "owner": "unified",
+    "rule": "EUdDCuHGHTFuwsQ7",
+    "ruleName": "Covenant Tea"
+  },
+  {
+    "path": "../data/items/consumables/darkvision-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Darkvision Elixir"
+    ],
+    "owner": "unified",
+    "rule": "Q7HcwAJq73x3anuw",
+    "ruleName": "Darkvision Elixir"
+  },
+  {
+    "path": "../data/items/consumables/deadweight-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Deadweight Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "HrzWuGn2zKolcb7W",
+    "ruleName": "Deadweight Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/delve-scale.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Delve Scale"
+    ],
+    "owner": "unified",
+    "rule": "fGrV9cEBpKhmGRMr",
+    "ruleName": "Delve Scale"
+  },
+  {
+    "path": "../data/items/consumables/demortification-oil.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Demortification Oil"
+    ],
+    "owner": "unified",
+    "rule": "ftqb2iRNveJWGBWs",
+    "ruleName": "Demortification Oil"
+  },
+  {
+    "path": "../data/items/consumables/diplomats-charcuterie.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Diplomat's Charcuterie"
+    ],
+    "owner": "unified",
+    "rule": "UYDF24bWsSuHXo6H",
+    "ruleName": "Diplomat's Charcuterie"
+  },
+  {
+    "path": "../data/items/consumables/discord-fulu.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Discord Fulu"
+    ],
+    "owner": "unified",
+    "rule": "cNUJM44sl7q9qoyj",
+    "ruleName": "Discord Fulu"
+  },
+  {
+    "path": "../data/items/consumables/dragon-breath-scale.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Dragon Breath Scale"
+    ],
+    "owner": "unified",
+    "rule": "hfEZuCxFYpqAaq25",
+    "ruleName": "Dragon Breath Scale"
+  },
+  {
+    "path": "../data/items/consumables/dragon-pearl.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Dragon Pearl"
+    ],
+    "owner": "unified",
+    "rule": "opvp3Wl85RwDjjJW",
+    "ruleName": "Dragon Pearl"
+  },
+  {
+    "path": "../data/items/consumables/dragon-throat-scale.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Dragon Throat Scale"
+    ],
+    "owner": "unified",
+    "rule": "Stnhof9GzoyoyrM2",
+    "ruleName": "Dragon Throat Scale"
+  },
+  {
+    "path": "../data/items/consumables/dragonfly-fulu.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Dragonfly Fulu"
+    ],
+    "owner": "unified",
+    "rule": "tzpHkdnZwHKW7ExJ",
+    "ruleName": "Dragonfly Fulu"
+  },
+  {
+    "path": "../data/items/consumables/dragonfly-potion.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Dragonfly Potion"
+    ],
+    "owner": "unified",
+    "rule": "K6skjG3CMT3ZjKub",
+    "ruleName": "Dragonfly Potion"
+  },
+  {
+    "path": "../data/items/consumables/dragons-blood-pudding.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Dragon's Blood Pudding"
+    ],
+    "owner": "unified",
+    "rule": "gG4en8hwRtkmg3na",
+    "ruleName": "Dragon's Blood Pudding"
+  },
+  {
+    "path": "../data/items/consumables/drakeheart-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Drakeheart Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "2RxYGHreVwmydycQ",
+    "ruleName": "Drakeheart Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/drowsy-sun-eye-drops.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Drowsy Sun Eye Drops"
+    ],
+    "owner": "unified",
+    "rule": "RWxcqF8zxEZZWzg3",
+    "ruleName": "Drowsy Sun Eye Drops"
+  },
+  {
+    "path": "../data/items/consumables/eagle-eye-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Eagle Eye Elixir"
+    ],
+    "owner": "unified",
+    "rule": "iPMCVGvVv5yaXDps",
+    "ruleName": "Eagle Eye Elixir"
+  },
+  {
+    "path": "../data/items/consumables/egg-cream-fizz.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Egg Cream Fizz"
+    ],
+    "owner": "unified",
+    "rule": "nbNXUT8msDo95P36",
+    "ruleName": "Egg Cream Fizz"
+  },
+  {
+    "path": "../data/items/consumables/elixir-of-life.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Elixir of Life"
+    ],
+    "owner": "unified",
+    "rule": "XmtN6iW8akvPo9JS",
+    "ruleName": "Elixir of Life"
+  },
+  {
+    "path": "../data/items/consumables/elysian-dew.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Elysian Dew"
+    ],
+    "owner": "unified",
+    "rule": "2qDfcyv3cMHThi3Z",
+    "ruleName": "Elysian Dew"
+  },
+  {
+    "path": "../data/items/consumables/energized-cartridge.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Energized Cartridge"
+    ],
+    "owner": "unified",
+    "rule": "lY6XwUFJ5ab4mhdx",
+    "ruleName": "Energized Cartridge"
+  },
+  {
+    "path": "../data/items/consumables/energizing-pill.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Energizing Pill"
+    ],
+    "owner": "unified",
+    "rule": "gafVmpzj8x4kPrSl",
+    "ruleName": "Energizing Pill"
+  },
+  {
+    "path": "../data/items/consumables/energizing-tea.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Energizing Tea"
+    ],
+    "owner": "unified",
+    "rule": "Y47NbrhPnvABH7ei",
+    "ruleName": "Energizing Tea"
+  },
+  {
+    "path": "../data/items/consumables/energy-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Energy Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "FY9Bi3R86P2jjCGm",
+    "ruleName": "Energy Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/escape-fulu.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Escape Fulu"
+    ],
+    "owner": "unified",
+    "rule": "tb4ZQHu73Q54Wvee",
+    "ruleName": "Escape Fulu"
+  },
+  {
+    "path": "../data/items/consumables/ethereal-crescent.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ethereal Crescent"
+    ],
+    "owner": "unified",
+    "rule": "aTMjUdmuiay9DZDa",
+    "ruleName": "Ethereal Crescent"
+  },
+  {
+    "path": "../data/items/consumables/featherlight-fletching.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Featherlight Fletching"
+    ],
+    "owner": "unified",
+    "rule": "AidsREScwRz4btZu",
+    "ruleName": "Featherlight Fletching"
+  },
+  {
+    "path": "../data/items/consumables/feyfoul.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Feyfoul"
+    ],
+    "owner": "unified",
+    "rule": "ZiXgWMjdKhzdXGg7",
+    "ruleName": "Feyfoul"
+  },
+  {
+    "path": "../data/items/consumables/fire-and-iceberg.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Fire and Iceberg"
+    ],
+    "owner": "unified",
+    "rule": "XGuNVubsyJaHfANU",
+    "ruleName": "Fire and Iceberg"
+  },
+  {
+    "path": "../data/items/consumables/frost-breath.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Frost Breath"
+    ],
+    "owner": "unified",
+    "rule": "CEjaXwbYgJGD2aVx",
+    "ruleName": "Frost Breath"
+  },
+  {
+    "path": "../data/items/consumables/fury-cocktail.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Fury Cocktail"
+    ],
+    "owner": "unified",
+    "rule": "vkNiG3AqDgbynkHu",
+    "ruleName": "Fury Cocktail"
+  },
+  {
+    "path": "../data/items/consumables/galvanic-chew.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Galvanic Chew"
+    ],
+    "owner": "unified",
+    "rule": "idHNdVHuoYW3tkmW",
+    "ruleName": "Galvanic Chew"
+  },
+  {
+    "path": "../data/items/consumables/gecko-potion.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Gecko Potion"
+    ],
+    "owner": "unified",
+    "rule": "r5aMJgP2MFJe3Bo2",
+    "ruleName": "Gecko Potion"
+  },
+  {
+    "path": "../data/items/consumables/ghost-fowl-porridge.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ghost Fowl Porridge"
+    ],
+    "owner": "unified",
+    "rule": "dnKosbxsBc8bqPeD",
+    "ruleName": "Ghost Fowl Porridge"
+  },
+  {
+    "path": "../data/items/consumables/ghost-oil.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ghost Oil"
+    ],
+    "owner": "unified",
+    "rule": "YQ8vabesybkKlPmN",
+    "ruleName": "Ghost Oil"
+  },
+  {
+    "path": "../data/items/consumables/ghostbane-fulu.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ghostbane Fulu"
+    ],
+    "owner": "unified",
+    "rule": "YjSl6bw9pHSnNA39",
+    "ruleName": "Ghostbane Fulu"
+  },
+  {
+    "path": "../data/items/consumables/ginger-chew.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ginger Chew"
+    ],
+    "owner": "unified",
+    "rule": "qsadXk4V6oM2RiXT",
+    "ruleName": "Ginger Chew"
+  },
+  {
+    "path": "../data/items/consumables/glow-rod.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Glow Rod"
+    ],
+    "owner": "unified",
+    "rule": "f43W3tAwolpv38H9",
+    "ruleName": "Glow Rod"
+  },
+  {
+    "path": "../data/items/consumables/golden-breath-fulu.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Golden Breath Fulu"
+    ],
+    "owner": "unified",
+    "rule": "85XsfxE9bJFQDaWZ",
+    "ruleName": "Golden Breath Fulu"
+  },
+  {
+    "path": "../data/items/consumables/grindlegrub-steak.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Grindlegrub Steak"
+    ],
+    "owner": "unified",
+    "rule": "jo6F6dcjGTmhmEoQ",
+    "ruleName": "Grindlegrub Steak"
+  },
+  {
+    "path": "../data/items/consumables/hand-of-mercy.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Hand of Mercy"
+    ],
+    "owner": "unified",
+    "rule": "fABaj7usc5j9h7Ka",
+    "ruleName": "Hand of Mercy"
+  },
+  {
+    "path": "../data/items/consumables/hydra-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Hydra Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "msfr7Pi9mnmDxUyl",
+    "ruleName": "Hydra Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/ichthyosis-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ichthyosis Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "7D2PxZg6XGuBN7Wm",
+    "ruleName": "Ichthyosis Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/impossible-cake.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Impossible Cake"
+    ],
+    "owner": "unified",
+    "rule": "Rc6nzGomNugDPpFz",
+    "ruleName": "Impossible Cake"
+  },
+  {
+    "path": "../data/items/consumables/insight-coffee.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Insight Coffee"
+    ],
+    "owner": "unified",
+    "rule": "PZWibYZo2abTeGDn",
+    "ruleName": "Insight Coffee"
+  },
+  {
+    "path": "../data/items/consumables/iron-medallion.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Iron Medallion"
+    ],
+    "owner": "unified",
+    "rule": "qNmtfzhGirHpYRsj",
+    "ruleName": "Iron Medallion"
+  },
+  {
+    "path": "../data/items/consumables/iron-wine.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Iron Wine"
+    ],
+    "owner": "unified",
+    "rule": "6sgG7EgvhQpaRBpw",
+    "ruleName": "Iron Wine"
+  },
+  {
+    "path": "../data/items/consumables/juggernaut-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Juggernaut Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "hUaSKuKGX3s9xfWc",
+    "ruleName": "Juggernaut Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/lastwall-soup.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Lastwall Soup"
+    ],
+    "owner": "unified",
+    "rule": "WX6tHFgSWHTyGPrS",
+    "ruleName": "Lastwall Soup"
+  },
+  {
+    "path": "../data/items/consumables/life-boosting-oil.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Life-Boosting Oil"
+    ],
+    "owner": "unified",
+    "rule": "FPRHgtYQMvcwgMKh",
+    "ruleName": "Life-Boosting Oil"
+  },
+  {
+    "path": "../data/items/consumables/malleable-mixture.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Malleable Mixture"
+    ],
+    "owner": "unified",
+    "rule": "ZwzlAernZeZDjySo",
+    "ruleName": "Malleable Mixture"
+  },
+  {
+    "path": "../data/items/consumables/merciful-balm.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Merciful Balm"
+    ],
+    "owner": "unified",
+    "rule": "103cb34f350915f8",
+    "ruleName": "Merciful Balm"
+  },
+  {
+    "path": "../data/items/consumables/mighty-counterweight.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Mighty Counterweight"
+    ],
+    "owner": "unified",
+    "rule": "VqdgXCDP3AsEvFD9",
+    "ruleName": "Mighty Counterweight"
+  },
+  {
+    "path": "../data/items/consumables/mistform-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Mistform Elixir"
+    ],
+    "owner": "unified",
+    "rule": "5e8d9cf8f408fb8f",
+    "ruleName": "Mistform Elixir"
+  },
+  {
+    "path": "../data/items/consumables/morph-jewel.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Morph Jewel"
+    ],
+    "owner": "unified",
+    "rule": "QdcniX66u9moesFE",
+    "ruleName": "Morph Jewel"
+  },
+  {
+    "path": "../data/items/consumables/mortalis-coin.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Mortalis Coin"
+    ],
+    "owner": "unified",
+    "rule": "kRYsck4XjsUrS4ev",
+    "ruleName": "Mortalis Coin"
+  },
+  {
+    "path": "../data/items/consumables/necrotic-cap.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Necrotic Cap"
+    ],
+    "owner": "unified",
+    "rule": "749B3SWyTzqdJ4o8",
+    "ruleName": "Necrotic Cap"
+  },
+  {
+    "path": "../data/items/consumables/numbing-tonic.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Numbing Tonic"
+    ],
+    "owner": "unified",
+    "rule": "SJl24jwHqlReQCua",
+    "ruleName": "Numbing Tonic"
+  },
+  {
+    "path": "../data/items/consumables/ommatophoric-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Ommatophoric Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "EGgg9TmnS7zWo79J",
+    "ruleName": "Ommatophoric Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/pallesthetic-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Pallesthetic Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "QQRkvTZZ9mMirRtx",
+    "ruleName": "Pallesthetic Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/phasing-trine.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Phasing Trine"
+    ],
+    "owner": "unified",
+    "rule": "6cldEitPSTkllbav",
+    "ruleName": "Phasing Trine"
+  },
+  {
+    "path": "../data/items/consumables/phoenix-flask.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Phoenix Flask"
+    ],
+    "owner": "unified",
+    "rule": "uuC6RtZR9mxv5kNF",
+    "ruleName": "Phoenix Flask"
+  },
+  {
+    "path": "../data/items/consumables/potency-crystal.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potency Crystal"
+    ],
+    "owner": "unified",
+    "rule": "9U9gVi8NfwSMPqil",
+    "ruleName": "Potency Crystal"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-acid-resistance.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Acid Resistance"
+    ],
+    "owner": "unified",
+    "rule": "T3UsVmzjtUxs7Bta",
+    "ruleName": "Potion of Acid Resistance"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-cold-resistance.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Cold Resistance"
+    ],
+    "owner": "unified",
+    "rule": "w2Kb8uihTxKxAXJt",
+    "ruleName": "Potion of Cold Resistance"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-electricity-resistance.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Electricity Resistance"
+    ],
+    "owner": "unified",
+    "rule": "mQH783AZ4jrxdmG5",
+    "ruleName": "Potion of Electricity Resistance"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-emergency-escape.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Emergency Escape"
+    ],
+    "owner": "unified",
+    "rule": "lm79RC285T8G2vJ6",
+    "ruleName": "Potion of Emergency Escape"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-fire-resistance.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Fire Resistance"
+    ],
+    "owner": "unified",
+    "rule": "r4ZDTf8b7H3HPMmJ",
+    "ruleName": "Potion of Fire Resistance"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-flying.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Flying"
+    ],
+    "owner": "unified",
+    "rule": "GraiK6GTHUyENnCM",
+    "ruleName": "Potion of Flying"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-minute-echoes.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Minute Echoes"
+    ],
+    "owner": "unified",
+    "rule": "9N369V2B8qYhGtyw",
+    "ruleName": "Potion of Minute Echoes"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-quickness.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Quickness"
+    ],
+    "owner": "unified",
+    "rule": "Qvt7jG6doAmDMnVJ",
+    "ruleName": "Potion of Quickness"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-sonic-resistance.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Sonic Resistance"
+    ],
+    "owner": "unified",
+    "rule": "MUXXDZKm5pA3fb5E",
+    "ruleName": "Potion of Sonic Resistance"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-stable-form.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Stable Form"
+    ],
+    "owner": "unified",
+    "rule": "uzpd77Ewtr55NinY",
+    "ruleName": "Potion of Stable Form"
+  },
+  {
+    "path": "../data/items/consumables/potion-of-swimming.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Potion of Swimming"
+    ],
+    "owner": "unified",
+    "rule": "ZCyRnhnHTRAitsn8",
+    "ruleName": "Potion of Swimming"
+  },
+  {
+    "path": "../data/items/consumables/predators-claw.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Predator's Claw"
+    ],
+    "owner": "unified",
+    "rule": "613f17bcc77eebe9",
+    "ruleName": "Predator's Claw"
+  },
+  {
+    "path": "../data/items/consumables/prey-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Prey Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "FkbjYUxWR3GgVyM8",
+    "ruleName": "Prey Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/quicksilver-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Quicksilver Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "A7iV4qCG475CyTvH",
+    "ruleName": "Quicksilver Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/red-rib-gill-mask.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Red-Rib Gill Mask"
+    ],
+    "owner": "unified",
+    "rule": "Pd3XHFNPSgN5Y4Sk",
+    "ruleName": "Red-Rib Gill Mask"
+  },
+  {
+    "path": "../data/items/consumables/sanguine-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Sanguine Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "FvMP8kKMVX6S2Jb5",
+    "ruleName": "Sanguine Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/sea-touch-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Sea Touch Elixir"
+    ],
+    "owner": "unified",
+    "rule": "c2lANPuYcMTTvUk4",
+    "ruleName": "Sea Touch Elixir"
+  },
+  {
+    "path": "../data/items/consumables/sense-dulling-hood.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Sense-Dulling Hood"
+    ],
+    "owner": "unified",
+    "rule": "f4S8agGXe8inisx7",
+    "ruleName": "Sense-Dulling Hood"
+  },
+  {
+    "path": "../data/items/consumables/serene-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Serene Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "3notE3iNtbgseDHk",
+    "ruleName": "Serene Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/shielding-salve.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Shielding Salve"
+    ],
+    "owner": "unified",
+    "rule": "2132446c7afd9b07",
+    "ruleName": "Shielding Salve"
+  },
+  {
+    "path": "../data/items/consumables/shining-ammunition.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Shining Ammunition"
+    ],
+    "owner": "unified",
+    "rule": "85a5155810cc3ca7",
+    "ruleName": "Shining Ammunition"
+  },
+  {
+    "path": "../data/items/consumables/shrinking-potion.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Shrinking Potion"
+    ],
+    "owner": "unified",
+    "rule": "UUnFq6fjG54CVYhG",
+    "ruleName": "Shrinking Potion"
+  },
+  {
+    "path": "../data/items/consumables/silver-crescent.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Silver Crescent"
+    ],
+    "owner": "unified",
+    "rule": "DY4QGTuglgFThHPD",
+    "ruleName": "Silver Crescent"
+  },
+  {
+    "path": "../data/items/consumables/silver-salve.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Silver Salve"
+    ],
+    "owner": "unified",
+    "rule": "pG82v8kFdSkplZ9k",
+    "ruleName": "Silver Salve"
+  },
+  {
+    "path": "../data/items/consumables/silvertongue-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Silvertongue Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "4mXaFjVJDzbsY4t3",
+    "ruleName": "Silvertongue Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/sixfingers-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Sixfingers Elixir"
+    ],
+    "owner": "unified",
+    "rule": "VCR5FwvePWw8WUHT",
+    "ruleName": "Sixfingers Elixir"
+  },
+  {
+    "path": "../data/items/consumables/skeptics-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Skeptic's Elixir"
+    ],
+    "owner": "unified",
+    "rule": "ytun3WBzxETphNBe",
+    "ruleName": "Skeptic's Elixir"
+  },
+  {
+    "path": "../data/items/consumables/soothing-toddy.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Soothing Toddy"
+    ],
+    "owner": "unified",
+    "rule": "Uhs4FTxhHQQuUWTg",
+    "ruleName": "Soothing Toddy"
+  },
+  {
+    "path": "../data/items/consumables/soothing-tonic.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Soothing Tonic"
+    ],
+    "owner": "unified",
+    "rule": "bvGuhWP5EqsYJScf",
+    "ruleName": "Soothing Tonic"
+  },
+  {
+    "path": "../data/items/consumables/spiderfoot-brew.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Spiderfoot Brew"
+    ],
+    "owner": "unified",
+    "rule": "KBTPVaoPpATYcB8r",
+    "ruleName": "Spiderfoot Brew"
+  },
+  {
+    "path": "../data/items/consumables/star-of-cynosure.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Star of Cynosure"
+    ],
+    "owner": "unified",
+    "rule": "f965po33Alm4xK3j",
+    "ruleName": "Star of Cynosure"
+  },
+  {
+    "path": "../data/items/consumables/statue-skin-salve.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Statue Skin Salve"
+    ],
+    "owner": "unified",
+    "rule": "BJGn4j3apRxAanyg",
+    "ruleName": "Statue Skin Salve"
+  },
+  {
+    "path": "../data/items/consumables/stone-body-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Stone Body Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "rYFASmpPzgR4a7ui",
+    "ruleName": "Stone Body Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/stone-fist-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Stone Fist Elixir"
+    ],
+    "owner": "unified",
+    "rule": "lUjad3jVH6uEj9Vl",
+    "ruleName": "Stone Fist Elixir"
+  },
+  {
+    "path": "../data/items/consumables/storm-breath.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Storm Breath"
+    ],
+    "owner": "unified",
+    "rule": "g3sSHlrzZ3QPuNsv",
+    "ruleName": "Storm Breath"
+  },
+  {
+    "path": "../data/items/consumables/stormbreaker-fulu.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Stormbreaker Fulu"
+    ],
+    "owner": "unified",
+    "rule": "PpbpcUNJlr5xZSSb",
+    "ruleName": "Stormbreaker Fulu"
+  },
+  {
+    "path": "../data/items/consumables/taper-of-sanctification.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Taper of Sanctification"
+    ],
+    "owner": "unified",
+    "rule": "jUqAYJqUp7qRfiVh",
+    "ruleName": "Taper of Sanctification"
+  },
+  {
+    "path": "../data/items/consumables/thawing-candle.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Thawing Candle"
+    ],
+    "owner": "unified",
+    "rule": "Vv5dsqZ6w3inCVDt",
+    "ruleName": "Thawing Candle"
+  },
+  {
+    "path": "../data/items/consumables/theatrical-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Theatrical Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "ntxoyF9KRE9SMTXd",
+    "ruleName": "Theatrical Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/thousand-year-dragonroot.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Thousand-Year Dragonroot"
+    ],
+    "owner": "unified",
+    "rule": "r8ffTncUrbEtKur5",
+    "ruleName": "Thousand-Year Dragonroot"
+  },
+  {
+    "path": "../data/items/consumables/tiger-menuki.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Tiger Menuki"
+    ],
+    "owner": "unified",
+    "rule": "A8FwTia8B4nbHuKW",
+    "ruleName": "Tiger Menuki"
+  },
+  {
+    "path": "../data/items/consumables/topology-protoplasm.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Topology Protoplasm"
+    ],
+    "owner": "unified",
+    "rule": "yvrJBFKc9BR5tjv2",
+    "ruleName": "Topology Protoplasm"
+  },
+  {
+    "path": "../data/items/consumables/trackers-stew.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Tracker's Stew"
+    ],
+    "owner": "unified",
+    "rule": "ahCgQZHFgprrpPso",
+    "ruleName": "Tracker's Stew"
+  },
+  {
+    "path": "../data/items/consumables/tricky-liniment.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Tricky Liniment"
+    ],
+    "owner": "unified",
+    "rule": "iVYEyAAMNDsuBmHP",
+    "ruleName": "Tricky Liniment"
+  },
+  {
+    "path": "../data/items/consumables/tteokguk-of-time-advancement.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Tteokguk of Time Advancement"
+    ],
+    "owner": "unified",
+    "rule": "aDAdzcvGUv34xJul",
+    "ruleName": "Tteokguk of Time Advancement"
+  },
+  {
+    "path": "../data/items/consumables/valorous-coin.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Valorous Coin"
+    ],
+    "owner": "unified",
+    "rule": "QCSGtrrx9qBfSJqA",
+    "ruleName": "Valorous Coin"
+  },
+  {
+    "path": "../data/items/consumables/vapor-sphere.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Vapor Sphere"
+    ],
+    "owner": "unified",
+    "rule": "NaKDWGZgHzRgNnMs",
+    "ruleName": "Vapor Sphere"
+  },
+  {
+    "path": "../data/items/consumables/vengeful-demons-tears.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Vengeful Demon's Tears"
+    ],
+    "owner": "unified",
+    "rule": "wERQM2XuwN7YtT9g",
+    "ruleName": "Vengeful Demon's Tears"
+  },
+  {
+    "path": "../data/items/consumables/vermin-repellent-agent.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Vermin Repellent Agent"
+    ],
+    "owner": "unified",
+    "rule": "iggtZJCW4whP2uxR",
+    "ruleName": "Vermin Repellent Agent"
+  },
+  {
+    "path": "../data/items/consumables/viperous-elixir.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Viperous Elixir"
+    ],
+    "owner": "unified",
+    "rule": "EBAjbAES6d4ZT5qv",
+    "ruleName": "Viperous Elixir"
+  },
+  {
+    "path": "../data/items/consumables/war-blood-mutagen.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "War Blood Mutagen"
+    ],
+    "owner": "unified",
+    "rule": "EQzm7BGVUqyk8uky",
+    "ruleName": "War Blood Mutagen"
+  },
+  {
+    "path": "../data/items/consumables/wemmuth-trinket.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Wemmuth Trinket"
+    ],
+    "owner": "unified",
+    "rule": "b6uueyBUSvRlbAnP",
+    "ruleName": "Wemmuth Trinket"
+  },
+  {
+    "path": "../data/items/consumables/wine-of-the-blood.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Wine of the Blood"
+    ],
+    "owner": "unified",
+    "rule": "CeZSkadChSUer5c3",
+    "ruleName": "Wine of the Blood"
+  },
+  {
+    "path": "../data/items/consumables/witchs-finger.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Witch's Finger"
+    ],
+    "owner": "unified",
+    "rule": "dKS5gcN7hG4WqPHC",
+    "ruleName": "Witch's Finger"
+  },
+  {
+    "path": "../data/items/consumables/wounding-oil.ts",
+    "labels": [
+      "Items",
+      "Consumables",
+      "Wounding Oil"
+    ],
+    "owner": "unified",
+    "rule": "UHPS4tbDvqAtwHZ3",
+    "ruleName": "Wounding Oil"
+  },
+  {
+    "path": "../data/items/runes/bloodthirsty.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Bloodthirsty"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/brilliant.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Brilliant"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/crushing.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Crushing"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/fearsome.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Fearsome"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/frost.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Frost"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/rooting.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Rooting"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/shock.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Shock"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/thundering.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Thundering"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/items/runes/vitalizing.ts",
+    "labels": [
+      "Items",
+      "Runes",
+      "Vitalizing"
+    ],
+    "owner": "unified",
+    "rule": "wDRsMeAAJbhPJocS",
+    "ruleName": "Weapon Runes"
+  },
+  {
+    "path": "../data/other/persistent-damage.ts",
+    "labels": [
+      "Other",
+      "Persistent Damage"
+    ],
+    "owner": "unified",
+    "rule": "5dc73a29a40abd4c",
+    "ruleName": "Persistent Damage"
+  },
+  {
+    "path": "../data/other/persistent-healing.ts",
+    "labels": [
+      "Other",
+      "Persistent Healing"
+    ],
+    "owner": "unified",
+    "rule": "d64ed13f9f189924",
+    "ruleName": "Persistent Healing"
+  },
+  {
+    "path": "../data/other/self-effect.ts",
+    "labels": [
+      "Other",
+      "Self-Applied Effects"
+    ],
+    "owner": "unified",
+    "rule": "PyqEyRJewo3W4z0w",
+    "ruleName": "Self effect"
+  },
+  {
+    "path": "../data/spells/01/agile-feet.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Agile Feet"
+    ],
+    "owner": "unified",
+    "rule": "2d7e03e8fa4240b4",
+    "ruleName": "Agile Feet"
+  },
+  {
+    "path": "../data/spells/01/angelic-halo.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Angelic Halo"
+    ],
+    "owner": "unified",
+    "rule": "274bb043335a8a87",
+    "ruleName": "Angelic Halo"
+  },
+  {
+    "path": "../data/spells/01/ant-haul.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Ant Haul"
+    ],
+    "owner": "unified",
+    "rule": "nl5FbP3WG9mnP2Bv",
+    "ruleName": "Ant Haul"
+  },
+  {
+    "path": "../data/spells/01/anticipate-peril.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Anticipate Peril"
+    ],
+    "owner": "unified",
+    "rule": "9iHZAPlSeDwK6rCN",
+    "ruleName": "Anticipate Peril"
+  },
+  {
+    "path": "../data/spells/01/aqueous-blast.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Aqueous Blast"
+    ],
+    "owner": "unified",
+    "rule": "90e7319c571e6df3",
+    "ruleName": "Aqueous Blast"
+  },
+  {
+    "path": "../data/spells/01/athletic-rush.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Athletic Rush"
+    ],
+    "owner": "unified",
+    "rule": "b36598040ce9b18e",
+    "ruleName": "Athletic Rush"
+  },
+  {
+    "path": "../data/spells/01/benediction.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Benediction"
+    ],
+    "owner": "unified",
+    "rule": "9b8db2d470f32785",
+    "ruleName": "Benediction"
+  },
+  {
+    "path": "../data/spells/01/boost-eidolon.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Boost Eidolon"
+    ],
+    "owner": "unified",
+    "rule": "aSJ5Wrt5e6dGjt3R",
+    "ruleName": "Boost Eidolon"
+  },
+  {
+    "path": "../data/spells/01/bullhorn.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Bull Horn"
+    ],
+    "owner": "unified",
+    "rule": "012ee26828f68332",
+    "ruleName": "Bull Horn"
+  },
+  {
+    "path": "../data/spells/01/buzzing-bites.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Buzzing Bites"
+    ],
+    "owner": "unified",
+    "rule": "jsKTkDdvXDsfmZv4",
+    "ruleName": "Buzzing Bites"
+  },
+  {
+    "path": "../data/spells/01/courageous-anthem.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Courageous Anthem"
+    ],
+    "owner": "unified",
+    "rule": "9SnlyF2SENb5z8zf",
+    "ruleName": "Courageous Anthem"
+  },
+  {
+    "path": "../data/spells/01/daze.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Daze"
+    ],
+    "owner": "unified",
+    "rule": "hSdsK8UcUhAMceVs",
+    "ruleName": "Daze"
+  },
+  {
+    "path": "../data/spells/01/eat-fire.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Eat Fire"
+    ],
+    "owner": "unified",
+    "rule": "e26aabbbf69cfe67",
+    "ruleName": "Eat Fire"
+  },
+  {
+    "path": "../data/spells/01/figment.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Figment"
+    ],
+    "owner": "unified",
+    "rule": "3TI7MkX0E0tTWIKy",
+    "ruleName": "Figment"
+  },
+  {
+    "path": "../data/spells/01/forbidding-ward.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Forbidding Ward"
+    ],
+    "owner": "unified",
+    "rule": "otJHlGoMMzXMtgsj",
+    "ruleName": "Forbidding Ward"
+  },
+  {
+    "path": "../data/spells/01/frostbite.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Frostbite"
+    ],
+    "owner": "unified",
+    "rule": "wGrXAQ5qPqHnmryk",
+    "ruleName": "Frostbite"
+  },
+  {
+    "path": "../data/spells/01/glass-shield.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Glass Shield"
+    ],
+    "owner": "unified",
+    "rule": "195657e83543469d",
+    "ruleName": "Glass Shield"
+  },
+  {
+    "path": "../data/spells/01/guidance.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Guidance"
+    ],
+    "owner": "unified",
+    "rule": "SZLfd5DMfVplQPyZ",
+    "ruleName": "Guidance"
+  },
+  {
+    "path": "../data/spells/01/infectious-enthusiasm.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Infectious Enthusiasm"
+    ],
+    "owner": "unified",
+    "rule": "fe89c346fc47c532",
+    "ruleName": "Infectious Enthusiasm"
+  },
+  {
+    "path": "../data/spells/01/inside-ropes.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Inside Ropes"
+    ],
+    "owner": "unified",
+    "rule": "428b8cec0690676b",
+    "ruleName": "Inside Ropes"
+  },
+  {
+    "path": "../data/spells/01/lay-on-hands.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Lay on Hands"
+    ],
+    "owner": "unified",
+    "rule": "fzUfZcstmQZGGwcJ",
+    "ruleName": "Lay on Hands"
+  },
+  {
+    "path": "../data/spells/01/light.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Light"
+    ],
+    "owner": "unified",
+    "rule": "HgJHjuVrUYPG3lq7",
+    "ruleName": "Light"
+  },
+  {
+    "path": "../data/spells/01/musical-accompaniment.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Musical Accompaniment"
+    ],
+    "owner": "unified",
+    "rule": "d493e3aaa2b2890f",
+    "ruleName": "Musical Accompaniment"
+  },
+  {
+    "path": "../data/spells/01/mystic-armor.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Mystic Armor"
+    ],
+    "owner": "unified",
+    "rule": "3VcPCMdibUPRylc2",
+    "ruleName": "Mystic Armor"
+  },
+  {
+    "path": "../data/spells/01/precious-gleam.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Precious Gleam"
+    ],
+    "owner": "unified",
+    "rule": "136ed3f94b6be45a",
+    "ruleName": "Precious Gleam"
+  },
+  {
+    "path": "../data/spells/01/protect-companion.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Protect Companion"
+    ],
+    "owner": "unified",
+    "rule": "10588cdcb35bf880",
+    "ruleName": "Protect Companion"
+  },
+  {
+    "path": "../data/spells/01/ray-of-frost.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Ray of Frost"
+    ],
+    "owner": "unified",
+    "rule": "rxJwij8ZSdzz8zbR",
+    "ruleName": "Ray of Frost"
+  },
+  {
+    "path": "../data/spells/01/read-aura.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Read Aura"
+    ],
+    "owner": "unified",
+    "rule": "5397f277f5c9f399",
+    "ruleName": "Read Aura"
+  },
+  {
+    "path": "../data/spells/01/read-the-air.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Read the Air"
+    ],
+    "owner": "unified",
+    "rule": "35df6108d5c80123",
+    "ruleName": "Read the Air"
+  },
+  {
+    "path": "../data/spells/01/rousing-splash.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Rousing Splash"
+    ],
+    "owner": "unified",
+    "rule": "GXXomlFs8UovDNwa",
+    "ruleName": "Rousing Splash"
+  },
+  {
+    "path": "../data/spells/01/shield.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Shield"
+    ],
+    "owner": "unified",
+    "rule": "t3waaEAjWbjD7TrQ",
+    "ruleName": "Shield"
+  },
+  {
+    "path": "../data/spells/01/song-of-strength.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Song of Strength"
+    ],
+    "owner": "unified",
+    "rule": "hyHfi2RlEFc2YnJi",
+    "ruleName": "Song of Strength"
+  },
+  {
+    "path": "../data/spells/01/stabilize.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Stabilize"
+    ],
+    "owner": "unified",
+    "rule": "hjFde92YPDkFe8wE",
+    "ruleName": "Stabilize"
+  },
+  {
+    "path": "../data/spells/01/tailwind.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Tailwind"
+    ],
+    "owner": "unified",
+    "rule": "Z9xjgl6d3fwhCQH3",
+    "ruleName": "Tailwind"
+  },
+  {
+    "path": "../data/spells/01/take-root.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Take Root"
+    ],
+    "owner": "unified",
+    "rule": "d6408cbc77a111ff",
+    "ruleName": "Take Root"
+  },
+  {
+    "path": "../data/spells/01/tangle-vine.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Tangle Vine"
+    ],
+    "owner": "unified",
+    "rule": "0c44708550d09cf7",
+    "ruleName": "Tangle Vine"
+  },
+  {
+    "path": "../data/spells/01/warp-step.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Warp Step"
+    ],
+    "owner": "unified",
+    "rule": "7912223476fb11f1",
+    "ruleName": "Warp Step"
+  },
+  {
+    "path": "../data/spells/01/weapon-surge.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Weapon Surge"
+    ],
+    "owner": "unified",
+    "rule": "ae6e02a1f9a0661b",
+    "ruleName": "Weapon Surge"
+  },
+  {
+    "path": "../data/spells/01/wooden-fists.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Wooden Fists"
+    ],
+    "owner": "unified",
+    "rule": "c47d0b43b8481628",
+    "ruleName": "Wooden Fists"
+  },
+  {
+    "path": "../data/spells/02/darkvision.ts",
+    "labels": [
+      "Spells",
+      "2nd Rank",
+      "Darkvision"
+    ],
+    "owner": "unified",
+    "rule": "kFzMG5mR7cJz8Buh",
+    "ruleName": "Darkvision"
+  },
+  {
+    "path": "../data/spells/02/rallying-anthem.ts",
+    "labels": [
+      "Spells",
+      "1st Rank",
+      "Rallying Anthem"
+    ],
+    "owner": "unified",
+    "rule": "66HqufPzdnqT9le4",
+    "ruleName": "Rallying Anthem"
+  },
+  {
+    "path": "../data/spells/03/angelic-wings.ts",
+    "labels": [
+      "Spells",
+      "3rd Rank",
+      "Angelic Wings"
+    ],
+    "owner": "unified",
+    "rule": "26948289bfdf195c",
+    "ruleName": "Angelic Wings"
+  },
+  {
+    "path": "../data/spells/03/deep-sight.ts",
+    "labels": [
+      "Spells",
+      "3rd Rank",
+      "Deep Sight"
+    ],
+    "owner": "unified",
+    "rule": "b81c9a43f966c839",
+    "ruleName": "Deep Sight"
+  },
+  {
+    "path": "../data/spells/03/haste.ts",
+    "labels": [
+      "Spells",
+      "3rd Rank",
+      "Haste"
+    ],
+    "owner": "unified",
+    "rule": "c7XDxPzsctmYuzSE",
+    "ruleName": "Haste"
+  },
+  {
+    "path": "../data/spells/03/heroism.ts",
+    "labels": [
+      "Spells",
+      "3rd Rank",
+      "Heroism"
+    ],
+    "owner": "unified",
+    "rule": "keYu5XASPQMG9ySn",
+    "ruleName": "Heroism"
+  },
+  {
+    "path": "../data/spells/04/darkened-sight.ts",
+    "labels": [
+      "Spells",
+      "4th Rank",
+      "Darkened Sight"
+    ],
+    "owner": "unified",
+    "rule": "41d37a3df593b5ad",
+    "ruleName": "Darkened Sight"
+  },
+  {
+    "path": "../data/spells/04/painful-vibrations.ts",
+    "labels": [
+      "Spells",
+      "4th Rank",
+      "Painful Vibrations"
+    ],
+    "owner": "unified",
+    "rule": "kalzkQPrWPSQoiP7",
+    "ruleName": "Painful Vibrations"
+  },
+  {
+    "path": "../data/spells/04/travelers-transit.ts",
+    "labels": [
+      "Spells",
+      "4th Rank",
+      "Traveler's Transit"
+    ],
+    "owner": "unified",
+    "rule": "18bc95ae2d6d3ace",
+    "ruleName": "Traveler's Transit"
+  },
+  {
+    "path": "../data/spells/04/vision-of-death.ts",
+    "labels": [
+      "Spells",
+      "4th Rank",
+      "Vision of Death"
+    ],
+    "owner": "unified",
+    "rule": "qqtfN6GdJ8mlq2gN",
+    "ruleName": "Vision of Death"
+  },
+  {
+    "path": "../data/spells/04/vital-beacon.ts",
+    "labels": [
+      "Spells",
+      "4th Rank",
+      "Vital Beacon"
+    ],
+    "owner": "unified",
+    "rule": "9omwMbuv9NfE6baa",
+    "ruleName": "Vital Beacon"
+  },
+  {
+    "path": "../data/spells/04/whispers-of-the-void.ts",
+    "labels": [
+      "Spells",
+      "4th Rank",
+      "Whispers of the Void"
+    ],
+    "owner": "unified",
+    "rule": "1a86539c83ada4df",
+    "ruleName": "Whispers of the Void"
+  },
+  {
+    "path": "../data/spells/05/freezing-rain.ts",
+    "labels": [
+      "Spells",
+      "5th Rank",
+      "Freezing Rain"
+    ],
+    "owner": "unified",
+    "rule": "27c220f0d16755d9",
+    "ruleName": "Freezing Rain"
+  },
+  {
+    "path": "../data/spells/05/wind-jump.ts",
+    "labels": [
+      "Spells",
+      "5th Rank",
+      "Wind Jump"
+    ],
+    "owner": "unified",
+    "rule": "655912f5fae5bb2d",
+    "ruleName": "Wind Jump"
+  }
+]

@@ -1,0 +1,24 @@
+<section class="mau-panel mau-manager">
+  <header class="mau-header"><div><h2><i class="fa-solid fa-gears"></i> Automations</h2><p>{{enabled}} enabled &bull; {{total}} total &bull; Changes apply immediately</p></div><div class="mau-buttons"><button type="button" data-action="new"><i class="fa-solid fa-plus"></i> New</button><button type="button" data-action="import"><i class="fa-solid fa-file-import"></i> Import</button><button type="button" data-action="export"><i class="fa-solid fa-file-export"></i> Export</button></div></header>
+  <div class="mau-workspace">
+    <section class="mau-browser" aria-label="Automation library">
+      <label>Search automations<input type="search" data-filter="search" placeholder="Name, category or keyword"></label>
+      <label>Category<select data-filter="category"><option value="all">All automations</option>{{#each categories}}<option value="{{id}}">{{label}}</option>{{/each}}</select></label>
+      <p class="mau-count" data-visible-count></p>
+      <div class="mau-rule-list">{{#each groups}}<div class="mau-rule-row {{#if selected}}mau-selected{{/if}}" data-row data-category="{{group}}" data-search="{{name}} {{categoryName}} {{labels}}">
+        <input type="checkbox" data-enable="{{uuid}}" {{checked isActive}} aria-label="Enable {{name}}">
+        <button type="button" data-select="{{uuid}}"><span>{{name}}</span><small>{{categoryName}}</small></button>
+      </div>{{/each}}</div>
+    </section>
+    <section class="mau-rule-detail" aria-label="Automation definition">{{#if current}}
+      <h3>{{current.name}}</h3>
+      <form data-editor>
+        <label>Name<input type="text" name="automationName" value="{{current.name}}" required></label>
+        <div class="mau-edit-fields"><label>Category<select name="category">{{#each current.categories}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label><label class="mau-enabled"><input type="checkbox" name="enabled" {{checked current.isActive}}> Enabled</label></div>
+        <section class="mau-behaviors"><h4><i class="fa-solid fa-bolt"></i> What It Does</h4>{{#each current.rules}}<div class="mau-behavior"><span class="mau-trigger">{{trigger}}</span><span>{{behavior}}</span><small>{{conditions}} matching conditions</small></div>{{else}}<p>No rules yet. Add a rule in the advanced definition.</p>{{/each}}</section>
+        <details class="mau-advanced"><summary><i class="fa-solid fa-code"></i> Advanced Rule Definition</summary><p>Edit the triggers, conditions and effects for this automation.</p><textarea name="definition" spellcheck="false" aria-label="Automation rule definition">{{current.json}}</textarea></details>
+        <div class="mau-buttons"><button type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Automation</button><button type="button" data-action="restore"><i class="fa-solid fa-rotate-left"></i> Restore Default</button></div>
+      </form>
+    {{else}}<p>The automation library is loading. Open this window again after the GM has initialized the world.</p>{{/if}}</section>
+  </div>
+</section>
