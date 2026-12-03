@@ -1,0 +1,118 @@
+{
+  "id": "muertes-automations",
+  "title": "Muerte's Automation",
+  "description": "Unified PF2e actions, feats, spells, consumables, conditions, exploration, combat and rule editing, with conflict detection.",
+  "version": "14.0.6",
+  "authors": [
+    {
+      "name": "Muerte"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.360",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.1.2"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "lib-wrapper",
+        "type": "module"
+      }
+    ]
+  },
+  "socket": true,
+  "esmodules": [
+    "scripts/automation.js"
+  ],
+  "styles": [
+    "styles/rules.css",
+    "styles/automation.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "languages/en.json"
+    },
+    {
+      "lang": "pl",
+      "name": "Polish",
+      "path": "languages/pl.json"
+    },
+    {
+      "lang": "cn",
+      "name": "\u7b80\u4f53\u4e2d\u6587",
+      "path": "languages/cn.json"
+    },
+    {
+      "lang": "ru",
+      "name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+      "path": "languages/ru.json"
+    },
+    {
+      "lang": "ko",
+      "name": "Korean",
+      "path": "languages/ko.json"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Muerte's Automation",
+      "sorting": "a",
+      "packs": [
+        "effects",
+        "actions",
+        "equipment"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "name": "effects",
+      "label": "Muerte \u2014 Effects",
+      "path": "packs/effects",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "actions",
+      "label": "Muerte \u2014 Actions",
+      "path": "packs/actions",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipment",
+      "label": "Muerte \u2014 Equipment",
+      "path": "packs/equipment",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "url": "https://github.com/muerte0666/muertes-automations",
+  "manifest": "https://raw.githubusercontent.com/muerte0666/muertes-automations/main/manifest.json",
+  "download": "https://github.com/muerte0666/muertes-automations/releases/download/v14.0.6/muertes-automations-14.0.6.zip"
+}
