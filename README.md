@@ -1,6 +1,6 @@
 # Muerte's Automation 14.0.5
 
-A single PF2e automation module for Foundry VTT 14.360+ and PF2e 8.1.2+. Requires libWrapper. Live Foundry acceptance testing remains required; compatibility is not marked verified.
+A single PF2e automation module for Foundry VTT 14.360+ and PF2e 8.1.2+. Requires libWrapper. Foundry 14.371 / PF2e 8.7.2 activation and compendium loading were checked. The manifest records Foundry 14.371 as verified; full gameplay and multiplayer validation remain separate.
 
 Install the muertes-automations directory from the release ZIP into Foundry Data/modules, restart Foundry, and enable Muerte's Automation in the world.
 

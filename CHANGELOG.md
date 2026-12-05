@@ -1,3 +1,8 @@
+## 14.0.7 — Compatibility metadata (2026-12-05)
+
+- Declare Foundry 14.371 as the verified build so Foundry reports compatibility instead of unknown.
+- Based on recorded Foundry 14.371 / PF2e 8.7.2 activation and compendium checks. Runtime files are unchanged from 14.0.6; this is not a new gameplay validation.
+
 ## 14.0.6
 
 - Distribution packaging: Foundry v14 only; public GitHub release delivery.

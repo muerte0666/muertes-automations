@@ -1,17 +1,20 @@
 {
   "product": "muertes-automations",
-  "version": "14.0.6",
+  "version": "14.0.7",
   "repository": "muerte0666/muertes-automations",
-  "zip_sha256": "de5bfc111628ad1c87bb5eba07a9a549515da4c226c82c1504483b663ea97f85",
+  "zip_sha256": "916b0e739ec86485143c2c6ccde6faa277695c5118fb7dfbdedaacfb07c8f09d",
   "files": {
-    "CHANGELOG.md": "466305738cedfa2be5f10a6475e71f583a1b61ba20c38d6bbb47f2312767fe56",
+    "CHANGELOG.md": "67fd5fcf12e381057aefbfb7e7ba29f4ad8367a2a7386425871a1e80fca1bfbe",
+    "LICENSE": "34dd2733320bb4afee49cb72907296238dbfe6c84832bef01778525267bf8957",
+    "MMDS-INSTALL.txt": "f09994a8dfb4a2e1b6028f4f202e7f9eeb10dea17c87a03e5c0f52d845ffa4d9",
+    "README.md": "8bc9a1619099d6bb82d5b7420be6636774c9b850abfb4d353d3d85ac34653a3b",
+    "THIRD-PARTY-NOTICES.md": "497a42598949280581dbe37bba82ed72e2792811d6e4f1956ddf2f894a9c4908",
     "languages/cn.json": "82ac847b866fadd53ee84a07d007365b3885361808b1e0b9160f5b9424ce2b5e",
     "languages/en.json": "8d83e550cae478487f55b77c784561b7b6b8465211d141189af0a87d5cb56435",
     "languages/ko.json": "4bd949ff8272bc595342f646b2f7e5a0f39dfb69560fcb0853c4b119bb689dca",
     "languages/pl.json": "35bf8cce6333fab6da36f2cab1543b3022fddee56db530eb235c16fe55c6aa61",
     "languages/ru.json": "73029f6f888e4135e0b2b56de9e0cf9f7e5ce45188cd1b6d08584a7fe1ca6986",
-    "LICENSE": "34dd2733320bb4afee49cb72907296238dbfe6c84832bef01778525267bf8957",
-    "module.json": "ccf452380cc41349598695c86b97c3aad4a91c9fde17c357d74ca09df9ff53d4",
+    "module.json": "51a735a7f4dfd52b1345854db7849c9f3058109a5b5808dbdedfa87ea0d844fa",
     "packs/actions/000073.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "packs/actions/000075.ldb": "8fd27de9b041ed268ff3b66385dc8cd85c177353d61665afb4cda32d71334792",
     "packs/actions/CURRENT": "ee94d5df103447d2566064eb2d3c2ac4ce95fa2807d8d800ec2426d544f85051",
@@ -24,7 +27,6 @@
     "packs/equipment/000075.ldb": "2d4ff1f34516fa7174b0d88d2c8f8336528b5ccd0171e700833637653f79f2c4",
     "packs/equipment/CURRENT": "ee94d5df103447d2566064eb2d3c2ac4ce95fa2807d8d800ec2426d544f85051",
     "packs/equipment/MANIFEST-000071": "4693163dbf7b8245b6c10ca2e01e3eaccfa0d541158d57bf3aa19c0403a8b52e",
-    "README.md": "f1b81fadf471a0a68bb53914e76e64dfd12d208083ea183d58ea09d7971f0288",
     "remeda-LICENSE": "acf30083045d768ce20640237313ee31a45d548d66ef76df5bb5fb0745479535",
     "rules/config.json": "2226ffb50be0054ca0a92ae85e9e1cbc0094bbe9b9abdb4a919d36374dd5d81f",
     "rules/ownership.json": "21325fe15257a7a51a9a00f77d98e776ff342255d8f6944b467bfcc0dfe2d2b8",
@@ -42,9 +44,7 @@
     "templates/home.hbs": "eac5189a548ed7cae3974120e6555718e4337a4bbb82b4f24aea33b0aa31208a",
     "templates/partials/save.hbs": "bea5dc936af8eb54ff5ff1e4063bce2a0e3a526006c82a16e2eb47cef0de5492",
     "templates/settings.hbs": "0597fa4436d278f9b136c8aba241fcaabe5ad1cf1dde3ffbe13b027d26c4a7a6",
-    "THIRD-PARTY-NOTICES.md": "497a42598949280581dbe37bba82ed72e2792811d6e4f1956ddf2f894a9c4908",
-    "zod-LICENSE": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
-    "MMDS-INSTALL.txt": "f09994a8dfb4a2e1b6028f4f202e7f9eeb10dea17c87a03e5c0f52d845ffa4d9"
+    "zod-LICENSE": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
   },
   "publication_authorized": false
 }

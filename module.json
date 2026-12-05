@@ -2,7 +2,7 @@
   "id": "muertes-automations",
   "title": "Muerte's Automation",
   "description": "Unified PF2e actions, feats, spells, consumables, conditions, exploration, combat and rule editing, with conflict detection.",
-  "version": "14.0.6",
+  "version": "14.0.7",
   "authors": [
     {
       "name": "Muerte"
@@ -10,7 +10,8 @@
   ],
   "compatibility": {
     "minimum": "14.360",
-    "maximum": "14"
+    "maximum": "14",
+    "verified": "14.371"
   },
   "relationships": {
     "systems": [
@@ -50,12 +51,12 @@
     },
     {
       "lang": "cn",
-      "name": "\u7b80\u4f53\u4e2d\u6587",
+      "name": "简体中文",
       "path": "languages/cn.json"
     },
     {
       "lang": "ru",
-      "name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+      "name": "Русский",
       "path": "languages/ru.json"
     },
     {
@@ -78,7 +79,7 @@
   "packs": [
     {
       "name": "effects",
-      "label": "Muerte \u2014 Effects",
+      "label": "Muerte — Effects",
       "path": "packs/effects",
       "type": "Item",
       "system": "pf2e",
@@ -89,7 +90,7 @@
     },
     {
       "name": "actions",
-      "label": "Muerte \u2014 Actions",
+      "label": "Muerte — Actions",
       "path": "packs/actions",
       "type": "Item",
       "system": "pf2e",
@@ -100,7 +101,7 @@
     },
     {
       "name": "equipment",
-      "label": "Muerte \u2014 Equipment",
+      "label": "Muerte — Equipment",
       "path": "packs/equipment",
       "type": "Item",
       "system": "pf2e",
@@ -114,5 +115,5 @@
   "changelog": "CHANGELOG.md",
   "url": "https://github.com/muerte0666/muertes-automations",
   "manifest": "https://raw.githubusercontent.com/muerte0666/muertes-automations/main/manifest.json",
-  "download": "https://github.com/muerte0666/muertes-automations/releases/download/v14.0.6/muertes-automations-14.0.6.zip"
+  "download": "https://github.com/muerte0666/muertes-automations/releases/download/v14.0.7/muertes-automations-14.0.7.zip"
 }
