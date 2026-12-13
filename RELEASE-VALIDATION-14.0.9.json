@@ -1,0 +1,8 @@
+{
+  "actions": 1,
+  "effects": 186,
+  "equipment": 5,
+  "comparison": "Every extracted document matched exactly. Original published LevelDB bytes retained. No compendium changes needed.",
+  "source_14_0_8": "Existing tested authorization, undo/deletion, roll-context and default-migration fixes included; full 77-test suite and release checks passed.",
+  "source_14_0_9": "Navigation-fields and active-origin guards for Bless Ally expiry; three regressions."
+}

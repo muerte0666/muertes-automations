@@ -404,11 +404,14 @@ function registerMythicActions() {
     if (game.users.activeGM?.id === game.user.id) for (const a2 of game.actors ?? []) void syncGodlingGrants(a2);
   });
   Hooks.on("createActor", (actor) => void syncMythicActions(actor));
-  Hooks.on("updateCombat", async (combat) => {
+  Hooks.on("updateCombat", async (combat, changed) => {
     if (game.users.activeGM?.id !== game.user.id || !game.mau?.status.ready) return;
+    if (!["turn", "round"].some((key) => Object.hasOwn(changed ?? {}, key))) return;
+    const origin = combat.combatant?.actor?.uuid;
+    if (!origin) return;
     for (const actor of game.actors ?? []) for (const item2 of actor.items) {
       const f = item2.flags?.[ID];
-      if (f?.blessOrigin === combat.combatant?.actor?.uuid && (f.blessRound !== combat.round || f.blessTurn !== combat.turn)) await game.mau.effects.deleteEmbeddedItem(item2);
+      if (f?.blessOrigin === origin && (f.blessRound !== combat.round || f.blessTurn !== combat.turn)) await game.mau.effects.deleteEmbeddedItem(item2);
     }
   });
   Hooks.on("createItem", (item2) => {
@@ -632,11 +635,20 @@ function validateLibrary(groups) {
   return groups;
 }
 __name(validateLibrary, "validateLibrary");
-function mergeLibrary(current, bundled, disabled = []) {
+var definition = /* @__PURE__ */ __name((group) => {
+  const { isActive, ...rest } = group;
+  const canonical = /* @__PURE__ */ __name((value) => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])])) : value, "canonical");
+  return JSON.stringify(canonical(rest));
+}, "definition");
+function mergeLibrary(current, bundled, disabled = [], previous = {}) {
   const next = structuredClone(current);
-  for (const group of bundled) if (!Object.hasOwn(next, group.uuid)) {
-    next[group.uuid] = structuredClone(group);
-    if (group.legacyPath && disabled.includes(group.legacyPath)) next[group.uuid].isActive = false;
+  for (const group of bundled) {
+    if (!Object.hasOwn(next, group.uuid)) {
+      next[group.uuid] = structuredClone(group);
+      if (group.legacyPath && disabled.includes(group.legacyPath)) next[group.uuid].isActive = false;
+    } else if ((previous[group.uuid] ?? []).some((old) => definition(old) === definition(current[group.uuid]))) {
+      next[group.uuid] = { ...structuredClone(group), isActive: current[group.uuid].isActive };
+    }
   }
   return next;
 }
@@ -671,10 +683,15 @@ async function migrateLibrary(config2) {
   validateLibrary(config2.groups);
   const current = game.settings.get(ID, "rulesV3");
   const schema = game.settings.get(ID, "automationSchema");
-  const next = mergeLibrary(current, config2.groups, schema < 1 ? oldDisabledFiles() : []);
+  const saved = game.settings.get(ID, "automationDefaults") ?? {};
+  const previous = structuredClone(config2.previousDefaults ?? {});
+  for (const [id, group] of Object.entries(saved)) previous[id] = [...previous[id] ?? [], group];
+  const next = mergeLibrary(current, config2.groups, schema < 1 ? oldDisabledFiles() : [], previous);
   if (schema < 1 && !Object.hasOwn(current, "mauFrightened001") && oldFrightened() !== void 0) next.mauFrightened001.isActive = oldFrightened();
   if (JSON.stringify(next) !== JSON.stringify(current)) await game.settings.set(ID, "rulesV3", next);
   if (schema < 1) await game.settings.set(ID, "automationSchema", 1);
+  const defaults = Object.fromEntries(config2.groups.map((g) => [g.uuid, g]));
+  if (JSON.stringify(saved) !== JSON.stringify(defaults)) await game.settings.set(ID, "automationDefaults", defaults);
   await game.settings.set(ID, "ruleVersion3", config2.version);
 }
 __name(migrateLibrary, "migrateLibrary");
@@ -738,10 +755,10 @@ var AutomationsApp = class extends HandlebarsApplicationMixin2(ApplicationV22) {
       this.element.querySelector(`[data-action="${action}"]`)?.addEventListener("click", () => this[action]());
     }
     this.filterRows();
-    const list = this.element.querySelector(".mau-rule-list");
-    list.scrollTop = this.scrollTop;
-    list.addEventListener("scroll", () => {
-      this.scrollTop = list.scrollTop;
+    const list2 = this.element.querySelector(".mau-rule-list");
+    list2.scrollTop = this.scrollTop;
+    list2.addEventListener("scroll", () => {
+      this.scrollTop = list2.scrollTop;
     });
   }
   filterRows() {
@@ -764,12 +781,12 @@ var AutomationsApp = class extends HandlebarsApplicationMixin2(ApplicationV22) {
     if (!game.user.isGM) return;
     try {
       const form = this.element.querySelector("[data-editor]");
-      const definition = JSON.parse(form.elements.definition.value);
+      const definition2 = JSON.parse(form.elements.definition.value);
       const group = {
         ...structuredClone(this.library()[this.selected]),
-        baseRules: definition.baseRules,
-        complexRules: definition.complexRules,
-        handlerRules: definition.handlerRules,
+        baseRules: definition2.baseRules,
+        complexRules: definition2.complexRules,
+        handlerRules: definition2.handlerRules,
         name: form.elements.automationName.value.trim(),
         group: form.elements.category.value,
         isActive: form.elements.enabled.checked
@@ -1274,6 +1291,125 @@ function showName(obj) {
 }
 __name(showName, "showName");
 
+// current/scripts/remote.js
+var pending2 = /* @__PURE__ */ new Set();
+var object = /* @__PURE__ */ __name((v) => v !== null && typeof v === "object" && !Array.isArray(v), "object");
+var string = /* @__PURE__ */ __name((v) => typeof v === "string" && v.length > 0 && v.length <= 512, "string");
+var list = /* @__PURE__ */ __name((v) => Array.isArray(v) && v.length <= 100, "list");
+var schemas = {
+  addEmbeddedItem: { actorUuid: string, itemUuid: string, data: object },
+  createEmbeddedItem: { actorUuid: string, data: object },
+  deleteEmbeddedItem: { itemUuid: string },
+  updateEmbeddedItem: { itemUuid: string, data: object },
+  decreaseCondition: { actorUuid: string, conditionSlug: string, options: object },
+  increaseCondition: { actorUuid: string, conditionSlug: string, options: object },
+  toggleCondition: { actorUuid: string, conditionSlug: string, options: object },
+  addCondition: { actorUuid: string, conditionSlug: string, options: object },
+  removeCondition: { actorUuid: string, conditionSlug: string },
+  rollSave: { actorUuid: string, save: string, args: object },
+  deleteChatMessage: { chatMessageUuid: string },
+  updateChatMessage: { chatMessageUuid: string, tokenId: string, reroll: object },
+  promptChoice: { actorUuid: string, param: object },
+  addItemToActor: { actorId: string, itemData: object },
+  addItemsToActor: { actorId: string, itemData: list },
+  removeEffect: { actorId: string, effect: string },
+  removeConditionFromActor: { actorId: string, condition: string },
+  addConditionToActor: { actorId: string, condition: string, messageId: string },
+  increaseConditionToActor: { actorId: string, condition: string },
+  decreaseConditionToActor: { actorId: string, condition: string },
+  decreaseEffectForActor: { actorId: string, effect: string },
+  increaseEffectForActor: { actorId: string, effect: string },
+  "muertes-automations.actorRollSaveThrow": { target: string, save: string, params: object },
+  createDocumentsParent: { parent: string, data: list },
+  updateItem: { itemId: string, data: object },
+  deleteItem: { itemId: string },
+  changeCarryTypeToWorn: { itemId: string },
+  updateMessageContent: { messageId: string, content: /* @__PURE__ */ __name((v) => typeof v === "string", "content") },
+  updateMessageFlags: { messageId: string, flags: object }
+};
+var optional = /* @__PURE__ */ new Set(["addEmbeddedItem.data", "addConditionToActor.messageId"]);
+var escape2 = /* @__PURE__ */ __name((v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), "escape");
+function validateRemotePayload(name, payload) {
+  if (name === "sendGMNotification") {
+    if (typeof payload !== "string" || payload.length > 2e3) throw Error("Invalid notification.");
+    return payload;
+  }
+  const schema = Object.hasOwn(schemas, name) ? schemas[name] : void 0;
+  if (!schema || !object(payload)) throw Error("Unknown or malformed automation request.");
+  if (JSON.stringify(payload).length > 1e5) throw Error("Automation request is too large.");
+  const inspect = /* @__PURE__ */ __name((value, depth = 0) => {
+    if (depth > 20) throw Error("Automation request is too deeply nested.");
+    if (value && typeof value === "object") for (const [key, child] of Object.entries(value)) {
+      if (key.split(".").some((k) => ["__proto__", "constructor", "prototype", "ownership", "permission"].includes(k))) throw Error("Unsafe automation request field.");
+      inspect(child, depth + 1);
+    }
+  }, "inspect");
+  inspect(payload);
+  for (const key of Object.keys(payload)) if (!Object.hasOwn(schema, key)) throw Error(`Unexpected request field: ${key}`);
+  for (const [key, check] of Object.entries(schema)) {
+    if (payload[key] === void 0 && optional.has(`${name}.${key}`)) continue;
+    if (!check(payload[key])) throw Error(`Invalid request field: ${key}`);
+  }
+  if (payload.save && !["fortitude", "reflex", "will"].includes(payload.save)) throw Error("Invalid saving throw.");
+  if (payload.conditionSlug && !Object.hasOwn(CONFIG.PF2E.conditionTypes ?? {}, payload.conditionSlug)) throw Error("Invalid condition.");
+  return payload;
+}
+__name(validateRemotePayload, "validateRemotePayload");
+async function authorizeRemote(name, payload, user) {
+  if (!game.mau?.status.enabled || !user?.id || game.users.get(user.id) !== user || !user.active) throw Error("Unauthenticated automation request.");
+  validateRemotePayload(name, payload);
+  if (name === "sendGMNotification") {
+    if (!game.user.isGM) throw Error("Notifications require a GM recipient.");
+    return;
+  }
+  const documents = [];
+  for (const key of ["actorUuid", "actorId", "itemUuid", "itemId", "chatMessageUuid", "target", "parent"]) {
+    if (!payload[key]) continue;
+    if (key === "itemUuid" && name === "addEmbeddedItem") continue;
+    const doc = await fromUuid(payload[key]);
+    const expected = key.startsWith("actor") || key === "target" || key === "parent" ? "Actor" : key.startsWith("item") ? "Item" : "ChatMessage";
+    if (!doc || doc.documentName !== expected) throw Error("Automation target is missing or has the wrong document type.");
+    documents.push(doc);
+  }
+  if (payload.messageId) {
+    const doc = game.messages.get(payload.messageId);
+    if (!doc) throw Error("Automation message is missing.");
+    documents.push(doc);
+  }
+  if (payload.reroll) {
+    for (const key of ["updateCondition", "removeItem", "addItem", "deleteChatMessage"]) {
+      if (!list(payload.reroll[key])) throw Error("Invalid reroll records.");
+      for (const record of payload.reroll[key]) {
+        const uuid4 = key === "deleteChatMessage" ? record : record?.actor;
+        if (!string(uuid4)) throw Error("Invalid reroll target.");
+        const doc = await fromUuid(uuid4);
+        if (!doc) throw Error("Reroll target is missing.");
+        documents.push(doc);
+      }
+    }
+  }
+  if (!documents.length) throw Error("An automation target is required.");
+  const action = name.startsWith("delete") ? "delete" : "update";
+  if (documents.some((doc) => !doc.canUserModify(game.user, action))) throw Error("This recipient cannot modify the automation target.");
+  if (user.isGM || documents.every((doc) => doc.canUserModify(user, action))) return;
+  if (pending2.has(user.id)) throw Error("An automation approval is already pending for this user.");
+  pending2.add(user.id);
+  try {
+    const approved = await foundry.applications.api.DialogV2.confirm({ window: { title: "Approve automation request" }, content: `<p>${escape2(user.name)} requests <strong>${escape2(name)}</strong> on ${documents.map((d) => escape2(d.name ?? d.uuid)).join(", ")}.</p><p>This request affects documents they do not control. Approve only if it matches the action being played.</p><pre style="max-height:300px;overflow:auto;white-space:pre-wrap">${escape2(JSON.stringify(payload, null, 2))}</pre>`, rejectClose: false, yes: { default: false }, no: { default: true } });
+    if (approved !== true) throw Error("Automation request declined.");
+  } finally {
+    pending2.delete(user.id);
+  }
+}
+__name(authorizeRemote, "authorizeRemote");
+function secureQuery(name, handler) {
+  return async (payload, { user } = {}) => {
+    await authorizeRemote(name, payload, user);
+    return handler(payload);
+  };
+}
+__name(secureQuery, "secureQuery");
+
 // .build/rules/src/socket.ts
 var SOCKET_NAME = `module.${moduleName}`;
 var ADD_ITEM_SOCKET_TYPE = "addItemToActor";
@@ -1298,71 +1434,76 @@ function executeAsGM(type, payload) {
 }
 __name(executeAsGM, "executeAsGM");
 function socketListener() {
-  game.socket.on(SOCKET_NAME, async ({ type, payload }) => {
+  game.socket.on(SOCKET_NAME, async ({ type, payload }, senderId) => {
     if (!isActiveGM()) {
       return;
     }
-    switch (type) {
-      case ADD_ITEM_SOCKET_TYPE:
-        addItemToActor(await fromUuid(payload.actorId), payload.itemData);
-        break;
-      case ADD_ITEMS_SOCKET_TYPE:
-        addItemsToActor(await fromUuid(payload.actorId), payload.itemData);
-        break;
-      case REMOVE_EFFECT_SOCKET_TYPE:
-        deleteEffectFromActor(await fromUuid(payload.actorId), payload.effect);
-        break;
-      case REMOVE_CONDITION_SOCKET_TYPE:
-        removeConditionFromActor(await fromUuid(payload.actorId), payload.condition);
-        break;
-      case ADD_CONDITION_SOCKET_TYPE:
-        addConditionForActor(await fromUuid(payload.actorId), payload.condition, payload.messageId);
-        break;
-      case ACTOR_ROLL_SOCKET_TYPE:
-        const { target, save, params } = payload;
-        await actorRollSaveThrow(await fromUuid(target), save, {
-          dc: params.dc,
-          item: await fromUuid(params.item),
-          origin: await fromUuid(params.origin),
-          extraRollOptions: params.extraRollOptions
-        });
-        break;
-      case INCREASE_CONDITION_SOCKET_TYPE:
-        increaseConditionByStepForActor(await fromUuid(payload.actorId), payload.condition);
-        break;
-      case DECREASE_CONDITION_SOCKET_TYPE:
-        decreaseConditionByStepForActor(await fromUuid(payload.actorId), payload.condition);
-        break;
-      case DECREASE_EFFECT_SOCKET_TYPE:
-        decreaseBadgeEffect(await fromUuid(payload.actorId), payload.effect);
-        break;
-      case INCREASE_EFFECT_SOCKET_TYPE:
-        increaseBadgeEffect(await fromUuid(payload.actorId), payload.effect);
-        break;
-      case CREATE_DOCUMENTS_PARENT_SOCKET_TYPE:
-        createDocumentsParent(await fromUuid(payload.parent), payload.data);
-        break;
-      case SEND_GM_NOTIFICATION_SOCKET_TYPE:
-        sendGMNotification(payload);
-        break;
-      case UPDATE_ITEM_SOCKET_TYPE:
-        updateItem(await fromUuid(payload.itemId), payload.data);
-        break;
-      case DELETE_ITEM_SOCKET_TYPE:
-        deleteItem(await fromUuid(payload.itemId));
-        break;
-      case CHANGE_CARRY_TYPE_TO_WORN_SOCKET_TYPE:
-        changeCarryTypeToWorn(await fromUuid(payload.itemId));
-        break;
-      case UPDATE_MESSAGE_CONTENT_SOCKET_TYPE:
-        updateMessageContent(game.messages.get(payload.messageId), payload.content);
-        break;
-      case UPDATE_MESSAGE_FLAGS_SOCKET_TYPE:
-        updateMessageFlags(game.messages.get(payload.messageId), payload.flags);
-        break;
-      default:
-        console.error("Unknown socket message:" + type);
-        break;
+    try {
+      await authorizeRemote(type, payload, game.users.get(senderId));
+      switch (type) {
+        case ADD_ITEM_SOCKET_TYPE:
+          await addItemToActor(await fromUuid(payload.actorId), payload.itemData);
+          break;
+        case ADD_ITEMS_SOCKET_TYPE:
+          await addItemsToActor(await fromUuid(payload.actorId), payload.itemData);
+          break;
+        case REMOVE_EFFECT_SOCKET_TYPE:
+          await deleteEffectFromActor(await fromUuid(payload.actorId), payload.effect);
+          break;
+        case REMOVE_CONDITION_SOCKET_TYPE:
+          await removeConditionFromActor(await fromUuid(payload.actorId), payload.condition);
+          break;
+        case ADD_CONDITION_SOCKET_TYPE:
+          await addConditionForActor(await fromUuid(payload.actorId), payload.condition, payload.messageId);
+          break;
+        case ACTOR_ROLL_SOCKET_TYPE:
+          const { target, save, params } = payload;
+          await actorRollSaveThrow(await fromUuid(target), save, {
+            dc: params.dc,
+            item: await fromUuid(params.item),
+            origin: await fromUuid(params.origin),
+            extraRollOptions: params.extraRollOptions
+          });
+          break;
+        case INCREASE_CONDITION_SOCKET_TYPE:
+          await increaseConditionByStepForActor(await fromUuid(payload.actorId), payload.condition);
+          break;
+        case DECREASE_CONDITION_SOCKET_TYPE:
+          await decreaseConditionByStepForActor(await fromUuid(payload.actorId), payload.condition);
+          break;
+        case DECREASE_EFFECT_SOCKET_TYPE:
+          await decreaseBadgeEffect(await fromUuid(payload.actorId), payload.effect);
+          break;
+        case INCREASE_EFFECT_SOCKET_TYPE:
+          await increaseBadgeEffect(await fromUuid(payload.actorId), payload.effect);
+          break;
+        case CREATE_DOCUMENTS_PARENT_SOCKET_TYPE:
+          await createDocumentsParent(await fromUuid(payload.parent), payload.data);
+          break;
+        case SEND_GM_NOTIFICATION_SOCKET_TYPE:
+          await sendGMNotification(payload);
+          break;
+        case UPDATE_ITEM_SOCKET_TYPE:
+          await updateItem(await fromUuid(payload.itemId), payload.data);
+          break;
+        case DELETE_ITEM_SOCKET_TYPE:
+          await deleteItem(await fromUuid(payload.itemId));
+          break;
+        case CHANGE_CARRY_TYPE_TO_WORN_SOCKET_TYPE:
+          await changeCarryTypeToWorn(await fromUuid(payload.itemId));
+          break;
+        case UPDATE_MESSAGE_CONTENT_SOCKET_TYPE:
+          await updateMessageContent(game.messages.get(payload.messageId), payload.content);
+          break;
+        case UPDATE_MESSAGE_FLAGS_SOCKET_TYPE:
+          await updateMessageFlags(game.messages.get(payload.messageId), payload.flags);
+          break;
+        default:
+          console.error("Unknown socket message:" + type);
+          break;
+      }
+    } catch (error) {
+      console.error("Muerte automation request rejected", error);
     }
   });
 }
@@ -1637,7 +1778,7 @@ function updateMessageFlags(message, flags) {
     return;
   }
   if (!isActiveGM()) {
-    executeAsGM(UPDATE_MESSAGE_CONTENT_SOCKET_TYPE, { messageId: message.id, flags });
+    executeAsGM(UPDATE_MESSAGE_FLAGS_SOCKET_TYPE, { messageId: message.id, flags });
     return;
   }
   message.update({ flags });
@@ -1645,8 +1786,8 @@ function updateMessageFlags(message, flags) {
 __name(updateMessageFlags, "updateMessageFlags");
 async function stealthRoll(actor, effect3) {
   const updateStealthEffect = /* @__PURE__ */ __name(function(roll, outcome, msg, evt) {
-    const list = msg?.flags?.pf2e?.modifiers.filter((a2) => a2.enabled) ?? [];
-    const map = list.reduce(function(map2, obj) {
+    const list2 = msg?.flags?.pf2e?.modifiers.filter((a2) => a2.enabled) ?? [];
+    const map = list2.reduce(function(map2, obj) {
       map2[obj.type] = obj.modifier;
       return map2;
     }, {});
@@ -2123,13 +2264,13 @@ async function processReroll(reroll) {
     if (actor) {
       const condition = actor.itemTypes.condition.find((c) => c.id === data.id);
       if (condition) {
-        if (data.source !== void 0) {
-          await game.mau.effects.updateEmbeddedItem(condition, data.source);
+        if ((data.source ?? data.data) !== void 0) {
+          await game.mau.effects.updateEmbeddedItem(condition, data.source ?? data.data);
         } else {
           await game.mau.effects.deleteEmbeddedItem(condition);
         }
-      } else if (data.source !== void 0) {
-        await game.mau.effects.createEmbeddedItem(actor, data.source);
+      } else if ((data.source ?? data.data) !== void 0) {
+        await game.mau.effects.createEmbeddedItem(actor, data.source ?? data.data);
       }
     }
   }
@@ -3097,9 +3238,9 @@ function floatSafeRemainder(val, step) {
 }
 __name(floatSafeRemainder, "floatSafeRemainder");
 var EVALUATING = /* @__PURE__ */ Symbol("evaluating");
-function defineLazy(object, key, getter) {
+function defineLazy(object2, key, getter) {
   let value = void 0;
-  Object.defineProperty(object, key, {
+  Object.defineProperty(object2, key, {
     get() {
       if (value === EVALUATING) {
         return void 0;
@@ -3111,7 +3252,7 @@ function defineLazy(object, key, getter) {
       return value;
     },
     set(v) {
-      Object.defineProperty(object, key, {
+      Object.defineProperty(object2, key, {
         value: v
         // configurable: true,
       });
@@ -3916,7 +4057,7 @@ function datetime(args) {
   return new RegExp(`^${dateSource}T(?:${timeRegex})$`);
 }
 __name(datetime, "datetime");
-var string = /* @__PURE__ */ __name((params) => {
+var string2 = /* @__PURE__ */ __name((params) => {
   const regex = params ? `[\\s\\S]{${params?.minimum ?? 0},${params?.maximum ?? ""}}` : `[\\s\\S]*`;
   return new RegExp(`^${regex}$`);
 }, "string");
@@ -4476,7 +4617,7 @@ var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
 });
 var $ZodString = /* @__PURE__ */ $constructor("$ZodString", (inst, def) => {
   $ZodType.init(inst, def);
-  inst._zod.pattern = [...inst?._zod.bag?.patterns ?? []].pop() ?? string(inst._zod.bag);
+  inst._zod.pattern = [...inst?._zod.bag?.patterns ?? []].pop() ?? string2(inst._zod.bag);
   inst._zod.parse = (payload, _) => {
     if (def.coerce)
       try {
@@ -7287,7 +7428,7 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
       return this.check(_overwrite(fn));
     },
     optional() {
-      return optional(this);
+      return optional2(this);
     },
     exactOptional() {
       return exactOptional(this);
@@ -7296,7 +7437,7 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
       return nullable(this);
     },
     nullish() {
-      return optional(nullable(this));
+      return optional2(nullable(this));
     },
     nonoptional(params) {
       return nonoptional(this, params);
@@ -7445,10 +7586,10 @@ var ZodString = /* @__PURE__ */ $constructor("ZodString", (inst, def) => {
   inst.time = (params) => inst.check(time2(params));
   inst.duration = (params) => inst.check(duration2(params));
 });
-function string2(params) {
+function string3(params) {
   return _string(ZodString, params);
 }
-__name(string2, "string");
+__name(string3, "string");
 var ZodStringFormat = /* @__PURE__ */ $constructor("ZodStringFormat", (inst, def) => {
   $ZodStringFormat.init(inst, def);
   _ZodString.init(inst, def);
@@ -7884,13 +8025,13 @@ var ZodOptional = /* @__PURE__ */ $constructor("ZodOptional", (inst, def) => {
   inst._zod.processJSONSchema = (ctx, json, params) => optionalProcessor(inst, ctx, json, params);
   inst.unwrap = () => inst._zod.def.innerType;
 });
-function optional(innerType) {
+function optional2(innerType) {
   return new ZodOptional({
     type: "optional",
     innerType
   });
 }
-__name(optional, "optional");
+__name(optional2, "optional");
 var ZodExactOptional = /* @__PURE__ */ $constructor("ZodExactOptional", (inst, def) => {
   $ZodExactOptional.init(inst, def);
   ZodType.init(inst, def);
@@ -8040,13 +8181,13 @@ function superRefine(fn, params) {
 __name(superRefine, "superRefine");
 
 // .build/assistant/src/_zod/system/predication.ts
-var zEqualTo = strictObject({ eq: tuple([string2(), union([string2(), number2()])]) });
-var zGreaterThan = strictObject({ gt: tuple([string2(), union([string2(), number2()])]) });
-var zGreaterThanEqualTo = strictObject({ gte: tuple([string2(), union([string2(), number2()])]) });
-var zLessThan = strictObject({ lt: tuple([string2(), union([string2(), number2()])]) });
-var zLessThanEqualTo = strictObject({ lte: tuple([string2(), union([string2(), number2()])]) });
+var zEqualTo = strictObject({ eq: tuple([string3(), union([string3(), number2()])]) });
+var zGreaterThan = strictObject({ gt: tuple([string3(), union([string3(), number2()])]) });
+var zGreaterThanEqualTo = strictObject({ gte: tuple([string3(), union([string3(), number2()])]) });
+var zLessThan = strictObject({ lt: tuple([string3(), union([string3(), number2()])]) });
+var zLessThanEqualTo = strictObject({ lte: tuple([string3(), union([string3(), number2()])]) });
 var zBinaryOperation = union([zEqualTo, zGreaterThan, zGreaterThanEqualTo, zLessThan, zLessThanEqualTo]);
-var zAtom = union([string2(), zBinaryOperation]);
+var zAtom = union([string3(), zBinaryOperation]);
 var zConjunction = strictObject({ and: lazy(() => array(zPredicateStatement)) });
 var zDisjunction = strictObject({ or: lazy(() => array(zPredicateStatement)) });
 var zExclusiveDisjunction = strictObject({ xor: lazy(() => array(zPredicateStatement)) });
@@ -8077,26 +8218,26 @@ var zRawPredicate = array(zPredicateStatement);
 // .build/assistant/src/_zod/types.ts
 var zFalse = literal(false);
 var zObject = custom((data) => e7(data));
-var zSlugField = /* @__PURE__ */ __name((camel = null) => string2().nonempty().transform((arg) => game.pf2e.system.sluggify(arg, { camel })), "zSlugField");
+var zSlugField = /* @__PURE__ */ __name((camel = null) => string3().nonempty().transform((arg) => game.pf2e.system.sluggify(arg, { camel })), "zSlugField");
 var zTrue = literal(true);
 
 // .build/assistant/src/_zod/rules/base.ts
-var zRuleValue = union([string2(), number2(), boolean2(), zObject]);
+var zRuleValue = union([string3(), number2(), boolean2(), zObject]);
 var zRuleElementSource = looseObject({
-  key: string2(),
-  slug: string2().optional(),
-  label: string2().optional(),
+  key: string3(),
+  slug: string3().optional(),
+  label: string3().optional(),
   priority: number2().optional(),
   ignored: boolean2().optional(),
   predicate: zRawPredicate.optional(),
   requiresEquipped: boolean2().optional(),
   requiresInvestment: boolean2().optional(),
-  spinoff: string2().optional()
+  spinoff: string3().optional()
 });
 var zRuleElementSchema = looseObject({
-  key: string2().nonempty(),
+  key: string3().nonempty(),
   slug: zSlugField().nullable().default(null),
-  label: string2().nonempty().optional(),
+  label: string3().nonempty().optional(),
   priority: int().default(100),
   ignored: boolean2().default(false),
   predicate: zRawPredicate.default([]),
@@ -8107,17 +8248,17 @@ var zRuleElementSchema = looseObject({
 
 // .build/assistant/src/_zod/rules/choice-set.ts
 var zPickableThing = strictObject({
-  value: union([string2(), number2(), zObject]),
-  label: string2(),
-  img: string2().optional(),
+  value: union([string3(), number2(), zObject]),
+  label: string3(),
+  img: string3().optional(),
   predicate: zRawPredicate.optional(),
-  group: string2().optional()
+  group: string3().optional()
 });
 var zChoiceSetOwnedItems = strictObject({
   ownedItems: boolean2(),
   includeHandwraps: boolean2().optional(),
   predicate: zRawPredicate.optional(),
-  types: array(string2())
+  types: array(string3())
 });
 var zChoiceSetAttacks = strictObject({
   attacks: boolean2().optional(),
@@ -8125,13 +8266,13 @@ var zChoiceSetAttacks = strictObject({
   predicate: zRawPredicate.optional()
 });
 var zChoiceSetPackQuery = strictObject({
-  itemType: string2().optional(),
+  itemType: string3().optional(),
   pack: boolean2().optional(),
   filter: zRawPredicate.optional(),
   slugsAsValues: boolean2().optional()
 });
 var zChoiceSetConfig = strictObject({
-  config: string2(),
+  config: string3(),
   predicate: zRawPredicate.optional()
 });
 var zChoiceSetObject = union([
@@ -8142,25 +8283,25 @@ var zChoiceSetObject = union([
 ]);
 var zChoiceSetSource = zRuleElementSource.extend({
   key: literal("ChoiceSet"),
-  choices: union([array(zPickableThing), zChoiceSetObject, string2()]).optional(),
+  choices: union([array(zPickableThing), zChoiceSetObject, string3()]).optional(),
   selection: zRuleValue.optional(),
-  prompt: string2().optional(),
-  adjustName: union([boolean2(), string2()]).optional(),
+  prompt: string3().optional(),
+  adjustName: union([boolean2(), string3()]).optional(),
   allowedDrops: strictObject({
-    label: string2().optional(),
+    label: string3().optional(),
     predicate: zRawPredicate.optional()
   }).optional(),
-  flag: string2().optional(),
+  flag: string3().optional(),
   actorFlag: boolean2().optional(),
-  rollOption: string2().optional(),
+  rollOption: string3().optional(),
   allowNoSelection: boolean2().optional()
 });
 
 // .build/assistant/src/_zod/rules/token-mark.ts
 var zTokenMarkSource = zRuleElementSource.extend({
   key: literal("TokenMark"),
-  slug: string2().optional(),
-  uuid: string2().optional()
+  slug: string3().optional(),
+  uuid: string3().optional()
 });
 
 // .build/assistant/src/_zod/type-guards.ts
@@ -8314,12 +8455,7 @@ async function normalizeMessage(chatMessage) {
   if (chatMessage.actor && chatMessage.token) {
     data.speaker = { actor: chatMessage.actor, token: chatMessage.token };
   }
-  if ((data.item?.slug ?? data.item?.system?.slug) === "taunt") {
-    for (const target of utils_exports.User.getTargets()) {
-      if (target.actor && target.document) data.targets.push({ actor: target.actor, token: target.document });
-    }
-    if (!data.targets.length && chatMessage.target) data.targets.push({ actor: chatMessage.target.actor, token: chatMessage.target.token });
-  } else if (chatMessage.target) {
+  if (chatMessage.target) {
     data.targets.push({ actor: chatMessage.target.actor, token: chatMessage.target.token });
   } else {
     const userTargets = utils_exports.User.getTargets();
@@ -8472,19 +8608,19 @@ var Socket = class {
   }
   #updateQueue = new foundry.utils.Semaphore(1);
   constructor() {
-    CONFIG.queries[`${Module.id}.addEmbeddedItem`] = this.#addEmbeddedItem;
-    CONFIG.queries[`${Module.id}.createEmbeddedItem`] = this.#createEmbeddedItem;
-    CONFIG.queries[`${Module.id}.deleteEmbeddedItem`] = this.#deleteEmbeddedItem;
-    CONFIG.queries[`${Module.id}.updateEmbeddedItem`] = this.#updateEmbeddedItem;
-    CONFIG.queries[`${Module.id}.decreaseCondition`] = this.#decreaseCondition;
-    CONFIG.queries[`${Module.id}.increaseCondition`] = this.#increaseCondition;
-    CONFIG.queries[`${Module.id}.toggleCondition`] = this.#toggleCondition;
-    CONFIG.queries[`${Module.id}.addCondition`] = this.#addCondition;
-    CONFIG.queries[`${Module.id}.removeCondition`] = this.#removeCondition;
-    CONFIG.queries[`${Module.id}.rollSave`] = this.#rollSave;
-    CONFIG.queries[`${Module.id}.deleteChatMessage`] = this.#deleteChatMessage;
-    CONFIG.queries[`${Module.id}.updateChatMessage`] = this.#updateChatMessage;
-    CONFIG.queries[`${Module.id}.promptChoice`] = this.#promptChoice;
+    CONFIG.queries[`${Module.id}.addEmbeddedItem`] = secureQuery("addEmbeddedItem", this.#addEmbeddedItem);
+    CONFIG.queries[`${Module.id}.createEmbeddedItem`] = secureQuery("createEmbeddedItem", this.#createEmbeddedItem);
+    CONFIG.queries[`${Module.id}.deleteEmbeddedItem`] = secureQuery("deleteEmbeddedItem", this.#deleteEmbeddedItem);
+    CONFIG.queries[`${Module.id}.updateEmbeddedItem`] = secureQuery("updateEmbeddedItem", this.#updateEmbeddedItem);
+    CONFIG.queries[`${Module.id}.decreaseCondition`] = secureQuery("decreaseCondition", this.#decreaseCondition);
+    CONFIG.queries[`${Module.id}.increaseCondition`] = secureQuery("increaseCondition", this.#increaseCondition);
+    CONFIG.queries[`${Module.id}.toggleCondition`] = secureQuery("toggleCondition", this.#toggleCondition);
+    CONFIG.queries[`${Module.id}.addCondition`] = secureQuery("addCondition", this.#addCondition);
+    CONFIG.queries[`${Module.id}.removeCondition`] = secureQuery("removeCondition", this.#removeCondition);
+    CONFIG.queries[`${Module.id}.rollSave`] = secureQuery("rollSave", this.#rollSave);
+    CONFIG.queries[`${Module.id}.deleteChatMessage`] = secureQuery("deleteChatMessage", this.#deleteChatMessage);
+    CONFIG.queries[`${Module.id}.updateChatMessage`] = secureQuery("updateChatMessage", this.#updateChatMessage);
+    CONFIG.queries[`${Module.id}.promptChoice`] = secureQuery("promptChoice", this.#promptChoice);
   }
   async #executeAsActor(actor, name, data) {
     const primaryUser = utils_exports.Actor.getPrimaryUser(actor);
@@ -8517,7 +8653,7 @@ var Socket = class {
       rollOptions
     };
     const target = data.target ? { actor: data.target.actor.uuid, token: data.target.token.uuid } : null;
-    const roll = data.roll?.total && data.roll?.degreeOfSuccess ? { total: data.roll.total, degreeOfSuccess: data.roll.degreeOfSuccess } : null;
+    const roll = data.roll?.total != null && data.roll?.degreeOfSuccess != null ? { total: data.roll.total, degreeOfSuccess: data.roll.degreeOfSuccess } : null;
     effectSource.system.context = {
       origin,
       target,
@@ -8573,9 +8709,9 @@ var Socket = class {
   }
   async deleteEmbeddedItems(items) {
     const returnValue = [];
-    items.forEach(async (item2) => {
+    for (const item2 of items) {
       returnValue.push(...await game.mau.effects.deleteEmbeddedItem(item2));
-    });
+    }
     return returnValue;
   }
   async deleteEmbeddedItem(item2) {
@@ -8615,7 +8751,7 @@ var Socket = class {
     }
     const conditions2 = actor.itemTypes.condition.filter((c) => c.slug === conditionSlug && !c.isLocked);
     if (conditions2.length !== 0) {
-      const returnValue = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, data: c.toObject() }));
+      const returnValue = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, source: c.toObject() }));
       for (const condition of conditions2) {
         const currentValue = condition._source.system.value.value;
         const newValue = e5(currentValue) ? Math.max(currentValue - (value ?? 1), 0) : null;
@@ -8648,7 +8784,7 @@ var Socket = class {
     }
     const conditions2 = actor.itemTypes.condition.filter((c) => c.slug === conditionSlug && !c.isLocked);
     if (conditions2.length !== 0) {
-      const returnValue = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, data: c.toObject() }));
+      const returnValue = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, source: c.toObject() }));
       for (const condition of conditions2) {
         const newValue = (() => {
           const currentValue = condition._source.system.value.value;
@@ -8743,10 +8879,10 @@ var Socket = class {
       return await this.#executeAsActor(actor, "removeCondition", { actorUuid: actor.uuid, conditionSlug }) ?? [];
     }
     const conditions2 = actor.itemTypes.condition.filter((c) => c.slug === conditionSlug && !c.isLocked);
-    const conditionSources = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, data: c.toObject() }));
-    conditions2.forEach(async (condition) => {
+    const conditionSources = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, source: c.toObject() }));
+    for (const condition of conditions2) {
       await condition.delete();
-    });
+    }
     return conditionSources;
   }
   async #removeCondition({
@@ -8845,7 +8981,7 @@ var Socket = class {
   }
   async deleteChatMessage(chatMessage) {
     if (!chatMessage.canUserModify(game.user, "delete")) {
-      await this.#executeAsGM("deleteChatMessage", { chatMessageUuid: chatMessage.uuid });
+      return await this.#executeAsGM("deleteChatMessage", { chatMessageUuid: chatMessage.uuid });
     }
     if (chatMessage.flags["muertes-automations"]?.process !== false) return;
     await chatMessage.delete();
@@ -8857,10 +8993,10 @@ var Socket = class {
   }
   async updateChatMessage(chatMessage, tokenId, reroll) {
     if (!chatMessage.canUserModify(game.user, "update")) {
-      await this.#executeAsGM("updateChatMessage", { chatMessageUuid: chatMessage.uuid, tokenId, reroll });
+      return await this.#executeAsGM("updateChatMessage", { chatMessageUuid: chatMessage.uuid, tokenId, reroll });
     }
-    this.#updateQueue.add(() => {
-      chatMessage.update({ flags: { "muertes-automations": { process: false, reroll: { [tokenId]: reroll } } } });
+    return this.#updateQueue.add(() => {
+      return chatMessage.update({ flags: { "muertes-automations": { process: false, reroll: { [tokenId]: reroll } } } });
     });
   }
   async #updateChatMessage({
@@ -10435,8 +10571,8 @@ async function collectRemnant(_rule, context) {
   const data = effect2("Spirit Remnant", context.item);
   data.system.level.value = result.level;
   data.flags[ID2].remnant = { sourceName: result.name, level: result.level, collectedAt: game.time.worldTime };
-  const escape3 = /* @__PURE__ */ __name((s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), "escape");
-  data.system.description.value = `<p>Collected from ${escape3(result.name)} (level ${result.level}).</p><p>One spirit remnant in your spirit dwelling. Remove when spent or purified before daily preparations.</p><p><a href="https://2e.aonprd.com/Actions.aspx?ID=1160">Collect Spirit Remnant</a></p>`;
+  const escape4 = /* @__PURE__ */ __name((s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), "escape");
+  data.system.description.value = `<p>Collected from ${escape4(result.name)} (level ${result.level}).</p><p>One spirit remnant in your spirit dwelling. Remove when spent or purified before daily preparations.</p><p><a href="https://2e.aonprd.com/Actions.aspx?ID=1160">Collect Spirit Remnant</a></p>`;
   await game.mau.effects.createEmbeddedItem(actor, data);
 }
 __name(collectRemnant, "collectRemnant");
@@ -10689,6 +10825,7 @@ globalThis.Hooks.once("init", () => {
     }, "useAction")
   };
   game.settings.register(ID, "automationSchema", { scope: "world", config: false, type: Number, default: 0 });
+  game.settings.register(ID, "automationDefaults", { scope: "world", config: false, type: Object, default: {} });
   game.settings.registerMenu(ID, "automations", { name: "Automations", label: "Manage Automations", icon: "fas fa-gears", type: AutomationsApp, restricted: true });
   registerHome();
 });
@@ -11964,7 +12101,7 @@ async function demoralize(rule, mm) {
   }
 }
 __name(demoralize, "demoralize");
-function escape2(rule, mm) {
+function escape3(rule, mm) {
   [
     ...getAllEffectBySourceIdAndOwner(mm.mainActor, effectUUID("zol83j7l2cBSmY3a"), mm.targetActor.uuid),
     ...getAllEffectBySourceIdAndOwner(mm.mainActor, effectUUID("5MNn6cmXxbORB8x8"), mm.targetActor.uuid)
@@ -11972,7 +12109,7 @@ function escape2(rule, mm) {
     deleteItem(e10);
   });
 }
-__name(escape2, "escape");
+__name(escape3, "escape");
 function trueShapeBomb(rule, mm) {
   ui.notifications.info(`${mm.mainActor.name} fails saving-throw. Need to delete morph/polymorph effects from actor`);
 }
@@ -14716,7 +14853,7 @@ var ReadyGlobalVariablesHook = class {
       "feint": feint,
       "feintCriticalFailure": feintCriticalFailure,
       "demoralize": demoralize,
-      "escape": escape2,
+      "escape": escape3,
       "trueShapeBomb": trueShapeBomb,
       "masterStrike": masterStrike,
       "handleMasterStrikeResult": handleMasterStrikeResult,
@@ -16712,7 +16849,7 @@ function startSustainedSpells(combatant, encounter, userId) {
 }
 __name(startSustainedSpells, "startSustainedSpells");
 function createSustainMessage(combatant, effectsByActor) {
-  const list = effectsByActor.map((m) => {
+  const list2 = effectsByActor.map((m) => {
     const duration3 = m.system.expired ? game.i18n.localize("PF2E.EffectPanel.Expired") : getRemainingDurationLabel(m.remainingDuration.remaining, m.system.start.initiative ?? 0, m.system.duration.expiry);
     return `
             <li data-item-id="${m.uuid}" data-owner-id="${combatant.actor.uuid}" class="spell-message-item">
@@ -16728,7 +16865,7 @@ function createSustainMessage(combatant, effectsByActor) {
   });
   const content = `<div class="spell-message">
         <p>Sustain spells or dismiss</p>
-        <ul>${list.join("")}</ul>
+        <ul>${list2.join("")}</ul>
     </div>`;
   ChatMessage.create({
     flags: {

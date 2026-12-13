@@ -1,3 +1,19 @@
+## 14.0.9 — 2026-12-13
+
+- Run Bless Ally expiry checks only on turn or round changes, avoiding scans of every world actor and item for combat flag writes from metrics, reactions and other modules.
+- Skip expiry work when there is no active source actor; preserve cleanup of stale effects for the current source on real navigation.
+- Preserve the existing compendium bytes; all 192 extracted documents match the rebuilt content.
+- Add regressions for flag-only updates, source-specific expiry and navigation without an actor. Live GM turn latency and multiplayer acceptance remain unmeasured.
+
+## 14.0.8 — 2026-12-12
+
+- Validate authenticated remote mutation requests; require recipient approval for cross-owner operations.
+- Await bulk item and condition deletions and chat undo writes; restore condition snapshots consistently, including older undo records.
+- Preserve critical-failure and zero-total roll context.
+- Upgrade unchanged bundled defaults using historical definitions while preserving custom edits and disabled states.
+- Restore pinned dependency metadata and add release consistency checks.
+- Automated regression coverage expanded; live multiplayer acceptance remains required.
+
 ## 14.0.7 — Compatibility metadata (2026-12-05)
 
 - Declare Foundry 14.371 as the verified build so Foundry reports compatibility instead of unknown.

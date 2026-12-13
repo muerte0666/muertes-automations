@@ -21,11 +21,21 @@ export function validateLibrary(groups) {
   return groups;
 }
 
-export function mergeLibrary(current,bundled,disabled=[]) {
+const definition = group => {
+  const {isActive,...rest}=group;
+  const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value;
+  return JSON.stringify(canonical(rest));
+};
+
+export function mergeLibrary(current,bundled,disabled=[],previous={}) {
   const next=structuredClone(current);
-  for (const group of bundled) if (!Object.hasOwn(next,group.uuid)) {
-    next[group.uuid]=structuredClone(group);
-    if (group.legacyPath && disabled.includes(group.legacyPath)) next[group.uuid].isActive=false;
+  for (const group of bundled) {
+    if (!Object.hasOwn(next,group.uuid)) {
+      next[group.uuid]=structuredClone(group);
+      if (group.legacyPath && disabled.includes(group.legacyPath)) next[group.uuid].isActive=false;
+    } else if ((previous[group.uuid]??[]).some(old=>definition(old)===definition(current[group.uuid]))) {
+      next[group.uuid]={...structuredClone(group),isActive:current[group.uuid].isActive};
+    }
   }
   return next;
 }
@@ -49,10 +59,15 @@ export async function migrateLibrary(config) {
   validateLibrary(config.groups);
   const current=game.settings.get(ID,"rulesV3");
   const schema=game.settings.get(ID,"automationSchema");
-  const next=mergeLibrary(current,config.groups,schema<1?oldDisabledFiles():[]);
+  const saved=game.settings.get(ID,"automationDefaults")??{};
+  const previous=structuredClone(config.previousDefaults??{});
+  for(const [id,group] of Object.entries(saved))previous[id]=[...(previous[id]??[]),group];
+  const next=mergeLibrary(current,config.groups,schema<1?oldDisabledFiles():[],previous);
   if(schema<1&&!Object.hasOwn(current,"mauFrightened001")&&oldFrightened()!==undefined)next.mauFrightened001.isActive=oldFrightened();
   // Preserve all existing rule edits, disabled states and custom groups.
   if (JSON.stringify(next)!==JSON.stringify(current)) await game.settings.set(ID,"rulesV3",next);
   if (schema<1) await game.settings.set(ID,"automationSchema",1);
+  const defaults=Object.fromEntries(config.groups.map(g=>[g.uuid,g]));
+  if(JSON.stringify(saved)!==JSON.stringify(defaults))await game.settings.set(ID,"automationDefaults",defaults);
   await game.settings.set(ID,"ruleVersion3",config.version);
 }
