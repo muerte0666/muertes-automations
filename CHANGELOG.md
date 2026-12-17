@@ -1,3 +1,8 @@
+## 14.0.10 — 2026-12-17
+
+- Send embedded effects without inherited permission metadata.
+- Queue cross-owner approvals, show condition and effect names, and treat a declined socket request as a normal decision.
+
 ## 14.0.9 — 2026-12-13
 
 - Run Bless Ally expiry checks only on turn or round changes, avoiding scans of every world actor and item for combat flag writes from metrics, reactions and other modules.

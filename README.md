@@ -1,4 +1,4 @@
-# Muerte's Automation 14.0.9
+# Muerte's Automation 14.0.10
 
 A single PF2e automation module for Foundry VTT 14.360+ and PF2e 8.1.2+. Requires libWrapper. Foundry 14.371 / PF2e 8.7.2 activation and compendium loading were checked. The manifest records Foundry 14.371 as verified; full gameplay and multiplayer validation remain separate.
 
@@ -33,3 +33,5 @@ Eternal Legend preserves the supplied macro's world flag and managed effect, wit
 14.0.4 corrects the Godling workflow: configuration remains on the Godling and casting is granted to the designated hierophant. Domain, spell and recipient are saved on the Godling, and the granted action records its source. Shared-pool requests are verified against the requesting chat message’s author and serialized per Godling to avoid spending the same Focus Point twice. Domain selection is configuration, so the designation entry has no combat action cost. The hierophant’s level determines the cast rank. Other domain-to-spell pairings are selected by the player; Destruction is bound automatically to Cry. Live Foundry multiplayer verification remains required.
 
 14.0.9 validates remote mutation payloads against Foundry-authenticated senders. Requests affecting documents the sender does not control require approval by the receiving owner or GM. Rejected requests make no changes. Untouched historical defaults receive bundled rule updates while edited groups, custom groups and enabled states are preserved. Restore Default remains available for customized groups.
+
+14.0.10 omits inherited item permission metadata from remote creation requests and queues cross-owner approvals in order.

@@ -1292,7 +1292,7 @@ function showName(obj) {
 __name(showName, "showName");
 
 // current/scripts/remote.js
-var pending2 = /* @__PURE__ */ new Set();
+var approvalQueue = Promise.resolve();
 var object = /* @__PURE__ */ __name((v) => v !== null && typeof v === "object" && !Array.isArray(v), "object");
 var string = /* @__PURE__ */ __name((v) => typeof v === "string" && v.length > 0 && v.length <= 512, "string");
 var list = /* @__PURE__ */ __name((v) => Array.isArray(v) && v.length <= 100, "list");
@@ -1329,6 +1329,38 @@ var schemas = {
 };
 var optional = /* @__PURE__ */ new Set(["addEmbeddedItem.data", "addConditionToActor.messageId"]);
 var escape2 = /* @__PURE__ */ __name((v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), "escape");
+function embeddedItemSource(source2) {
+  const { ownership, permission, ...data } = source2;
+  return data;
+}
+__name(embeddedItemSource, "embeddedItemSource");
+var AutomationDeclined = class extends Error {
+  static {
+    __name(this, "AutomationDeclined");
+  }
+};
+async function confirmAutomation(name, payload, user, documents) {
+  const target = escape2(documents[0].token?.name ?? documents[0].name ?? documents[0].documentName);
+  const items = [payload.itemData ?? payload.data].flat().filter(object);
+  let action = escape2(name.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase());
+  if (name === "addConditionToActor") action = `apply <strong>${escape2(payload.condition)}</strong>`;
+  if (["addItemToActor", "addItemsToActor", "createEmbeddedItem", "createDocumentsParent"].includes(name)) {
+    action = `add <strong>${items.map((item2) => escape2(item2.name || item2.type || "item")).join(", ")}</strong>`;
+  }
+  const approved = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Approve automation request" },
+    content: `<p><strong>${escape2(user.name)}</strong> wants to ${action} on <strong>${target}</strong>.</p>
+      <details><summary>Request details</summary>
+        <p>Affected documents: ${documents.map((doc) => escape2(doc.token?.name ?? doc.name ?? doc.uuid)).join(", ")}</p>
+        <pre style="max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere">${escape2(JSON.stringify(payload, null, 2))}</pre>
+      </details>`,
+    rejectClose: false,
+    yes: { label: "Approve", default: false },
+    no: { label: "Decline", default: true }
+  });
+  if (approved !== true) throw new AutomationDeclined("Automation request declined.");
+}
+__name(confirmAutomation, "confirmAutomation");
 function validateRemotePayload(name, payload) {
   if (name === "sendGMNotification") {
     if (typeof payload !== "string" || payload.length > 2e3) throw Error("Invalid notification.");
@@ -1392,14 +1424,10 @@ async function authorizeRemote(name, payload, user) {
   const action = name.startsWith("delete") ? "delete" : "update";
   if (documents.some((doc) => !doc.canUserModify(game.user, action))) throw Error("This recipient cannot modify the automation target.");
   if (user.isGM || documents.every((doc) => doc.canUserModify(user, action))) return;
-  if (pending2.has(user.id)) throw Error("An automation approval is already pending for this user.");
-  pending2.add(user.id);
-  try {
-    const approved = await foundry.applications.api.DialogV2.confirm({ window: { title: "Approve automation request" }, content: `<p>${escape2(user.name)} requests <strong>${escape2(name)}</strong> on ${documents.map((d) => escape2(d.name ?? d.uuid)).join(", ")}.</p><p>This request affects documents they do not control. Approve only if it matches the action being played.</p><pre style="max-height:300px;overflow:auto;white-space:pre-wrap">${escape2(JSON.stringify(payload, null, 2))}</pre>`, rejectClose: false, yes: { default: false }, no: { default: true } });
-    if (approved !== true) throw Error("Automation request declined.");
-  } finally {
-    pending2.delete(user.id);
-  }
+  const approval = approvalQueue.then(() => confirmAutomation(name, payload, user, documents));
+  approvalQueue = approval.catch(() => {
+  });
+  await approval;
 }
 __name(authorizeRemote, "authorizeRemote");
 function secureQuery(name, handler) {
@@ -1503,7 +1531,7 @@ function socketListener() {
           break;
       }
     } catch (error) {
-      console.error("Muerte automation request rejected", error);
+      if (!(error instanceof AutomationDeclined)) console.error("Muerte automation request rejected", error);
     }
   });
 }
@@ -1515,7 +1543,7 @@ async function addItemToActor(actor, itemData, messageId) {
     return;
   }
   if (!actor?.canUserModify(game.user, "update")) {
-    executeAsGM(ADD_ITEM_SOCKET_TYPE, { actorId: actor.uuid, itemData });
+    executeAsGM(ADD_ITEM_SOCKET_TYPE, { actorId: actor.uuid, itemData: embeddedItemSource(itemData) });
     return;
   }
   let res = await actor.createEmbeddedDocuments("Item", [itemData]);
@@ -1537,7 +1565,7 @@ function addItemsToActor(actor, itemData) {
     return;
   }
   if (!actor?.canUserModify(game.user, "update")) {
-    executeAsGM(ADD_ITEMS_SOCKET_TYPE, { actorId: actor.uuid, itemData });
+    executeAsGM(ADD_ITEMS_SOCKET_TYPE, { actorId: actor.uuid, itemData: itemData.map(embeddedItemSource) });
     return;
   }
   actor.createEmbeddedDocuments("Item", itemData);
@@ -1724,7 +1752,7 @@ function createDocumentsParent(parent, data) {
     return;
   }
   if (!parent.canUserModify(game.user, "update")) {
-    executeAsGM(CREATE_DOCUMENTS_PARENT_SOCKET_TYPE, { data, parent: parent.uuid });
+    executeAsGM(CREATE_DOCUMENTS_PARENT_SOCKET_TYPE, { data: data.map(embeddedItemSource), parent: parent.uuid });
     return;
   }
   CONFIG.Item.documentClass.createDocuments(data, { parent });
@@ -8694,7 +8722,7 @@ var Socket = class {
   }
   async createEmbeddedItem(actor, data) {
     if (!actor.canUserModify(game.user, "update")) {
-      return await this.#executeAsActor(actor, "createEmbeddedItem", { actorUuid: actor.uuid, data }) ?? [];
+      return await this.#executeAsActor(actor, "createEmbeddedItem", { actorUuid: actor.uuid, data: embeddedItemSource(data) }) ?? [];
     }
     const createdItem = await actor.createEmbeddedDocuments("Item", [data]);
     return createdItem.map((i2) => ({ actor: actor.uuid, item: i2.uuid }));

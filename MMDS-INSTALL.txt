@@ -1,3 +1,3 @@
-Muerte module distribution candidate
-Install using the published manifest URL once this release is live.
-Foundry v14 only. This candidate is not published or enabled.
+Version 14.0.10. Foundry VTT v14 only.
+Install or update using https://raw.githubusercontent.com/muerte0666/muertes-automations/main/manifest.json
+Exact release ZIP: https://github.com/muerte0666/muertes-automations/releases/download/v14.0.10/muertes-automations-14.0.10.zip

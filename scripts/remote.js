@@ -1,7 +1,6 @@
 // Sender identities come from Foundry's query metadata or socket callback,
 // never from fields supplied inside the request payload.
-const ID = 'muertes-automations';
-const pending = new Set();
+let approvalQueue = Promise.resolve();
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const string = v => typeof v === 'string' && v.length > 0 && v.length <= 512;
 const list = v => Array.isArray(v) && v.length <= 100;
@@ -36,6 +35,36 @@ const schemas = {
 };
 const optional = new Set(['addEmbeddedItem.data','addConditionToActor.messageId']);
 const escape = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Embedded items inherit their permissions from the receiving actor.
+export function embeddedItemSource(source) {
+  const {ownership, permission, ...data} = source;
+  return data;
+}
+
+export class AutomationDeclined extends Error {}
+
+async function confirmAutomation(name, payload, user, documents) {
+  const target = escape(documents[0].token?.name ?? documents[0].name ?? documents[0].documentName);
+  const items = [payload.itemData ?? payload.data].flat().filter(object);
+  let action = escape(name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase());
+  if (name === 'addConditionToActor') action = `apply <strong>${escape(payload.condition)}</strong>`;
+  if (['addItemToActor','addItemsToActor','createEmbeddedItem','createDocumentsParent'].includes(name)) {
+    action = `add <strong>${items.map(item => escape(item.name || item.type || 'item')).join(', ')}</strong>`;
+  }
+  const approved = await foundry.applications.api.DialogV2.confirm({
+    window: {title: 'Approve automation request'},
+    content: `<p><strong>${escape(user.name)}</strong> wants to ${action} on <strong>${target}</strong>.</p>
+      <details><summary>Request details</summary>
+        <p>Affected documents: ${documents.map(doc => escape(doc.token?.name ?? doc.name ?? doc.uuid)).join(', ')}</p>
+        <pre style="max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere">${escape(JSON.stringify(payload,null,2))}</pre>
+      </details>`,
+    rejectClose: false,
+    yes: {label: 'Approve', default: false},
+    no: {label: 'Decline', default: true}
+  });
+  if (approved !== true) throw new AutomationDeclined('Automation request declined.');
+}
 
 export function validateRemotePayload(name, payload) {
   if(name==='sendGMNotification'){
@@ -95,14 +124,9 @@ export async function authorizeRemote(name,payload,user) {
   const action=name.startsWith('delete')?'delete':'update';
   if(documents.some(doc=>!doc.canUserModify(game.user,action)))throw Error('This recipient cannot modify the automation target.');
   if(user.isGM||documents.every(doc=>doc.canUserModify(user,action)))return;
-  // Cross-owner effects remain possible, but arbitrary payloads cannot borrow
-  // another user's authority silently. Show the entire escaped request.
-  if(pending.has(user.id))throw Error('An automation approval is already pending for this user.');
-  pending.add(user.id);
-  try{
-    const approved=await foundry.applications.api.DialogV2.confirm({window:{title:'Approve automation request'},content:`<p>${escape(user.name)} requests <strong>${escape(name)}</strong> on ${documents.map(d=>escape(d.name??d.uuid)).join(', ')}.</p><p>This request affects documents they do not control. Approve only if it matches the action being played.</p><pre style="max-height:300px;overflow:auto;white-space:pre-wrap">${escape(JSON.stringify(payload,null,2))}</pre>`,rejectClose:false,yes:{default:false},no:{default:true}});
-    if(approved!==true)throw Error('Automation request declined.');
-  }finally{pending.delete(user.id);}
+  const approval = approvalQueue.then(() => confirmAutomation(name, payload, user, documents));
+  approvalQueue = approval.catch(() => {});
+  await approval;
 }
 
 export function secureQuery(name,handler) {
