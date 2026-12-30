@@ -1,3 +1,3 @@
-Version 14.1.0. Foundry VTT v14 only.
+Version 14.1.2. Foundry VTT v14 only.
 Install or update using https://raw.githubusercontent.com/muerte0666/muertes-automations/main/manifest.json
-Exact release ZIP: https://github.com/muerte0666/muertes-automations/releases/download/v14.1.0/muertes-automations-14.1.0.zip
+Exact release ZIP: https://github.com/muerte0666/muertes-automations/releases/download/v14.1.2/muertes-automations-14.1.2.zip

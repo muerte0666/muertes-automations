@@ -120,3 +120,9 @@
 |  | `.build/rules/src/handlers/kineticist.ts` | `spikeSkinDamage` | open |
 | Offer the transfer for a tree without an alliance | `.build/rules/src/hooks/tree.ts` | `isProtectorTree`, `treeAlliance`, `listen` | open |
 | Fix the blood magic popup never opening | `.build/rules/src/rule/index.ts` | `MessageForHandling`, `constructor` | open |
+
+## 14.1.2
+
+| Change | Source file | Function | In this repository |
+|---|---|---|---|
+| Let the protector tree also protect an ally in its own square | `.build/rules/src/hooks/tree.ts` | `listen` | open |

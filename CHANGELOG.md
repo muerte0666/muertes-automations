@@ -1,3 +1,9 @@
+## 14.1.2
+
+Thanks to Umek for contributing this change.
+
+- Offer the Protector Tree and Timber Sentinel transfer to an ally in the tree's own square too.
+
 ## 14.1.0
 
 Thanks to Umek for reviewing Automations and contributing fixes and test coverage.
