@@ -12798,8 +12798,9 @@ async function dashOfHerbs(rule, mm) {
     return;
   }
   const dieSize = type === "injuries" ? "d10" : "d8";
-  const roll = new GlobalNamespace.DamageRoll(`((floor((max(6,@actor.level)-6)/2)+2)${dieSize}+4)[healing]`);
-  roll.evaluateSync();
+  const dice = Math.floor((Math.max(6, mm.mainActor?.level ?? 6) - 6) / 2) + 2;
+  const roll = new GlobalNamespace.DamageRoll(`(${dice}${dieSize}+4)[healing]`);
+  await roll.evaluate();
   roll.toMessage(
     {
       speaker: foundry.utils.deepClone(mm.speaker),

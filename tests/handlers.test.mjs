@@ -24,6 +24,7 @@ const run = async (name, mm, rule = {}) => { await handlers[name](mod.HandlerRul
 const unhandled = [];
 process.on('unhandledRejection', e => unhandled.push(e.stack));
 for (const [label, options] of Object.entries({
+  'every dialog confirmed': {ok: true},
   'every dialog closed with the X': {ok: false},
   'nobody targeted': {target: false},
   'an actor without a token': {hasToken: false}
@@ -63,6 +64,13 @@ test('Dehydrate damage grows every second rank', async () => {
     await run('dehydrateEffect', mm);
     assert.equal(created('Hero')[0].system.rules[0].alterations[0].value.formula, formula);
   }
+});
+
+test('Dash of Herbs points its healing at the target', async () => {
+  answer.wait = F.pressOk;
+  const {mm, ot} = setup();
+  await run('dashOfHerbs', mm);
+  assert.equal(log.find(l => l[0] === 'rollMessage')[2].flags.pf2e.context.target.token, ot.uuid);
 });
 
 test('First Attack is switched off after attacking your own hunted prey only', async () => {

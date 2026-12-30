@@ -264,6 +264,11 @@ test('closing the choice of a Warding Statuette with the X is no error', async (
   assert.equal(dialogs.length, 1); assert.ok(hero);
 });
 
+test('Dash of Herbs finds the token of its target', async () => {
+  const {hero, mm} = fight({item: 'dash-of-herbs', type: 'feat'}); hero.level = 6; answer.wait = {type: 'confused'}; delete mm.targetToken?.document;
+  await assert.doesNotReject(mod.dashOfHerbs({}, mm));
+});
+
 test('Hunt Prey, Demoralize and Aura of Courage work for a character without a token', async () => {
   const {mm} = fight(); mm.mainToken = undefined;
   await mod.huntPrey({}, mm); await mod.demoralize({}, mm); mod.auraOfCourage({}, mm);
