@@ -64,3 +64,13 @@ test('a condition that is there already is raised, not added again', async () =>
     assert.deepEqual(orc.itemTypes.condition.map(c => c.value), [expected]);
   }
 });
+
+test('the Slowed of Freezing Rain ends by itself', async () => {
+  for (const index of [0, 1]) {
+    const {orc, ot, it} = fight({type: 'spell', item: 'freezing-rain'});
+    log.length = 0;
+    await game.mau.engine.handlers[`mau.___data_spells_05_freezing_rain_ts.${index}`]({}, {event: {speaker: {actor: orc, token: ot}, origin: {}, targets: [], item: it, rollOptions: []}});
+    const made = created('Orc');
+    assert.deepEqual(made.map(d => [d.type, d.system.duration?.unit]), [['effect', 'rounds']]);
+  }
+});

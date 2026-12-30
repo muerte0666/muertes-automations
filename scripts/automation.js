@@ -10489,6 +10489,16 @@ __export(freezing_rain_exports, {
   path: () => path40
 });
 var path40 = ["Spells", "5th Rank", "Freezing Rain"];
+async function freezingRainSlowed(actor, value) {
+  const condition = game.pf2e.ConditionManager.getCondition("slowed");
+  const effect3 = foundry.utils.deepClone(EMPTY_EFFECT);
+  effect3._id = foundry.utils.randomID();
+  effect3.name = `Effect: Freezing Rain (Slowed ${value})`;
+  effect3.system.slug = "effect-freezing-rain-slowed";
+  effect3.system.duration = { value: 1, unit: "rounds", sustained: false, expiry: "turn-end" };
+  effect3.system.rules = [{ key: "GrantItem", uuid: condition.sourceId, onDeleteActions: { grantee: "cascade" }, alterations: [{ mode: "override", property: "badge-value", itemType: "condition", value }] }];
+  return game.mau.effects.createEmbeddedItem(actor, effect3);
+}
 var actions39 = [
   {
     trigger: "saving-throw",
@@ -10498,9 +10508,7 @@ var actions39 = [
       if (!data.origin) return;
       if (!data.item?.isOfType("spell")) return;
       const reroll = assistant_exports.createReroll();
-      reroll.updateCondition.push(
-        ...await game.mau.effects.addCondition(data.speaker.actor, "slowed", { value: 1 })
-      );
+      reroll.removeItem.push(...await freezingRainSlowed(data.speaker.actor, 1));
       return reroll;
     }, "process")
   },
@@ -10512,9 +10520,7 @@ var actions39 = [
       if (!data.origin) return;
       if (!data.item?.isOfType("spell")) return;
       const reroll = assistant_exports.createReroll();
-      reroll.updateCondition.push(
-        ...await game.mau.effects.addCondition(data.speaker.actor, "slowed", { value: 2 })
-      );
+      reroll.removeItem.push(...await freezingRainSlowed(data.speaker.actor, 2));
       return reroll;
     }, "process")
   }
