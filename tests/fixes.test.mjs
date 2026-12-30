@@ -208,3 +208,24 @@ test('the DC of sickened is not written to a condition that is gone by then', as
   assert.equal(again.getFlag(F.ID, 'dc'), 20);
   F.settingsStore.delete(`${F.ID}.conditionDC`);
 });
+
+test('effect lines are drawn once, also when a token is refreshed twice in a row', async () => {
+  const chain = target => new Proxy(target, {get: (t, k, r) => k in t || typeof k === 'symbol' ? Reflect.get(t, k, r) : () => r});
+  class Container { constructor() { this.children = []; this.position = {set() {}}; this.anchor = {set() {}}; return chain(this); } addChild(c) { this.children.push(c); c.parent = this; return c; } removeChildren() { this.children = []; } destroy() { const all = this.parent?.children, i = all?.findIndex(c => c === this || c.key === this.key) ?? -1; if (i >= 0) all.splice(i, 1); } then = undefined; key = Math.random(); tokenId = undefined; specialLayer = undefined; }
+  const saved = {PIXI: globalThis.PIXI, containers: foundry.canvas.containers, iface: canvas.interface, high: canvas.tokens.highlightObjects, config: CONFIG.Canvas.objectBorderThickness, style: CONFIG.canvasTextStyle};
+  globalThis.PIXI = {Graphics: Container}; foundry.canvas.containers = {PreciseText: class extends Container { constructor(text) { super(); this.text = text; } }};
+  canvas.interface = new Container(); canvas.tokens.highlightObjects = true; CONFIG.Canvas.objectBorderThickness = 4; CONFIG.canvasTextStyle = {clone: () => ({})};
+  try {
+    const {orc, ot, ht} = fight();
+    orc.add({name: 'Held', slug: 'held', system: {context: {origin: {token: ht.uuid}}, rules: [{key: 'GrantItem', flag: 'grabbed'}]}});
+    const drawn = Object.assign(ot.object, {visible: true, layer: new Container()});
+    F.settingsStore.set(`${F.ID}.showEffectRelationship`, 'always');
+    await Promise.all([1, 2].map(() => mod.refreshEffects(drawn, {redrawEffects: true})));
+    assert.equal(canvas.interface.children.length, 1);
+    await Promise.all([1, 2].map(() => mod.drawAdditionalLine.call(drawn, () => {})));
+    assert.equal(drawn.layer.children.length, 1);
+  } finally {
+    F.settingsStore.delete(`${F.ID}.showEffectRelationship`);
+    globalThis.PIXI = saved.PIXI; foundry.canvas.containers = saved.containers; canvas.interface = saved.iface; canvas.tokens.highlightObjects = saved.high; CONFIG.Canvas.objectBorderThickness = saved.config; CONFIG.canvasTextStyle = saved.style;
+  }
+});

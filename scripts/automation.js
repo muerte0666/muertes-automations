@@ -14560,7 +14560,7 @@ async function drawAdditionalLine(wrapped, ...args) {
     return;
   }
   for (const uuid4 in effects) {
-    const tokenOwnerOfEffect = (await fromUuid(uuid4))?.object;
+    const tokenOwnerOfEffect = fromUuidSync(uuid4)?.object;
     if (!tokenOwnerOfEffect) {
       continue;
     }
@@ -14648,7 +14648,7 @@ async function refreshPosition(token, flags) {
     return;
   }
   for (const layer of lll) {
-    const tokenOwnerOfEffect = (await fromUuid(layer.tokenOwnerId))?.object;
+    const tokenOwnerOfEffect = fromUuidSync(layer.tokenOwnerId)?.object;
     if (!tokenOwnerOfEffect) {
       continue;
     }
@@ -14674,7 +14674,7 @@ async function refreshPositionOwner(tokenOwnerOfEffect, flags) {
     const label = layer.children[0].text;
     layer.clear();
     layer.removeChildren();
-    const token = (await fromUuid(layer.tokenId))?.object;
+    const token = fromUuidSync(layer.tokenId)?.object;
     if (!token) {
       continue;
     }
@@ -14706,7 +14706,7 @@ async function refreshEffects(token, flags) {
     l?.destroy({ children: true });
   });
   for (const uuid4 in effects) {
-    const tokenOwnerOfEffect = (await fromUuid(uuid4))?.object;
+    const tokenOwnerOfEffect = fromUuidSync(uuid4)?.object;
     if (!tokenOwnerOfEffect) {
       continue;
     }
