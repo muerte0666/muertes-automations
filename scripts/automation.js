@@ -15393,8 +15393,15 @@ var LifeLinkRenderMessageHook = class {
       }
       const source2 = await fromUuid(data.source);
       const target = await fromUuid(data.target);
-      await source2.update({ "system.attributes.hp.value": source2.system.attributes.hp.value - data.value });
-      await target.update({ "system.attributes.hp.value": target.system.attributes.hp.value + data.value });
+      if (!source2 || !target) {
+        ui.notifications.warn("Life Link: the source or target no longer exists.");
+        return;
+      }
+      if (message.getFlag(moduleName, "hpTransferDone")) return;
+      await message.setFlag(moduleName, "hpTransferDone", true);
+      const hp = (a) => a.system.attributes.hp;
+      await source2.update({ "system.attributes.hp.value": Math.max(0, hp(source2).value - data.value) });
+      await target.update({ "system.attributes.hp.value": Math.min(hp(target).max, hp(target).value + data.value) });
       const content = html.querySelector(".message-content");
       content?.querySelector("a.life-link")?.remove();
       content?.append(foundry.utils.parseHTML(`
@@ -15414,8 +15421,14 @@ var LifeLinkRenderMessageHook = class {
       }
       const source2 = await fromUuid(data.source);
       const target = await fromUuid(data.target);
-      await source2.update({ "system.attributes.hp.value": source2.system.attributes.hp.value + data.value });
-      await target.update({ "system.attributes.hp.value": target.system.attributes.hp.value - data.value });
+      if (!source2 || !target) {
+        ui.notifications.warn("Life Link: the source or target no longer exists.");
+        return;
+      }
+      await message.unsetFlag(moduleName, "hpTransferDone");
+      const hp = (a) => a.system.attributes.hp;
+      await source2.update({ "system.attributes.hp.value": Math.min(hp(source2).max, hp(source2).value + data.value) });
+      await target.update({ "system.attributes.hp.value": Math.max(0, hp(target).value - data.value) });
       const content = html.querySelector(".message-content");
       content?.querySelector(".life-link-undo-data")?.remove();
       let text = data?.baseText || `Life Link ${data.value} HP to ${target.name}`;

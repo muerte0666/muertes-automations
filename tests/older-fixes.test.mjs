@@ -81,3 +81,15 @@ test('damage that is passed on counts Hit Points, not what the shield lost', asy
   assert.equal(created('Hero')[0].system.rules[0].value, 5);
   assert.ok(hero);
 });
+
+test('Life Link: a card moves its Hit Points once, and not beyond the limits', async () => {
+  const hero = new Actor({name: 'Hero', hp: {value: 28, max: 30, temp: 0}}), orc = new Actor({name: 'Orc', hp: {value: 3, max: 30, temp: 0}}), clicks = [];
+  const msg = message({actor: hero, flags: {[ID]: {hpTransfer: {source: orc.uuid, target: hero.uuid, value: 5}}}});
+  const html = {querySelector: s => s === 'a.life-link' ? {addEventListener: (_e, f) => clicks.push(f)} : s === '.message-content' ? {querySelector: () => null, append() {}, innerHTML: ''} : null};
+  hookOf('renderChatMessage', 'LifeLinkRenderMessageHook').listen(msg, html);
+  await clicks[0]({});
+  assert.deepEqual([orc.system.attributes.hp.value, hero.system.attributes.hp.value], [0, 30]);
+  orc.system.attributes.hp.value = 20; hero.system.attributes.hp.value = 10;
+  await clicks[0]({});
+  assert.deepEqual([orc.system.attributes.hp.value, hero.system.attributes.hp.value], [20, 10]);
+});
