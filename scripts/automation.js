@@ -15301,7 +15301,7 @@ var LifeLinkMessageHook = class {
         content: `<strong>Damage Transfer</strong><br>
                 <a class="content-link life-link">
                     <i class="fa-solid fa-heart-pulse"></i>
-                    Life Link ${decreaseDamage} HP to ${message.actor.name}
+                    Life Link ${decreaseDamage} HP to ${popupEscape(message.actor.name)}
                 </a>
             `,
         whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
@@ -15324,7 +15324,7 @@ var LifeLinkMessageHook = class {
         content: `<strong>Damage Transfer</strong><br>
                 <a class="content-link life-link">
                     <i class="fa-solid fa-heart-pulse"></i>
-                    Life Link ${decreaseDamage} HP to ${message.actor.name}
+                    Life Link ${decreaseDamage} HP to ${popupEscape(message.actor.name)}
                 </a>
             `,
         whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
@@ -15346,7 +15346,7 @@ var LifeLinkMessageHook = class {
         content: `<strong>Damage Transfer</strong><br>
                 <a class="content-link life-link">
                     <i class="fa-solid fa-heart-pulse"></i>
-                    Life Link ${decreaseDamage} HP to ${message.actor.name}
+                    Life Link ${decreaseDamage} HP to ${popupEscape(message.actor.name)}
                 </a>
             `,
         whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
@@ -15484,12 +15484,12 @@ var LifeLinkRenderMessageHook = class {
       content?.querySelector("a.life-link")?.remove();
       content?.append(foundry.utils.parseHTML(`
             <span class="life-link-undo-data">
-                ${data.value} HP transferred from ${source2.name} to ${target.name}
+                ${data.value} HP transferred from ${popupEscape(source2.name)} to ${popupEscape(target.name)}
                 <i class="fa-solid fa-rotate-left life-link-undo"></i>
             </span>
         `));
       await message.update({
-        content: content.outerHTML
+        content: content.innerHTML
       });
     });
     html.querySelector(".life-link-undo")?.addEventListener("click", async (event2) => {
@@ -15509,7 +15509,7 @@ var LifeLinkRenderMessageHook = class {
       await target.update({ "system.attributes.hp.value": Math.max(0, hp(target).value - data.value) });
       const content = html.querySelector(".message-content");
       content?.querySelector(".life-link-undo-data")?.remove();
-      let text = data?.baseText || `Life Link ${data.value} HP to ${target.name}`;
+      let text = data?.baseText || `Life Link ${data.value} HP to ${popupEscape(target.name)}`;
       content?.append(foundry.utils.parseHTML(`
             <a class="content-link life-link" style="white-space: normal;">
                 <i class="fa-solid fa-heart-pulse"></i>
@@ -15517,7 +15517,7 @@ var LifeLinkRenderMessageHook = class {
             </a>
         `));
       await message.update({
-        content: content.outerHTML
+        content: content.innerHTML
       });
     });
   }

@@ -81,4 +81,30 @@ test('Suffocating: death removes the effect and nothing touches it afterwards', 
   }
 });
 
+test('Life Link: the card keeps its shape however often it is used and undone, names are plain text', async () => {
+  const {hero, orc} = fight(), parse = foundry.utils.parseHTML, shown = [];
+  hero.name = 'Hero <b>x</b>'; orc.name = 'Orc <b>x</b>';
+  foundry.utils.parseHTML = html => { shown.push(html); return {}; };
+  try {
+    for (const selector of ['a.life-link', '.life-link-undo']) {
+      const msg = message({actor: hero, flags: {[F.ID]: {hpTransfer: {source: orc.uuid, target: hero.uuid, value: 3}}}}), clicks = [];
+      const content = {querySelector: () => null, append() {}, innerHTML: 'inside', outerHTML: '<div class="message-content">inside</div>'};
+      const html = {querySelector: s => s === selector ? {addEventListener: (_e, f) => clicks.push(f)} : s === '.message-content' ? content : null};
+      mod.moduleHooks.renderChatMessage.find(h => h.constructor.name === 'LifeLinkRenderMessageHook').listen(msg, html);
+      await clicks[0]({});
+      assert.equal(msg.content, 'inside');
+    }
+    for (const slug of ['effect-life-link', 'effect-share-life']) {
+      hero.add({name: slug, slug, live: {}});
+      Object.defineProperty(hero.items.contents.at(-1), 'origin', {value: orc});
+      log.length = 0;
+      await mod.moduleHooks.createChatMessage.find(h => h.constructor.name === 'LifeLinkMessageHook').listen(message({actor: hero, pf2e: {appliedDamage: {updates: [{path: 'system.attributes.hp.value', value: 8}]}}}));
+      shown.push(...chats().map(c => c.content));
+      assert.equal(chats().length, 1);
+    }
+  } finally { foundry.utils.parseHTML = parse; }
+  assert.equal(shown.length, 4);
+  for (const html of shown) assert.doesNotMatch(html, /<b>x/);
+});
+
 const flat = (name, msg) => mod.moduleHooks.preCreateChatMessage.find(h => h.constructor.name === name).listen(msg, {}, {}, game.user.id);
