@@ -21574,7 +21574,8 @@
           "type": "handler",
           "triggerType": "damage-roll",
           "predicate": [
-            "condition:persistent-damage"
+            "item:type:condition",
+            "item:persistent-damage"
           ],
           "selectors": [],
           "target": "None",
@@ -21600,7 +21601,7 @@
           "type": "handler",
           "triggerType": "damage-roll",
           "predicate": [
-            "condition:fast-healing"
+            "self:condition:fast-healing"
           ],
           "selectors": [],
           "target": "None",

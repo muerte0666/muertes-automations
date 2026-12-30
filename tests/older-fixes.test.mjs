@@ -44,3 +44,8 @@ test('a switched-off automation leaves rolls and spells alone', () => {
   mod.checkCall(() => {}, {}, context); mod.castSpell(() => {}, {type: 'spell', slug: 'lingering-composition'}, spell);
   assert.deepEqual([context.messageMode, spell.consume], [undefined, true]);
 });
+
+test('persistent damage and fast healing are found by what pf2e says about the roll', () => {
+  assert.equal(rulesFor('Persistent Damage', ['item:type:condition', 'item:persistent-damage'], 'damage-roll').length, 1);
+  assert.equal(rulesFor('Persistent Healing', ['self:condition:fast-healing'], 'damage-roll').length, 1);
+});

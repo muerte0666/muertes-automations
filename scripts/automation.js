@@ -9539,7 +9539,7 @@ var path13 = ["Other", "Persistent Damage"];
 var actions12 = [
   {
     trigger: "damage-roll",
-    predicate: ["condition:persistent-damage"],
+    predicate: ["item:type:condition", "item:persistent-damage"],
     process: /* @__PURE__ */ __name(async (data) => {
       if (!data.speaker) return;
       if (!data.speaker) return;
@@ -9575,7 +9575,7 @@ var path14 = ["Other", "Persistent Healing"];
 var actions13 = [
   {
     trigger: "damage-roll",
-    predicate: ["condition:fast-healing"],
+    predicate: ["self:condition:fast-healing"],
     process: /* @__PURE__ */ __name(async (data) => {
       if (!data.speaker) return;
       if (!data.speaker) return;
