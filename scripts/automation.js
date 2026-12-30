@@ -10870,6 +10870,47 @@ __name(protectUpdatedCondition, "protectUpdatedCondition");
 Hooks.on("preCreateItem", protectCreatedCondition);
 Hooks.on("preUpdateItem", protectUpdatedCondition);
 
+// current/scripts/self-test.js
+async function runSelfTest() {
+  const report = { uuids: 0, missingUuids: [], handlers: 0, missingHandlers: [], groups: 0, errors: [] };
+  try {
+    const response = await fetch(`modules/${ID}/rules/config.json`);
+    if (!response.ok) throw new Error("rules/config.json could not be loaded");
+    const text = await response.text();
+    const config2 = JSON.parse(text);
+    report.groups = config2.groups.length;
+    const uuids = [...new Set(text.match(/Compendium.[A-Za-z0-9_.-]+?.(?:Item|Actor|JournalEntry|Macro).[A-Za-z0-9]+/g) ?? [])];
+    for (const uuid4 of uuids) {
+      report.uuids++;
+      let found = null;
+      try {
+        found = await fromUuid(uuid4);
+      } catch {
+      }
+      if (!found) report.missingUuids.push(uuid4);
+    }
+    const handlerValues = /* @__PURE__ */ new Set();
+    for (const g of config2.groups) for (const r2 of g.handlerRules ?? []) handlerValues.add(r2.value);
+    for (const value of handlerValues) {
+      report.handlers++;
+      if (typeof GlobalNamespace.ALL_FUNCTIONS?.[value] !== "function" && typeof game.mau.engine.handlers[value] !== "function") report.missingHandlers.push(value);
+    }
+  } catch (error) {
+    report.errors.push(String(error?.message ?? error));
+  }
+  const ok = !report.missingUuids.length && !report.missingHandlers.length && !report.errors.length;
+  console.log("Muerte's Automation | self test", report);
+  const list = (a2) => a2.length ? `<ul>${a2.map((x) => `<li>${foundry.utils.escapeHTML ? foundry.utils.escapeHTML(x) : x}</li>`).join("")}</ul>` : "<p>none</p>";
+  await foundry.applications.api.DialogV2.prompt({
+    window: { title: ok ? "Self test passed" : "Self test found problems" },
+    content: `<p>${report.groups} automations, ${report.uuids} compendium links, ${report.handlers} handlers checked.</p><h4>Missing links</h4>${list(report.missingUuids)}<h4>Missing handlers</h4>${list(report.missingHandlers)}${report.errors.length ? `<h4>Errors</h4>${list(report.errors)}` : ""}`,
+    rejectClose: false,
+    ok: { label: "Close" }
+  });
+  return report;
+}
+__name(runSelfTest, "runSelfTest");
+
 // src/main.ts
 globalThis.Hooks.once("init", () => {
   runtime.conflicts = findConflicts(game.modules);
@@ -10881,6 +10922,7 @@ globalThis.Hooks.once("init", () => {
     openHome: /* @__PURE__ */ __name(() => new AutomationHome().render({ force: true }), "openHome"),
     openAutomations: /* @__PURE__ */ __name(() => game.user.isGM && new AutomationsApp().render({ force: true }), "openAutomations"),
     chooseEternalLegend,
+    selfTest: /* @__PURE__ */ __name(() => runSelfTest(), "selfTest"),
     useAction: /* @__PURE__ */ __name(async (item2, actor, token) => {
       if (await useMythicAction(item2, actor)) return;
       return game.mau.engine.processEvent({ trigger: "action", item: item2, speaker: { actor, token }, targets: [...game.user.targets].filter((t7) => t7.actor).map((t7) => ({ actor: t7.actor, token: t7.document })), rollOptions: [...actor.getRollOptions(), ...item2.getRollOptions("action")] });

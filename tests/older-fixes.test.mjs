@@ -249,3 +249,5 @@ test('the target choice has its texts in every language', () => {
 test('the script no longer uses the old dialogs of Foundry', () => {
   assert.deepEqual(F.source.match(/(?<![\w.])Dialog\.(confirm|wait|prompt)\(/g) ?? [], []);
 });
+
+test('there is a self test for the console', () => assert.equal(typeof game.mau.selfTest, 'function'));
