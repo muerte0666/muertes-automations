@@ -137,3 +137,16 @@ test('a secret Stealth roll says so in the way Foundry 14 reads it', async () =>
   await mod.stealthRoll(hero, {setFlag() {}});
   assert.ok(['gm', 'blind'].includes(context.messageMode), String(context.messageMode));
 });
+
+test('a reroll is undone before the new result, and the roll is not lost when that fails', async () => {
+  const {fn, type} = wrappers.get('game.pf2e.Check.rerollFromMessage'), {hero, ht, msg} = fight(), order = [];
+  const effect = hero.add({name: 'Old', slug: 'old'}), remove = effect.delete.bind(effect);
+  effect.delete = async () => { await settle(); order.push('undone'); return remove(); };
+  msg.flags[ID] = {reroll: {[ht.id]: {removeItem: [{actor: hero.uuid, id: effect.id}], updateCondition: [], deleteChatMessage: []}}};
+  hero.deleteEmbeddedDocuments = async (_t, ids) => { await settle(); order.push('undone'); for (const id of ids) hero.items.delete(id); };
+  const original = async () => { order.push('rolled'); return 'result'; };
+  // A listener of libWrapper is not waited for, a wrapper decides itself when to go on.
+  const result = type === 'LISTENER' ? (fn(msg), await original()) : await fn(original, msg);
+  await settle();
+  assert.equal(order.at(-1), 'rolled'); assert.equal(result, 'result');
+});

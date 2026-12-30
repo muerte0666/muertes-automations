@@ -8951,7 +8951,7 @@ var Socket = class {
           label: args.label,
           slug: args.slug,
           title: args.title,
-          extraRollNodes: args.extraRollNotes,
+          extraRollNotes: args.extraRollNotes,
           extraRollOptions: args.extraRollOptions,
           modifiers: args.modifiers,
           item: args.item?.uuid,
@@ -10926,7 +10926,10 @@ Hooks.once("ready", async () => {
   libWrapper.register(
     "muertes-automations",
     "game.pf2e.Check.rerollFromMessage",
-    async function(message, options2 = {}) {
+    async function(wrapped, message, options2 = {}) {
+      try {
+        if (!runtime.enabled) return wrapped(message, options2);
+        await (async () => {
       if (!(message.isAuthor || game.user.isGM)) return;
       const actor = message.actor;
       if (!actor) return;
@@ -10943,8 +10946,13 @@ Hooks.once("ready", async () => {
       if (e3(reroll) && message.token !== null) {
         await assistant_exports.processReroll(reroll[message.token.id]);
       }
+        })();
+      } catch (error) {
+        console.error("Muerte's Automation | reroll undo failed", error);
+      }
+      return wrapped(message, options2);
     },
-    "LISTENER"
+    "WRAPPER"
   );
 });
 
