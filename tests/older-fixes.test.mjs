@@ -223,3 +223,8 @@ test('Unleash Psyche takes effect, and leaves the psychic stupefied afterwards',
   await mod.unleashPsycheBacklash({}, mm); await settle();
   assert.deepEqual(created('Hero').map(d => [d.system.slug, d.system.duration.value]), [['effect-unleash-psyche-backlash', 2]]);
 });
+
+test('six psychic feats and spells have a rule', () => {
+  for (const [name, ...options] of [['Psychic Rapport', 'feat:psychic-rapport', 'origin:item:trait:mental'], ['Emotional Surge', 'origin:item:emotional-surge'], ['Psi Strikes', 'origin:item:psi-strikes'], ['Glimpse Weakness', 'origin:item:glimpse-weakness'], ['Thermal Stasis', 'origin:item:thermal-stasis'], ['Ghostly Shift', 'origin:item:ghostly-shift']])
+    assert.equal(rulesFor(name, options).length, 1, name);
+});
