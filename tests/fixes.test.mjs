@@ -167,3 +167,16 @@ test('rules ask for items by a name that pf2e can produce', () => {
   assert.deepEqual(all.filter(([, p]) => /"(?:[a-z]+:)*item:(?:slug:)?[a-z-]*_/.test(p)), []);
   assert.doesNotMatch(F.source, /"item:[a-z-]+_[a-z_-]+"/);
 });
+
+test('tokens and combatants whose actor was deleted do not stop an automation', async () => {
+  const {hero, orc, ht, ot, it, mm} = fight({trigger: 'damage-roll'}), lost = {...token(new Actor({name: 'Lost'}), 5), actor: null};
+  lost.object = new foundry.canvas.placeables.Token(lost); F.scene.tokens.set('lost', lost);
+  hero.attributes.reach = {base: 5}; hero.combatant = orc.combatant = {initiative: 5};
+  const attack = message({actor: hero, token: ht, target: ot, item: it, type: 'attack-roll', content: '25'});
+  messages.set(attack.id, attack);
+  game.combat = {active: true, turns: [{actor: null}, {actor: hero}, {actor: orc}]};
+  await assert.doesNotReject(mod.criticalSpecializationAxe({}, mm));
+  assert.doesNotThrow(() => mod.extendSmite({}, mm));
+  mm.item = {getFlag: () => ({gone: {id: 'deleted'}})};
+  assert.doesNotThrow(() => mod.blazingArmoryDelete({}, mm));
+});

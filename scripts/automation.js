@@ -11827,7 +11827,7 @@ async function criticalSpecializationAxe(rule, mm) {
   if (isNaN(lastAttack)) {
     return;
   }
-  const targets2 = mm.targetToken.scene.tokens.contents.filter((a2) => distanceIsCorrect(a2, mm.targetToken, 5)).filter((t7) => !t7.hidden).filter((t7) => t7.actor !== mm.mainActor).filter((t7) => t7.actor !== mm.targetActor).filter((t7) => !t7.actor.itemTypes.condition.find((c) => c.slug === "undetected")).filter((t7) => !t7.actor.itemTypes.condition.find((c) => c.slug === "invisible")).filter((t7) => t7.actor.isEnemyOf(mm.mainActor)).filter((t7) => distanceIsCorrect(t7, mm.mainToken, mm.mainActor.attributes.reach.base + (mm.item.traits.has("reach") ? 5 : 0)));
+  const targets2 = mm.targetToken.scene.tokens.contents.filter((a2) => distanceIsCorrect(a2, mm.targetToken, 5)).filter((t7) => t7.actor && !t7.hidden).filter((t7) => t7.actor !== mm.mainActor).filter((t7) => t7.actor !== mm.targetActor).filter((t7) => !t7.actor.itemTypes.condition.find((c) => c.slug === "undetected")).filter((t7) => !t7.actor.itemTypes.condition.find((c) => c.slug === "invisible")).filter((t7) => t7.actor.isEnemyOf(mm.mainActor)).filter((t7) => distanceIsCorrect(t7, mm.mainToken, mm.mainActor.attributes.reach.base + (mm.item.traits.has("reach") ? 5 : 0)));
   const damageType = mm.roll?.terms[0]?.rolls[0]?.options?.flavor;
   const diceTotal = mm.roll?.terms[0]?.dice[0]?.total ?? 0;
   if (targets2.length === 1) {
@@ -12889,7 +12889,7 @@ function extendSmite(rule, mm) {
   if (!game.combat?.active || !mm.mainActor?.combatant || !mm.targetActor?.combatant) {
     return;
   }
-  const enemies = game.combat.turns.filter((c) => mm.mainActor?.isEnemyOf(c.actor));
+  const enemies = game.combat.turns.filter((c) => c.actor && mm.mainActor?.isEnemyOf(c.actor));
   const smiteEffects = enemies.map((c) => c.actor.itemTypes.effect.find((e10) => e10.sourceId === "Compendium.pf2e.feat-effects.Item.AlnxieIRjqNqsdVu")).filter((b) => !!b);
   const effectsWithCorrectTarget = smiteEffects.filter((e10) => e10.rules.find((r2) => r2.key === "TokenMark" && r2.uuid === mm.mainToken?.uuid));
   effectsWithCorrectTarget.forEach((e10) => {
@@ -13942,7 +13942,7 @@ function blazingArmoryDelete(r2, mm) {
     return;
   }
   granted2.forEach((grantedItem) => {
-    mm.mainActor.items.get(grantedItem).delete();
+    mm.mainActor?.items.get(grantedItem)?.delete();
   });
 }
 __name(blazingArmoryDelete, "blazingArmoryDelete");
