@@ -58,3 +58,15 @@ test('frightened goes down at the end of the turn', async () => {
     assert.equal(s.hero.getCondition('frightened')?.value ?? null, expected, `${value} ${JSON.stringify(items)}`);
   }
 });
+
+test('dread runes keep an enemy frightened', async () => {
+  for (const [rune, start, degree, expected] of [['lesserDread', 1, 1, 1], ['lesserDread', 3, 1, 2], ['moderateDread', 2, 1, 2], ['greaterDread', 4, 1, 4], ['greaterDread', 4, 2, 3], ['lesserDread', 1, 3, null]]) {
+    F.reset();
+    const s = setup({orcItems: [{type: 'armor', slug: 'plate', system: {runes: {property: [rune]}}, live: {isInvested: true}}]});
+    s.hero.saves.will = {roll: async () => ({degreeOfSuccess: degree})};
+    s.hero.add(F.condition('frightened', start));
+    game.combat = {started: true, turns: [{actor: s.orc, token: s.ot}]};
+    await run('mau.decreaseFrightened', s.mm);
+    assert.equal(s.hero.getCondition('frightened')?.value ?? null, expected, `${rune} from ${start}, degree ${degree}`);
+  }
+});

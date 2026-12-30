@@ -1696,20 +1696,27 @@ function createCondition(value) {
 }
 __name(createCondition, "createCondition");
 async function actorRollSaveThrowAsync(data) {
-  return actorRollSaveThrow(await fromUuid(data.targetUuid), data.save, data.params);
+  const params = { ...data.params };
+  if (typeof params.item === "string") params.item = await fromUuid(params.item) ?? void 0;
+  if (typeof params.origin === "string") params.origin = await fromUuid(params.origin) ?? void 0;
+  return actorRollSaveThrow(await fromUuid(data.targetUuid), data.save, params);
 }
 __name(actorRollSaveThrowAsync, "actorRollSaveThrowAsync");
 async function actorRollSaveThrow(target, save, params) {
   if (!target) {
     return;
   }
-  let targetActiveUser = Object.keys(target.ownership).map((id) => game.users.get(id)).filter((u) => !!u).find((u) => !u.isGM && u.active);
+  let targetActiveUser = game.users.find((u) => !u.isGM && u.active && target.testUserPermission(u, "OWNER"));
   if (targetActiveUser && targetActiveUser !== game.user) {
-    return targetActiveUser.query(
-      ACTOR_ROLL_SOCKET_TYPE,
-      { targetUuid: target.uuid, save, params },
-      { timeout: 30 * 1e3 }
-    );
+    try {
+      return await targetActiveUser.query(
+        ACTOR_ROLL_SOCKET_TYPE,
+        { targetUuid: target.uuid, save, params: { ...params, item: params.item?.uuid, origin: params.origin?.uuid } },
+        { timeout: 30 * 1e3 }
+      );
+    } catch (error) {
+      console.warn("Muerte's Automation | save query failed, falling back to the GM", error);
+    }
   }
   if (!target.canUserModify(game.user, "update")) {
     executeAsGM(ACTOR_ROLL_SOCKET_TYPE, {
