@@ -13617,7 +13617,7 @@ async function shieldsOfTheSpiritDamage(rule, mm) {
 __name(shieldsOfTheSpiritDamage, "shieldsOfTheSpiritDamage");
 async function frostbiteAmped(rule, mm) {
   const eff = effectUUID("yYvPtdlew2YctMgt");
-  const damage = mm.messageFlags?.pf2e?.appliedDamage?.updates?.[0]?.value ?? 0;
+  const damage = hpLostFromMessage(mm.chatMessage ?? { flags: { pf2e: mm.messageFlags?.pf2e ?? {} } });
   if (!damage) {
     return;
   }
@@ -15178,6 +15178,10 @@ var BasicActionRollHook = class {
 };
 
 // .build/rules/src/hooks/lifeLink.ts
+function hpLostFromMessage(message) {
+  const updates = message?.flags?.pf2e?.appliedDamage?.updates ?? [];
+  return updates.filter((u) => u.path === "system.attributes.hp.value" || u.path === "system.attributes.hp.temp").reduce((sum, u) => sum + (Number(u.value) || 0), 0);
+}
 function lifeLinkDamage(effect3) {
   if (effect3.level >= 9) {
     return 15;
@@ -15203,9 +15207,9 @@ var LifeLinkMessageHook = class {
     const lifeLink = message.actor.itemTypes.effect.find((e10) => e10.slug === "effect-life-link");
     const shareLife = message.actor.itemTypes.effect.find((e10) => e10.slug === "effect-share-life");
     if (lifeLink && shareLife && lifeLink.origin && shareLife.origin && lifeLink.origin.uuid !== message.actor.uuid && shareLife.origin.uuid !== message.actor.uuid && lifeLink.origin.uuid === shareLife.origin.uuid) {
-      const lifeLinkDecreaseDamage = Math.min(message.flags.pf2e.appliedDamage.updates[0]?.value || 0, lifeLinkDamage(lifeLink));
-      const shareLifeDecreaseDamage = Math.round((message.flags.pf2e.appliedDamage.updates[0]?.value || 0) / 2);
-      const decreaseDamage = Math.min(message.flags.pf2e.appliedDamage.updates[0]?.value || 0, lifeLinkDecreaseDamage + shareLifeDecreaseDamage);
+      const lifeLinkDecreaseDamage = Math.min(hpLostFromMessage(message), lifeLinkDamage(lifeLink));
+      const shareLifeDecreaseDamage = Math.round((hpLostFromMessage(message)) / 2);
+      const decreaseDamage = Math.min(hpLostFromMessage(message), lifeLinkDecreaseDamage + shareLifeDecreaseDamage);
       ChatMessage.create({
         flags: {
           [moduleName]: {
@@ -15228,7 +15232,7 @@ var LifeLinkMessageHook = class {
       return;
     }
     if (lifeLink && lifeLink.origin && lifeLink.origin.uuid !== message.actor.uuid) {
-      const decreaseDamage = Math.min(message.flags.pf2e.appliedDamage.updates[0]?.value || 0, lifeLinkDamage(lifeLink));
+      const decreaseDamage = Math.min(hpLostFromMessage(message), lifeLinkDamage(lifeLink));
       ChatMessage.create({
         flags: {
           [moduleName]: {
@@ -15250,7 +15254,7 @@ var LifeLinkMessageHook = class {
       });
     }
     if (shareLife && shareLife.origin && shareLife.origin.uuid !== message.actor.uuid) {
-      const decreaseDamage = Math.round((message.flags.pf2e.appliedDamage.updates[0]?.value || 0) / 2);
+      const decreaseDamage = Math.round((hpLostFromMessage(message)) / 2);
       ChatMessage.create({
         flags: {
           [moduleName]: {
@@ -16518,7 +16522,7 @@ var ProtectorTreeMessageHook = class {
       return;
     }
     let tree = adjacentTokens[0];
-    let decreaseDamage = Math.min(message.flags.pf2e.appliedDamage.updates[0]?.value || 5, tree.actor.hitPoints.value);
+    let decreaseDamage = Math.min(hpLostFromMessage(message) || 5, tree.actor.hitPoints.value);
     if (!decreaseDamage) {
       return;
     }

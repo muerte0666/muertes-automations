@@ -74,3 +74,10 @@ test('the Slowed of Freezing Rain ends by itself', async () => {
     assert.deepEqual(made.map(d => [d.type, d.system.duration?.unit]), [['effect', 'rounds']]);
   }
 });
+
+test('damage that is passed on counts Hit Points, not what the shield lost', async () => {
+  const {hero, mm} = fight({type: 'spell', item: 'frostbite', pf2e: {appliedDamage: {updates: [{path: 'system.attributes.shield.hp.value', value: 20}, {path: 'system.attributes.hp.temp', value: 2}, {path: 'system.attributes.hp.value', value: 8}]}}});
+  await mod.frostbiteAmped({}, mm); await settle();
+  assert.equal(created('Hero')[0].system.rules[0].value, 5);
+  assert.ok(hero);
+});
