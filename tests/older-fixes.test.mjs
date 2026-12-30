@@ -209,3 +209,9 @@ test('the start of a fight clears exploration for characters only', async () => 
   await F.fire('combatStart', {turns: [{actor: null}, {actor: orc}, {actor: hero}]});
   assert.deepEqual(log.filter(l => l[0] === 'updateActor').map(l => l[1]), ['Hero']);
 });
+
+test('every spell in the sustain reminder has working buttons', () => {
+  const buttons = [1, 2].map(() => ({n: 0, addEventListener() { this.n++; }}));
+  hookOf('renderChatMessage', 'SustainRenderMessageHook').listen(message({}), {querySelector: () => buttons[0], querySelectorAll: () => buttons});
+  assert.ok(buttons.every(b => b.n > 0));
+});

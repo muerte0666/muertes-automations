@@ -15475,8 +15475,8 @@ var SustainRenderMessageHook = class {
     __name(this, "SustainRenderMessageHook");
   }
   listen(message, html) {
-    html.querySelector(".sustain-spell-item")?.addEventListener("click", async (event2) => {
-      const item2 = $(event2.target);
+    html.querySelectorAll(".sustain-spell-item").forEach((el) => el.addEventListener("click", async (event2) => {
+      const item2 = $(event2.currentTarget);
       const ownerId = item2.parent().parent().data().ownerId;
       const itemId = item2.parent().parent().data().itemId;
       item2.parent().append(" was sustained");
@@ -15521,9 +15521,9 @@ var SustainRenderMessageHook = class {
         }
       }
       updateMessageContent(message, html.querySelector(".spell-message")?.outerHTML || "");
-    });
-    html.querySelector(".dismiss-spell-item")?.addEventListener("click", async (event2) => {
-      const item2 = $(event2.target);
+    }));
+    html.querySelectorAll(".dismiss-spell-item").forEach((el) => el.addEventListener("click", async (event2) => {
+      const item2 = $(event2.currentTarget);
       let li = item2.closest("li");
       const itemId = li.data().itemId;
       item2.closest(".spell-message-item-sub").append(" was dismissed");
@@ -15533,7 +15533,7 @@ var SustainRenderMessageHook = class {
         deleteItem(await fromUuid(itemId));
       }
       updateMessageContent(message, html.querySelector(".spell-message")?.outerHTML || "");
-    });
+    }));
   }
 };
 function castRankElement(castRank) {
