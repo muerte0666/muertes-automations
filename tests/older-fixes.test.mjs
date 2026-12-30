@@ -263,3 +263,8 @@ test('closing the choice of a Warding Statuette with the X is no error', async (
   await mod.wardingStatuetteAttack({}, mm);
   assert.equal(dialogs.length, 1); assert.ok(hero);
 });
+
+test('Hunt Prey, Demoralize and Aura of Courage work for a character without a token', async () => {
+  const {mm} = fight(); mm.mainToken = undefined;
+  await mod.huntPrey({}, mm); await mod.demoralize({}, mm); mod.auraOfCourage({}, mm);
+});

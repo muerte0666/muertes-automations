@@ -11994,7 +11994,7 @@ async function huntPrey(rule, mm) {
     ui.notifications.info(`${mm.mainActor.name} needs to choose 1 ot 2 targets for Hunt Prey`);
     return;
   }
-  const tokens = mm.mainToken.scene.tokens;
+  const tokens = mm.mainToken?.scene?.tokens ?? canvas.scene?.tokens ?? [];
   tokens.map((token) => token.actor).filter((a2) => !!a2).flatMap((a2) => {
     return getAllEffectBySourceIdAndOwner(a2, effectUUID("a51AN6VfpW9b4ttm"), mm.mainActor.uuid);
   }).forEach((effect3) => deleteItem(effect3));
@@ -12223,7 +12223,7 @@ async function demoralize(rule, mm) {
       }
     }
     let itemData = await createItemObjectUuid(effectUUID("DFLW2gzu0PGeX6zu"), mm);
-    itemData.img = mm.mainToken.texture.src;
+    itemData.img = mm.mainToken?.texture?.src ?? mm.mainActor.img;
     itemData.name += `  (${mm.mainActor.name})`;
     addItemToActor(targetActor, itemData);
   }
@@ -13019,7 +13019,7 @@ async function stumblingStanceStrike(rule, mm) {
 __name(stumblingStanceStrike, "stumblingStanceStrike");
 async function stumblingStanceOffGuard(rule, mm) {
   const aEffect = (await fromUuid(effectUUID("ESDysTknpmThdvQs"))).toObject();
-  aEffect.name = aEffect.name.slice(0, -10) + `${showName(mm.mainToken) ? mm.mainToken.name : "Target"} is ` + aEffect.name.slice(-10);
+  aEffect.name = aEffect.name.slice(0, -10) + `${mm.mainToken && showName(mm.mainToken) ? mm.mainToken.name : "Target"} is ` + aEffect.name.slice(-10);
   aEffect.system.rules[0].predicate.push(`target:signature:${mm.mainActor.signature}`);
   aEffect.system.slug = `effect-stumbling-stance-${mm.mainActor.signature}`;
   addItemToActor(mm.mainActor, aEffect);
@@ -13264,7 +13264,7 @@ async function theOscillatingWave(rule, mm) {
 }
 __name(theOscillatingWave, "theOscillatingWave");
 function auraOfCourage(rule, mm) {
-  const championsAura = mm.mainToken.auras.get("champions-aura");
+  const championsAura = mm.mainToken?.auras?.get("champions-aura");
   if (championsAura) {
     const tokenInsideAura = mm.mainToken.scene.tokens.filter(
       (t7) => t7.actor && t7.actor.isAllyOf(mm.mainActor) && championsAura.containsToken(t7)
