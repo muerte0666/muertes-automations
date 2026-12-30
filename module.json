@@ -2,7 +2,7 @@
   "id": "muertes-automations",
   "title": "Muerte's Automation",
   "description": "Unified PF2e actions, feats, spells, consumables, conditions, exploration, combat and rule editing, with conflict detection.",
-  "version": "14.1.0",
+  "version": "14.1.1",
   "authors": [
     {
       "name": "Muerte"
@@ -115,5 +115,5 @@
   "changelog": "CHANGELOG.md",
   "url": "https://github.com/muerte0666/muertes-automations",
   "manifest": "https://raw.githubusercontent.com/muerte0666/muertes-automations/main/manifest.json",
-  "download": "https://github.com/muerte0666/muertes-automations/releases/download/v14.1.0/muertes-automations-14.1.0.zip"
+  "download": "https://github.com/muerte0666/muertes-automations/releases/download/v14.1.1/muertes-automations-14.1.1.zip"
 }

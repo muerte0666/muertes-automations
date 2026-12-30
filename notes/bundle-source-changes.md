@@ -120,3 +120,15 @@
 |  | `.build/rules/src/handlers/kineticist.ts` | `spikeSkinDamage` | open |
 | Offer the transfer for a tree without an alliance | `.build/rules/src/hooks/tree.ts` | `isProtectorTree`, `treeAlliance`, `listen` | open |
 | Fix the blood magic popup never opening | `.build/rules/src/rule/index.ts` | `MessageForHandling`, `constructor` | open |
+
+## 14.1.1
+
+| Change | Source file | Function | In this repository |
+|---|---|---|---|
+| Leave features to Workbench, Toolbelt and Exploit Vulnerability when they provide them | `current/scripts/gate.js` | `runtime`, `moduleActive`, `externalSetting`, `overlapAllowed`, `externalHandles`, `externalActive` | done in `scripts/gate.js` |
+|  | `.build/rules/src/hooks/functions.ts` | `applySelfEffect` | open |
+|  | `.build/assistant/src/data/other/persistent-damage.ts` | `actions` | open |
+|  | `.build/assistant/src/data/other/persistent-healing.ts` | `actions` | open |
+|  | `.build/rules/src/settings/player.ts` | `settings` | open |
+|  | `.build/rules/src/handlers/frightened.ts` | `decreaseFrightenedValue` | open |
+|  | `.build/rules/src/hooks/thaum.ts` | `listen` | open |

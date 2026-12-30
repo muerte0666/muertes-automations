@@ -1,4 +1,4 @@
-# Muerte's Automation 14.1.0
+# Muerte's Automation 14.1.1
 
 A single PF2e automation module for Foundry VTT 14.360+ and PF2e 8.1.2+. Requires libWrapper. Foundry 14.371 / PF2e 8.7.2 activation and compendium loading were checked. The manifest records Foundry 14.371 as verified; full gameplay and multiplayer validation remain separate.
 
@@ -37,3 +37,5 @@ Eternal Legend preserves the supplied macro's world flag and managed effect, wit
 14.0.10 omits inherited item permission metadata from remote creation requests and queues cross-owner approvals in order.
 
 14.1.0 updates untouched bundled rules in existing worlds; edited groups and enabled states are preserved. Run game.mau.selfTest() in the console after a PF2e update to list broken compendium links and missing handlers.
+
+14.1.1 stands down for features that PF2e Workbench, PF2e Toolbelt or PF2e Exploit Vulnerability already handle. The world setting Allow overlap with other automation modules runs both.

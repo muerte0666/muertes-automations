@@ -1,3 +1,9 @@
+## 14.1.1
+
+Thanks to Umek for contributing this change.
+
+- Leave persistent damage, recovery rolls and frightened to PF2e Workbench, self-applied effects to PF2e Toolbelt, and Thaumaturge automation to PF2e Exploit Vulnerability while those modules handle them. Enable **Allow overlap with other automation modules** to run both.
+
 ## 14.1.0
 
 Thanks to Umek for reviewing Automations and contributing fixes and test coverage.

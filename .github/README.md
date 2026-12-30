@@ -1,6 +1,6 @@
 # Muerte's Automation
 
-**Current release 14.1.0** · [Module profile](https://www.muertesrpg.com/foundry/modules/muertes-automations)
+**Current release 14.1.1** · [Module profile](https://www.muertesrpg.com/foundry/modules/muertes-automations)
 
 Use one library for Pathfinder 2e actions, feats, spells, consumables, conditions, exploration and combat automations. Requires Foundry VTT 14.360+, PF2e 8.1.2+, and libWrapper.
 
@@ -12,7 +12,7 @@ In Foundry Setup, open **Add-on Modules → Install Module** and paste this publ
 https://raw.githubusercontent.com/muerte0666/muertes-automations/main/manifest.json
 ```
 
-Enable the module under **Manage Modules**. Use Foundry's package update control for manifest installs. For a manual install, get the [release ZIP](https://github.com/muerte0666/muertes-automations/releases/download/v14.1.0/muertes-automations-14.1.0.zip).
+Enable the module under **Manage Modules**. Use Foundry's package update control for manifest installs. For a manual install, get the [release ZIP](https://github.com/muerte0666/muertes-automations/releases/download/v14.1.1/muertes-automations-14.1.1.zip).
 
 ## Manage automations
 
