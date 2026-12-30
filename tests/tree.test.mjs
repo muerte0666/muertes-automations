@@ -80,6 +80,12 @@ function hazardTree(summoner) {
   return actor;
 }
 
+test('a tree without an alliance belongs to the side of its summoner', async () => {
+  const actor = hazardTree(new Actor({name: 'Kineticist'})), offers = await hit();
+  assert.equal(offers.length, 1);
+  assert.equal(transfer(offers[0]).source, actor.uuid);
+});
+
 test('no offer for the tree of an enemy summoner', async () => {
   hazardTree(new Actor({name: 'Enemy Kineticist', alliance: 'opposition'}));
   assert.deepEqual(await hit(), []);

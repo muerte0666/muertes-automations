@@ -16591,6 +16591,13 @@ function isProtectorTree(actor) {
   return !!actor && (PROTECTOR_TREES.has(actor.sourceId) || ["protector tree", "timber sentinel"].includes(actor.name?.trim().toLowerCase()));
 }
 __name(isProtectorTree, "isProtectorTree");
+// The tree of PF2e Kineticist's Companion is a hazard, and hazards have no alliance. PF2e Summons Helper can
+// place it by mistake, because actors are looked up by name. Then the summoner decides whose side the tree is on.
+// A tree the Companion placed itself has no such flag and gets no offer: that module moves the damage on its own.
+function treeAlliance(actor) {
+  return actor.alliance ?? fromUuidSync(actor.flags?.["pf2e-summons-helper"]?.owner ?? "")?.alliance;
+}
+__name(treeAlliance, "treeAlliance");
 var ProtectorTreeMessageHook = class {
   static {
     __name(this, "ProtectorTreeMessageHook");
@@ -16606,7 +16613,7 @@ var ProtectorTreeMessageHook = class {
     if (!message?.flags?.pf2e?.context?.options?.includes("origin:action:slug:strike")) {
       return;
     }
-    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => td.actor?.alliance === message.actor?.alliance).filter((td) => td != token && token.object && td.object && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
+    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => treeAlliance(td.actor) === message.actor?.alliance).filter((td) => td != token && token.object && td.object && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
     if (!adjacentTokens.length) {
       return;
     }
