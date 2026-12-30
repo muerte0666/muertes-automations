@@ -251,3 +251,9 @@ test('the script no longer uses the old dialogs of Foundry', () => {
 });
 
 test('there is a self test for the console', () => assert.equal(typeof game.mau.selfTest, 'function'));
+
+test('Bless cast again raises the effect that is there', () => {
+  const again = ['origin:item:bless', 'self:effect:bless'];
+  assert.deepEqual(rulesFor('Bless', again).map(r => r.target), ['IncreaseBadgeEffect']);
+  assert.deepEqual(rulesFor('Bless', again.slice(0, 1)).map(r => r.target), ['SelfEffect']);
+});

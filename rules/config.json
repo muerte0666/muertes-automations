@@ -1,5 +1,5 @@
 {
-  "version": 140011,
+  "version": 140012,
   "forceAll": false,
   "removeIds": [],
   "forceIds": [
@@ -16588,7 +16588,7 @@
           "predicate": [
             "origin:item:bless",
             {
-              "not": "self:effect:aura-bless"
+              "not": "self:effect:bless"
             }
           ]
         },
@@ -16601,7 +16601,7 @@
           "target": "IncreaseBadgeEffect",
           "predicate": [
             "origin:item:bless",
-            "self:effect:aura-bless"
+            "self:effect:bless"
           ]
         }
       ],
@@ -40274,6 +40274,50 @@
             "extend": null,
             "range": null,
             "value": "Compendium.pf2e.spell-effects.Item.RfCEHpMoEAZvB9IZ",
+            "target": "IncreaseBadgeEffect",
+            "predicate": [
+              "origin:item:bless",
+              "self:effect:aura-bless"
+            ]
+          }
+        ],
+        "complexRules": []
+      },
+      {
+        "uuid": "rmVeAgvbXMmjYppY",
+        "group": "spell",
+        "name": "Bless",
+        "labels": [
+          "aura",
+          "concentrate",
+          "manipulate",
+          "mental"
+        ],
+        "source": [
+          "Compendium.pf2e.spells-srd.Item.XSujb7EsSwKl19Uu"
+        ],
+        "isActive": true,
+        "baseRules": [
+          {
+            "type": "base",
+            "triggerType": "spell-cast",
+            "extend": null,
+            "range": null,
+            "value": "Compendium.pf2e.spell-effects.Item.Gqy7K6FnbLtwGpud",
+            "target": "SelfEffect",
+            "predicate": [
+              "origin:item:bless",
+              {
+                "not": "self:effect:aura-bless"
+              }
+            ]
+          },
+          {
+            "type": "base",
+            "triggerType": "spell-cast",
+            "extend": null,
+            "range": null,
+            "value": "Compendium.pf2e.spell-effects.Item.Gqy7K6FnbLtwGpud",
             "target": "IncreaseBadgeEffect",
             "predicate": [
               "origin:item:bless",
