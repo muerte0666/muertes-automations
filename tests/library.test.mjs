@@ -22,6 +22,10 @@ test('every trigger and target in the rules is one the script knows', () => {
 
 // Dirge of Doom has no pf2e effect; its rule uses the one from PF2e Workbench when that module is installed.
 const optional = x => x.r.value.startsWith('Compendium.xdy-pf2e-workbench.');
+test('rules that give an effect link to an effect', () => {
+  const bad = all.filter(x => x.kind === 'baseRules' && /Effect$/.test(x.r.target) && !optional(x) && !['effect', 'condition'].includes(exists(x.r.value)?.type)).map(x => [x.g.name, x.r.value, exists(x.r.value)?.type]);
+  assert.deepEqual(bad, []);
+});
 
 test('conditions in rules are real conditions', () => {
   const given = all.flatMap(({g, r}) => [/AddCondition|RemoveCondition|ConditionByStep/.test(r.target) ? r.value : [], ...(r.values ?? []).flatMap(v => v.conditions ?? [])].flat().map(c => [g.name, c]));

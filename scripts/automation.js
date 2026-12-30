@@ -11573,13 +11573,13 @@ async function explorationEffectIcon(rule, mm) {
     if (currentActivities.includes("scout")) {
       for (const pm of partyMembers) {
         addItemToActor(pm, await createItemObjectUuid(
-          ded ? effectUUID("U7tuKcRePhSu2C2P") : is ? "Compendium.pf2e.other-effects.Item.la8rWwUtReElgTS6" : "Compendium.pf2e.other-effects.Item.EMqGwUi3VMhCjTlF",
+          ded ? effectUUID("U7tuKcRePhSu2C2P") : is ? "Compendium.pf2e.feat-effects.Item.la8rWwUtReElgTS6" : "Compendium.pf2e.other-effects.Item.EMqGwUi3VMhCjTlF",
           mm
         ));
       }
     } else {
       for (const tt of partyMembers) {
-        const _ef = getEffectBySourceId(tt, ded ? effectUUID("U7tuKcRePhSu2C2P") : is ? "Compendium.pf2e.other-effects.Item.la8rWwUtReElgTS6" : "Compendium.pf2e.other-effects.Item.EMqGwUi3VMhCjTlF");
+        const _ef = getEffectBySourceId(tt, ded ? effectUUID("U7tuKcRePhSu2C2P") : is ? "Compendium.pf2e.feat-effects.Item.la8rWwUtReElgTS6" : "Compendium.pf2e.other-effects.Item.EMqGwUi3VMhCjTlF");
         if (_ef && _ef?.system?.context?.origin?.actor === actor.uuid) {
           deleteItem(_ef);
         }
@@ -12113,12 +12113,12 @@ async function demoralize(rule, mm) {
       if (mm.rollOptions.has("outcome:success")) {
         addConditionForActor(targetActor, "frightened 1");
         if (decryThief) {
-          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm));
+          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm, { choiceSetSelection: { speed: -5, stealth: -2 } }));
         }
       } else if (mm.rollOptions.has("outcome:criticalSuccess")) {
         addConditionForActor(targetActor, "frightened 2");
         if (decryThief) {
-          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.kAgUld9PcI4XkHbq", mm));
+          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm, { choiceSetSelection: { speed: -10, stealth: -4 } }));
         }
       }
     }
@@ -14175,7 +14175,7 @@ async function bloodlineAngelic(mm) {
 }
 __name(bloodlineAngelic, "bloodlineAngelic");
 async function bloodlineDemonic(mm) {
-  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.aKRo5TIhUtu0kyEr", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.yfbP64r4a9e5oyli", mm);
+  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.aKRo5TIhUtu0kyEr", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.aKRo5TIhUtu0kyEr", mm);
 }
 __name(bloodlineDemonic, "bloodlineDemonic");
 async function bloodlineDiabolic(mm) {
@@ -14218,7 +14218,7 @@ async function bloodlineFey(mm) {
 }
 __name(bloodlineFey, "bloodlineFey");
 async function bloodlineGenie(mm) {
-  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.9AUcoY48H5LrVZiF", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.KVbS7AbhQdeuA0J6", mm);
+  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.9AUcoY48H5LrVZiF", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.9AUcoY48H5LrVZiF", mm);
 }
 __name(bloodlineGenie, "bloodlineGenie");
 async function bloodlineHag(mm) {
@@ -14236,7 +14236,7 @@ async function bloodlineImperial(mm) {
 }
 __name(bloodlineImperial, "bloodlineImperial");
 async function bloodlineNymph(mm) {
-  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.SVGW8CLKwixFlnTv", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.ruRAfGJnik7lRavk", mm);
+  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.SVGW8CLKwixFlnTv", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.SVGW8CLKwixFlnTv", mm);
 }
 __name(bloodlineNymph, "bloodlineNymph");
 async function bloodlinePhoenix(mm) {
@@ -14263,7 +14263,7 @@ async function bloodlinePsychopomp(mm) {
 }
 __name(bloodlinePsychopomp, "bloodlinePsychopomp");
 async function bloodlineShadow(mm) {
-  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.OqH6IaeOwRWkGPrk", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.Nv70aqcQgCBpDYp8", mm);
+  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.Nv70aqcQgCBpDYp8", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.Nv70aqcQgCBpDYp8", mm);
 }
 __name(bloodlineShadow, "bloodlineShadow");
 async function bloodlineUndead(mm) {
@@ -14278,7 +14278,7 @@ async function bloodlineUndead(mm) {
 }
 __name(bloodlineUndead, "bloodlineUndead");
 async function bloodlineWyrmblessed(mm) {
-  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.fILVhS5NuCtGXfri", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.aqnx6IDcB7ARLxS5", mm);
+  createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.fILVhS5NuCtGXfri", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.fILVhS5NuCtGXfri", mm);
 }
 __name(bloodlineWyrmblessed, "bloodlineWyrmblessed");
 function targetNpcs(self) {

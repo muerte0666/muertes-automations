@@ -1,5 +1,5 @@
 {
-  "version": 140010,
+  "version": 140011,
   "forceAll": false,
   "removeIds": [],
   "forceIds": [
@@ -2136,7 +2136,7 @@
           "triggerType": "skill-check",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.5oYKYXAexr0vhx84",
+          "value": "Compendium.pf2e.other-effects.Item.TGGdM7XnjQkkijK7",
           "target": "TargetEffect",
           "predicate": [
             "action:treat-disease",
@@ -2148,7 +2148,7 @@
           "triggerType": "skill-check",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Ee2xfKX1yyqGIDZj",
+          "value": "Compendium.pf2e.other-effects.Item.TGGdM7XnjQkkijK7",
           "target": "TargetEffect",
           "predicate": [
             "action:treat-disease",
@@ -2160,7 +2160,7 @@
           "triggerType": "skill-check",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.id20P4pj7zDKeLmy",
+          "value": "Compendium.pf2e.other-effects.Item.TGGdM7XnjQkkijK7",
           "target": "TargetEffect",
           "predicate": [
             "action:treat-disease",
@@ -3187,7 +3187,7 @@
           "triggerType": "spell-cast",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.spell-effects.Item.alyNtkHLNnt98Ewz",
+          "value": "Compendium.pf2e.feat-effects.Item.BJldFHlx4kwMY3rX",
           "target": "SelfOrTargetEffect",
           "predicate": [
             {
@@ -3410,7 +3410,7 @@
           "triggerType": "postInfo",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.feat-effects.Item.U1MpMtRnFqEDBJwd",
+          "value": "Compendium.pf2e.feat-effects.Item.CXMDSu8pKh0OJkUo",
           "target": "SelfEffect",
           "predicate": [
             "origin:item:emblazon-armament"
@@ -3824,7 +3824,7 @@
           "triggerType": "skill-check",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.feat-effects.Item.CtrZFI3RV0yPNzTv",
+          "value": "Compendium.pf2e.feat-effects.Item.GoSls6SKCFmSoDxT",
           "target": "TargetEffect",
           "predicate": [
             "action:bon-mot",
@@ -5478,7 +5478,7 @@
           "triggerType": "perception-check",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.feat-effects.Item.I4Ozf6mTnd3X0Oax",
+          "value": "Compendium.pf2e.feat-effects.Item.5v0ndPPMfZwhiVZF",
           "target": "SelfEffect",
           "predicate": [
             "action:sense-motive",
@@ -5504,7 +5504,7 @@
           "triggerType": "perception-check",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.feat-effects.Item.KgR1myc4OLzVxfxn",
+          "value": "Compendium.pf2e.feat-effects.Item.5v0ndPPMfZwhiVZF",
           "target": "SelfEffect",
           "predicate": [
             "action:sense-motive",
@@ -11046,7 +11046,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.VCypzSu659eC6jNi",
+          "value": "Compendium.pf2e.equipment-effects.Item.VOSQ77DV4BnAkP7m",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:eagle-eye-elixir-lesser"
@@ -11057,7 +11057,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.kgotU0sFmtAHYySB",
+          "value": "Compendium.pf2e.equipment-effects.Item.VOSQ77DV4BnAkP7m",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:eagle-eye-elixir-greater"
@@ -11068,7 +11068,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Wa4317cqU4lJ8vAQ",
+          "value": "Compendium.pf2e.equipment-effects.Item.VOSQ77DV4BnAkP7m",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:eagle-eye-elixir-moderate"
@@ -11079,7 +11079,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.wyLEew86nhNUXASu",
+          "value": "Compendium.pf2e.equipment-effects.Item.VOSQ77DV4BnAkP7m",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:eagle-eye-elixir-major"
@@ -11139,7 +11139,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.EpB7yJPEuG6ez4z3",
+          "value": "Compendium.pf2e.equipment-effects.Item.lPRuIRbu0rHBkoKY",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:elixir-of-life-lesser"
@@ -11161,7 +11161,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Z9oPh462q82IYIZ6",
+          "value": "Compendium.pf2e.equipment-effects.Item.lPRuIRbu0rHBkoKY",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:elixir-of-life-greater"
@@ -11172,7 +11172,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.9MeHc072G4L8AJkp",
+          "value": "Compendium.pf2e.equipment-effects.Item.lPRuIRbu0rHBkoKY",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:elixir-of-life-true"
@@ -11183,7 +11183,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Yxssrnh9UZJAM0V7",
+          "value": "Compendium.pf2e.equipment-effects.Item.lPRuIRbu0rHBkoKY",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:elixir-of-life-moderate"
@@ -11194,7 +11194,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.PpLxndUSgzgs6dd0",
+          "value": "Compendium.pf2e.equipment-effects.Item.lPRuIRbu0rHBkoKY",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:elixir-of-life-major"
@@ -11931,7 +11931,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.q6Qq3Ie3M22XI5bw",
+          "value": "Compendium.pf2e.equipment-effects.Item.2qHgwcYtCg4csC2w",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:insight-coffee-greater"
@@ -11942,7 +11942,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.XGHrqFn9QXdTM42R",
+          "value": "Compendium.pf2e.equipment-effects.Item.2qHgwcYtCg4csC2w",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:insight-coffee-lesser"
@@ -11953,7 +11953,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.kkXy5JWC7OTBqTKg",
+          "value": "Compendium.pf2e.equipment-effects.Item.2qHgwcYtCg4csC2w",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:insight-coffee-moderate"
@@ -12059,7 +12059,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.5o33sch67Z8j5Vom",
+          "value": "Compendium.pf2e.equipment-effects.Item.6A8jsLR7upLGuRiv",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:lastwall-soup-improved"
@@ -12081,7 +12081,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.neZPoQF4hW3A31dd",
+          "value": "Compendium.pf2e.equipment-effects.Item.6A8jsLR7upLGuRiv",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:lastwall-soup-greater"
@@ -12112,7 +12112,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.jrBkGqJyjPTtuuZV",
+          "value": "Compendium.pf2e.equipment-effects.Item.49e80oS2x19jiGw9",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:life-boosting-oil-moderate"
@@ -12123,7 +12123,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.TD9divhkTjGIegop",
+          "value": "Compendium.pf2e.equipment-effects.Item.49e80oS2x19jiGw9",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:life-boosting-oil-lesser"
@@ -12134,7 +12134,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.KtQXsv7mCvMMGXdK",
+          "value": "Compendium.pf2e.equipment-effects.Item.49e80oS2x19jiGw9",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:life-boosting-oil-major"
@@ -12145,7 +12145,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.SpUT3mCa2NVKruJ9",
+          "value": "Compendium.pf2e.equipment-effects.Item.49e80oS2x19jiGw9",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:life-boosting-oil-greater"
@@ -12351,7 +12351,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.EqXWI80FBz59VC6v",
+          "value": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:numbing-tonic-moderate"
@@ -12362,7 +12362,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.doyduaLONE2FVxAc",
+          "value": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:numbing-tonic-greater"
@@ -12373,7 +12373,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.BTWuGksjSU1SYUcf",
+          "value": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:numbing-tonic-minor"
@@ -12384,7 +12384,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.dEsaVzTWOctpl8XP",
+          "value": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:numbing-tonic-major"
@@ -12395,7 +12395,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.bIOHtDiqtJZB86tV",
+          "value": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:numbing-tonic-true"
@@ -12406,7 +12406,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.M5veiDPQNQBevg7m",
+          "value": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:numbing-tonic-lesser"
@@ -12534,7 +12534,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Acox3S5hpJAqq1jc",
+          "value": "Compendium.pf2e.equipment-effects.Item.R5ugeFK3MPwkbv0s",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potency-crystal-greater"
@@ -12556,7 +12556,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.VMVrJA4SkyOfklmj",
+          "value": "Compendium.pf2e.equipment-effects.Item.R5ugeFK3MPwkbv0s",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potency-crystal-major"
@@ -12586,7 +12586,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.QTmnUgiJnPli1dS0",
+          "value": "Compendium.pf2e.equipment-effects.Item.k8Gt8zfPOhkYOn1A",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-acid-resistance-lesser"
@@ -12597,7 +12597,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.LhNZNHvmSs54c3Lj",
+          "value": "Compendium.pf2e.equipment-effects.Item.k8Gt8zfPOhkYOn1A",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-acid-resistance-moderate"
@@ -12608,7 +12608,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.sEa4TGXGBxku1V7o",
+          "value": "Compendium.pf2e.equipment-effects.Item.k8Gt8zfPOhkYOn1A",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-acid-resistance-greater"
@@ -12638,7 +12638,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.giTLR7zUHTs9ysBQ",
+          "value": "Compendium.pf2e.equipment-effects.Item.Iw3CtHFpD3gGVjis",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-cold-resistance-greater"
@@ -12649,7 +12649,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.BUTZM5XEhAtAu7OB",
+          "value": "Compendium.pf2e.equipment-effects.Item.Iw3CtHFpD3gGVjis",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-cold-resistance-lesser"
@@ -12660,7 +12660,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.KYzuzY8TNZmwqgBx",
+          "value": "Compendium.pf2e.equipment-effects.Item.Iw3CtHFpD3gGVjis",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-cold-resistance-moderate"
@@ -12690,7 +12690,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.uf3KI1n1MkP7htbJ",
+          "value": "Compendium.pf2e.equipment-effects.Item.DbUEGIKxH6d1GgVw",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-electricity-resistance-moderate"
@@ -12701,7 +12701,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.h9ukqhz7qgNuOlxh",
+          "value": "Compendium.pf2e.equipment-effects.Item.DbUEGIKxH6d1GgVw",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-electricity-resistance-lesser"
@@ -12712,7 +12712,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.OrZfOsrh2qYMPBNo",
+          "value": "Compendium.pf2e.equipment-effects.Item.DbUEGIKxH6d1GgVw",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-electricity-resistance-greater"
@@ -12770,7 +12770,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.OwHOtzI31nrfYKQ9",
+          "value": "Compendium.pf2e.equipment-effects.Item.34gtdURRTZMS5bDK",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-fire-resistance-lesser"
@@ -12781,7 +12781,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.8zKGaGrkTd8ALqJO",
+          "value": "Compendium.pf2e.equipment-effects.Item.34gtdURRTZMS5bDK",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-fire-resistance-moderate"
@@ -12792,7 +12792,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.U3wQTWZ3FiLJPA0O",
+          "value": "Compendium.pf2e.equipment-effects.Item.34gtdURRTZMS5bDK",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-fire-resistance-greater"
@@ -12916,7 +12916,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.REgzMqcWgJfMULmJ",
+          "value": "Compendium.pf2e.equipment-effects.Item.nBGodDOQTCWBXjNd",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-sonic-resistance-greater"
@@ -12927,7 +12927,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.6fIGdO15P8EbUBWR",
+          "value": "Compendium.pf2e.equipment-effects.Item.nBGodDOQTCWBXjNd",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-sonic-resistance-lesser"
@@ -12938,7 +12938,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.okxiX9E2IrwLXCrK",
+          "value": "Compendium.pf2e.equipment-effects.Item.nBGodDOQTCWBXjNd",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-sonic-resistance-moderate"
@@ -12978,7 +12978,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.W9tKQlA7tVIcAuzw",
+          "value": "Compendium.pf2e.equipment-effects.Item.uVxs1qFMQsGWXNs6",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:potion-of-stable-form-greater"
@@ -13348,7 +13348,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.MvvAy8oi9ITEqsG0",
+          "value": "Compendium.pf2e.equipment-effects.Item.KFq5wnjdzyrycEnB",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:silver-crescent-greater"
@@ -13359,7 +13359,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.qYa5BDssyIfPQg2r",
+          "value": "Compendium.pf2e.equipment-effects.Item.KFq5wnjdzyrycEnB",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:silver-crescent-lesser"
@@ -13370,7 +13370,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.qWeEmDft3tRWlIwy",
+          "value": "Compendium.pf2e.equipment-effects.Item.KFq5wnjdzyrycEnB",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:silver-crescent-moderate"
@@ -13557,7 +13557,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.FqSsAjkaHfVFCw0P",
+          "value": "Compendium.pf2e.equipment-effects.Item.p5KpVsJVzhoJ4OrS",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:soothing-tonic-lesser"
@@ -13568,7 +13568,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Vj2vytSr9jEtesYu",
+          "value": "Compendium.pf2e.equipment-effects.Item.p5KpVsJVzhoJ4OrS",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:soothing-tonic-greater"
@@ -13579,7 +13579,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.VPDBv6t8nBt3Vfp7",
+          "value": "Compendium.pf2e.equipment-effects.Item.p5KpVsJVzhoJ4OrS",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:soothing-tonic-moderate"
@@ -13590,7 +13590,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.187xZfkgmYqQ0jnV",
+          "value": "Compendium.pf2e.equipment-effects.Item.p5KpVsJVzhoJ4OrS",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:soothing-tonic-major"
@@ -13672,7 +13672,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.kyLLXUQ9zSEvC4py",
+          "value": "Compendium.pf2e.equipment-effects.Item.g8JS6wsw5sRWOJLg",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:stalk-goggles-greater"
@@ -13683,7 +13683,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.5WLda1tGUiKoSj1K",
+          "value": "Compendium.pf2e.equipment-effects.Item.g8JS6wsw5sRWOJLg",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:stalk-goggles-major"
@@ -14139,7 +14139,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.e6dXfbKzv5sNr1zh",
+          "value": "Compendium.pf2e.equipment-effects.Item.UhV9TLdFjtSOppog",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:vermin-repellent-agent-major"
@@ -14150,7 +14150,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.Hnt3Trd7TiFICB06",
+          "value": "Compendium.pf2e.equipment-effects.Item.UhV9TLdFjtSOppog",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:vermin-repellent-agent-moderate"
@@ -14161,7 +14161,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.OAN5Fj21PJPhIqRU",
+          "value": "Compendium.pf2e.equipment-effects.Item.UhV9TLdFjtSOppog",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:vermin-repellent-agent-lesser"
@@ -14172,7 +14172,7 @@
           "triggerType": "use",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.equipment-effects.Item.VrYfR2WuyA15zFhq",
+          "value": "Compendium.pf2e.equipment-effects.Item.UhV9TLdFjtSOppog",
           "target": "SelfOrTargetEffect",
           "predicate": [
             "consumable:vermin-repellent-agent-greater"
@@ -16571,7 +16571,7 @@
           "triggerType": "spell-cast",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.spell-effects.Item.RfCEHpMoEAZvB9IZ",
+          "value": "Compendium.pf2e.spell-effects.Item.Gqy7K6FnbLtwGpud",
           "target": "SelfEffect",
           "predicate": [
             "origin:item:bless",
@@ -16585,7 +16585,7 @@
           "triggerType": "spell-cast",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.spell-effects.Item.RfCEHpMoEAZvB9IZ",
+          "value": "Compendium.pf2e.spell-effects.Item.Gqy7K6FnbLtwGpud",
           "target": "IncreaseBadgeEffect",
           "predicate": [
             "origin:item:bless",
@@ -16986,7 +16986,7 @@
           "triggerType": "saving-throw",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.spell-effects.Item.JhihziXQuoteftdd",
+          "value": "Compendium.pf2e.spell-effects.Item.lyLMiauxIVUM3oF1",
           "target": "TargetEffect",
           "predicate": [
             "outcome:criticalFailure",
@@ -20279,7 +20279,7 @@
           "triggerType": "spell-cast",
           "extend": null,
           "range": null,
-          "value": "Compendium.pf2e.spell-effects.Item.U2eD42cGwdvQMdN0",
+          "value": "Compendium.pf2e.spell-effects.Item.uIMaMzd6pcKmMNPJ",
           "target": "SelfEffect",
           "predicate": [
             "origin:item:fiery-body",
