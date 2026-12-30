@@ -13752,19 +13752,14 @@ async function petrifyEffect(rule, mm) {
     }];
   }
   newEffect.system.rules.push(newRule);
-  const item2 = mm.item;
+  const item2 = mm.item?.uuid;
   newEffect.system.context = foundry.utils.mergeObject(newEffect.system.context ?? {}, {
     origin: {
       actor: mm?.messageFlags?.pf2e?.origin?.actor ?? mm?.messageFlags?.pf2e?.context?.origin?.actor,
       item: item2
     }
   });
-  newEffect.flags[moduleName] = foundry.utils.mergeObject(newEffect.flags[moduleName] ?? {}, {
-    rollEffect: {
-      when: "end",
-      item: item2
-    }
-  });
+  newEffect.flags = { [moduleName]: { rollEffect: { when: "end", item: item2 } } };
   addItemToActor(mm.mainActor, newEffect);
 }
 __name(petrifyEffect, "petrifyEffect");
@@ -13799,12 +13794,7 @@ async function dehydrateEffect(rule, mm) {
       item: item2
     }
   });
-  newEffect.flags[moduleName] = foundry.utils.mergeObject(newEffect.flags[moduleName] ?? {}, {
-    rollEffect: {
-      when: "end",
-      item: item2
-    }
-  });
+  newEffect.flags = { [moduleName]: { rollEffect: { when: "end", item: item2 } } };
   addItemToActor(mm.mainActor, newEffect);
 }
 __name(dehydrateEffect, "dehydrateEffect");

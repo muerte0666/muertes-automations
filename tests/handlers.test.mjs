@@ -24,6 +24,28 @@ const run = async (name, mm, rule = {}) => { await handlers[name](mod.HandlerRul
 const unhandled = [];
 process.on('unhandledRejection', e => unhandled.push(e.stack));
 
+test('Dehydrate and Petrify put their effect on the creature that failed', async () => {
+  for (const [name, slug] of [['dehydrateEffect', 'effect-dehydrate'], ['petrifyEffect', 'effect-petrify-failure']]) {
+    F.reset();
+    const {mm, it} = setup({outcome: 'criticalFailure', trigger: 'saving-throw', type: 'spell', item: 'petrify'});
+    await run(name, mm);
+    const [e] = created('Hero');
+    assert.equal(e?.system.slug, slug);
+    assert.equal(e.system.context.origin.item, it.uuid);
+    assert.equal(typeof e.flags[F.ID].rollEffect.item, 'string', 'the end-of-turn reminder looks the spell up by its link');
+  }
+});
+
+test('Dehydrate damage grows every second rank', async () => {
+  for (const [rank, formula] of [[1, '1d6'], [2, '1d6'], [3, '4d6'], [4, '4d6'], [5, '7d6'], [9, '13d6']]) {
+    F.reset();
+    const {mm} = setup({type: 'spell', item: 'dehydrate'});
+    Object.defineProperty(mm.item, 'rank', {value: rank});
+    await run('dehydrateEffect', mm);
+    assert.equal(created('Hero')[0].system.rules[0].alterations[0].value.formula, formula);
+  }
+});
+
 test('Shield: blocking uses up the cantrip and leaves the immunity', async () => {
   const s = setup({heroItems: [{slug: 'spell-effect-shield', _stats: {compendiumSource: 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73'}}]});
   await run('deleteShieldEffect', s.mm);
