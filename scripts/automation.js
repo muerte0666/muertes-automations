@@ -157,7 +157,7 @@ async function syncGodlingGrants(actor) {
     if (!active() || !source(godling) || state(godling)?.hierophantUuid !== actor.uuid || state(godling)?.spellUuid !== item2.flags[ID].godlingSpell) await actor.deleteEmbeddedDocuments("Item", [item2.id]);
   }
   if (!source(actor) || !active()) {
-    await removeGrants(actor);
+    if (state(actor) || legacy.length) await removeGrants(actor);
     return;
   }
   const selection = state(actor);
@@ -299,7 +299,10 @@ async function syncMythicActions(actor) {
       if (!actor.items.some((i2) => ownedEffect(i2, "Celestial Nimbus"))) await aura(actor, "Celestial Nimbus", 60, uuid("mauNimbusBuff001"), [{ key: "TokenLight", value: { bright: 30, dim: 60, color: "#fff1b8", alpha: 0.2 } }]);
       await actor.update({ [`flags.${ID}.nimbusInitialized`]: true });
     }
-    if (!enabled("celestial") || !hasSource(actor, celestial)) await remove(actor, "Celestial Nimbus");
+    if (!enabled("celestial") || !hasSource(actor, celestial)) {
+      await remove(actor, "Celestial Nimbus");
+      if (actor.flags?.[ID]?.nimbusInitialized) await actor.update({ [`flags.${ID}.-=nimbusInitialized`]: null });
+    }
     if (!enabled("castle") || !hasSource(actor, mythicAbilities.find((d) => d.key === "castle"))) await remove(actor, "Unbreaking Castle");
   } finally {
     pending.delete(actor.uuid);
