@@ -1,3 +1,26 @@
+## 14.1.0
+
+Thanks to Umek for reviewing Automations and contributing fixes and test coverage.
+
+- Recognize effects created by the module again, so they no longer stack or stay behind. Raise conditions that are already present instead of adding them a second time.
+- Continue with the other rules when one fails, and leave rolls and spells unchanged while the automation is off.
+- Update rules whose PF2e effects were merged, moved or renamed. Restore Bless, amped Shield, Infectious Enthusiasm, Tangle Vine at rank 2, and Deep Sight at ranks 6 and 7.
+- Roll persistent damage and fast healing. Fast healing no longer hurts when the clock is turned back.
+- Offer Protector Tree and Timber Sentinel transfers for trees from PF2e Summons Assistant, trees made by hand, and trees without an alliance. Make no offer when a shield blocked all damage.
+- Count temporary Hit Points in Life Link, Share Life, Protector Tree and Frostbite. Let a Life Link button move its Hit Points once and within the limits.
+- Undo everything the first roll did on a reroll, including conditions on the target, Demoralize and Feint, before applying the new result. Preserve notes.
+- Keep secret rolls, whispered actions, and hidden creatures out of public chat and out of the choices offered to players.
+- Send saves to an owner of the character. Fix raising effects through the GM. Handle every target of a save with PF2e Toolbelt.
+- Recognize Shield Block. Correct flat checks for damage and attacks. Run the rules of a potion or elixir when the last one is used.
+- Apply blood magic and Regalia to the chosen creature, and open the blood magic choice.
+- Restore Dash of Herbs, Battle Medicine, Dehydrate, Petrify, Impose Order, Freezing Rain, First Attack, Refocus, and the Thaumaturge reminders.
+- Fix the sustain reminder: every entry has working buttons, and durations are shown correctly.
+- Replace the remaining old Foundry dialogs. Closing a choice with the X no longer raises an error.
+- Prevent errors for missing or deleted actors, tokens, combatants, items and messages, and for scenes that are not being viewed.
+- Search the world's actors for Godling grants only when a grant exists, and restore Celestial Nimbus when its source returns.
+- Add the Unleash Psyche backlash and rules for six psychic feats and spells.
+- Add **game.mau.selfTest()** to list compendium links and handlers that no longer exist.
+
 ## 14.0.10 — 2026-12-17
 
 - Send embedded effects without inherited permission metadata.

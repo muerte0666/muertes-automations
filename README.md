@@ -1,16 +1,16 @@
-# Muerte's Automation 14.0.10
+# Muerte's Automation 14.1.0
 
 A single PF2e automation module for Foundry VTT 14.360+ and PF2e 8.1.2+. Requires libWrapper. Foundry 14.371 / PF2e 8.7.2 activation and compendium loading were checked. The manifest records Foundry 14.371 as verified; full gameplay and multiplayer validation remain separate.
 
 Install the muertes-automations directory from the release ZIP into Foundry Data/modules, restart Foundry, and enable Muerte's Automation in the world.
 
-Open Configure Settings → Muerte's Automation → Manage Automations, or open Home. All 600 bundled automations use the same library, enabled states, rule-group format and dispatcher. Search or filter by category, select an automation, adjust its name/category/enabled state, and save. The Advanced Rule Definition edits its triggers, predicates, selectors, effects and handlers. Export and import use one complete JSON library. Restore Default applies to the selected automation. Saved changes apply immediately to connected clients.
+Open Configure Settings → Muerte's Automation → Manage Automations, or open Home. All 606 bundled automations use the same library, enabled states, rule-group format and dispatcher. Search or filter by category, select an automation, adjust its name/category/enabled state, and save. The Advanced Rule Definition edits its triggers, predicates, selectors, effects and handlers. Export and import use one complete JSON library. Restore Default applies to the selected automation. Saved changes apply immediately to connected clients.
 
 The former Rule Library and Additional Automations windows and the independent Assistant registry are removed. The 40 retained features are ordinary handler rules in the common library. Frightened is also an ordinary end-turn automation. Roll, combat and player preferences remain normal module settings.
 
 Upgrading from 14.0.0 preserves custom rules, edited definitions and disabled states. Previously disabled additional features and the old Frightened preference migrate once to the common library. The old disabledFiles setting is no longer registered or used for execution. Importing existing original-module worlds still requires reviewing their namespaces and UUIDs; no automatic migration from the two original modules is performed.
 
-Use action cards normally. The Muerte: Use Action macro supports scope.item with an actor and token. Public API: game.mau.openHome(), game.mau.openAutomations(), game.mau.useAction(item, actor, tokenDocument). Automation processing runs through game.mau.engine. Shared effect and query helpers live at game.mau.effects. No game.assistant or game.mau.assistant registry is installed.
+Use action cards normally. The Muerte: Use Action macro supports scope.item with an actor and token. Public API: game.mau.openHome(), game.mau.openAutomations(), game.mau.useAction(item, actor, tokenDocument), game.mau.selfTest(). Automation processing runs through game.mau.engine. Shared effect and query helpers live at game.mau.effects. No game.assistant or game.mau.assistant registry is installed.
 
 When an original module is active, the active GM receives a warning and disables that original in the world configuration, retaining Muerte and unrelated modules. Reload all connected clients to finish switching. Failed saves provide manual recovery instructions. Installed packages are never deleted. The conflict gate prevents Muerte's processing during that conflicted session.
 
@@ -35,3 +35,5 @@ Eternal Legend preserves the supplied macro's world flag and managed effect, wit
 14.0.9 validates remote mutation payloads against Foundry-authenticated senders. Requests affecting documents the sender does not control require approval by the receiving owner or GM. Rejected requests make no changes. Untouched historical defaults receive bundled rule updates while edited groups, custom groups and enabled states are preserved. Restore Default remains available for customized groups.
 
 14.0.10 omits inherited item permission metadata from remote creation requests and queues cross-owner approvals in order.
+
+14.1.0 updates untouched bundled rules in existing worlds; edited groups and enabled states are preserved. Run game.mau.selfTest() in the console after a PF2e update to list broken compendium links and missing handlers.
