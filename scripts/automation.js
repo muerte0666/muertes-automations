@@ -5,6 +5,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
+// current/scripts/popup.js
+function popupEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
 // current/scripts/gate.js
 var runtime = { enabled: false, conflicts: [], ready: false };
 var Hooks = {
@@ -16592,16 +16597,16 @@ var ProtectorTreeMessageHook = class {
     if (!message?.flags?.pf2e?.context?.options?.includes("origin:action:slug:strike")) {
       return;
     }
-    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => td.actor?.alliance === message.actor?.alliance).filter((td) => td != token && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
+    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => td.actor?.alliance === message.actor?.alliance).filter((td) => td != token && token.object && td.object && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
     if (!adjacentTokens.length) {
       return;
     }
     let tree = adjacentTokens[0];
-    let decreaseDamage = Math.min(hpLostFromMessage(message) || 5, tree.actor.hitPoints.value);
+    let decreaseDamage = Math.min(hpLostFromMessage(message), tree.actor.hitPoints.value);
     if (!decreaseDamage) {
       return;
     }
-    let baseText = `Pretector Tree decrease ${decreaseDamage} damage for ${message.actor.name}`;
+    let baseText = `Protector Tree takes ${decreaseDamage} damage for ${popupEscape(message.actor.name)}`;
     ChatMessage.create({
       flags: {
         [moduleName]: {

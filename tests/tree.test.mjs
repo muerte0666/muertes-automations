@@ -54,6 +54,23 @@ for (const [label, make, blow] of [
   assert.deepEqual(await hit(blow), []);
 });
 
+test('no offer when a shield took all the damage', async () => {
+  tree({sourceId: HELPER});
+  assert.deepEqual(await hit({lost: 0}), []);
+});
+
+test('damage on a scene the GM is not looking at raises no error', async () => {
+  tree({sourceId: HELPER});
+  assert.deepEqual(await hit({onScreen: false}), []);
+  assert.deepEqual(F.errors, []);
+});
+
+test('names are escaped in the offer', async () => {
+  tree({sourceId: HELPER});
+  const [offer] = await hit({name: '<img src=x>'});
+  assert.ok(!offer.content.includes('<img'));
+});
+
 // Seen live: PF2e Summons Helper placed the tree of PF2e Kineticist's Companion, a hazard without an alliance.
 const COMPANION = 'Compendium.pf2e-kineticists-companion.actors.Actor.EaXKh9W9jU3g1xdy';
 function hazardTree(summoner) {
