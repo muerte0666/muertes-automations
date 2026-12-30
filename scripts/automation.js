@@ -1274,7 +1274,7 @@ function getAllEffectBySourceId(actor, eff) {
 }
 __name(getAllEffectBySourceId, "getAllEffectBySourceId");
 function getAllEffectBySourceIdAndOwner(actor, eff, ownerUuid) {
-  return getAllEffectBySourceId(actor, eff).filter((a2) => a2?.system?.context?.origin?.actor === ownerUuid);
+  return (getAllEffectBySourceId(actor, eff) ?? []).filter((a2) => a2?.system?.context?.origin?.actor === ownerUuid);
 }
 __name(getAllEffectBySourceIdAndOwner, "getAllEffectBySourceIdAndOwner");
 function getFeatBySourceId(actor, eff) {
@@ -12995,7 +12995,7 @@ async function toggleFirstAttack(rule, mm) {
     mm.mainActor.toggleRollOption("all", "first-attack");
   } else if (ownerOfEffect && getAllEffectBySourceIdAndOwner(mm.targetActor, effectUUID("a51AN6VfpW9b4ttm"), ownerOfEffect.uuid).length) {
     mm.mainActor.toggleRollOption("all", "first-attack");
-  } else if (getAllEffectBySourceIdAndOwner(mm.targetActor, effectUUID("a51AN6VfpW9b4ttm"), mm.mainActor).length) {
+  } else if (getAllEffectBySourceIdAndOwner(mm.targetActor, effectUUID("a51AN6VfpW9b4ttm"), mm.mainActor.uuid).length) {
     mm.mainActor.toggleRollOption("all", "first-attack");
   }
 }

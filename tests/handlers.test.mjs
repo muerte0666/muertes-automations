@@ -46,6 +46,18 @@ test('Dehydrate damage grows every second rank', async () => {
   }
 });
 
+test('First Attack is switched off after attacking your own hunted prey only', async () => {
+  const mark = actor => ({slug: 'effect-hunt-prey-hero', _stats: {compendiumSource: 'Compendium.muertes-automations.effects.Item.a51AN6VfpW9b4ttm'}, system: {context: {origin: {actor}}}});
+  let s = setup();
+  s.orc.add(mark(s.hero.uuid));
+  await run('toggleFirstAttack', s.mm);
+  assert.ok(log.some(l => l[0] === 'toggle' && l[2] === 'first-attack'));
+  F.reset(); s = setup();
+  s.orc.add(mark('Actor.someoneElse'));
+  await run('toggleFirstAttack', s.mm);
+  assert.ok(!log.some(l => l[0] === 'toggle'));
+});
+
 test('Shield: blocking uses up the cantrip and leaves the immunity', async () => {
   const s = setup({heroItems: [{slug: 'spell-effect-shield', _stats: {compendiumSource: 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73'}}]});
   await run('deleteShieldEffect', s.mm);
