@@ -24,4 +24,32 @@ test('Dash of Herbs rolls its healing, with more dice at higher levels', async (
   }
 });
 
+test('Blood magic goes to the creature chosen in the popup', async () => {
+  for (const [name, side] of [['bloodlineAberrant', 'opposition'], ['bloodlineAngelic', 'party']]) for (const self of [false, true]) {
+    F.reset();
+    const {hero, mm} = fight({type: 'spell', item: 'spirit-blast', trigger: 'spell-cast'}), other = new Actor({name: 'Other', type: 'npc', alliance: side});
+    game.combat = {turns: [{actor: hero}, {actor: other, token: token(other)}, {actor: null}]};
+    answer.wait = o => {
+      const choices = [...o.content.matchAll(/<option([^>]*)>([^<]*)</g)].map(m => ({label: m[2], value: /value="([^"]*)"/.exec(m[1])?.[1] ?? m[2], dataset: {effect: /data-effect="([^"]*)"/.exec(m[1])[1]}}));
+      const pick = choices.find(c => c.label === (self ? 'Self' : 'Other'));
+      return o.buttons[0].callback({}, {}, {element: {querySelector: () => ({value: pick.value, selectedOptions: [pick]})}});
+    };
+    await mod[name](mm); await settle();
+    assert.deepEqual([created('Hero').length, created('Other').length], self ? [1, 0] : [0, 1], `${name} ${self}`);
+  }
+});
+
+test('Blood magic does not tell a player about hidden enemies or names they do not know', async () => {
+  const {hero, orc, ot, mm} = fight({type: 'spell', item: 'spirit-blast', trigger: 'spell-cast'}), ghost = new Actor({name: 'Ghost', type: 'npc', alliance: 'opposition'});
+  F.settingsStore.set('pf2e.metagame_tokenSetsNameVisibility', true); ot.playersCanSeeName = false;
+  game.combat = {turns: [{actor: hero}, {actor: orc, token: ot}, {actor: ghost, hidden: true, token: token(ghost)}]};
+  game.user = player;
+  await mod.bloodlineAberrant(mm); await settle();
+  assert.doesNotMatch(F.dialogs[0].content, />(Ghost|Orc)/);
+  assert.match(F.dialogs[0].content, /Unknown token/);
+  game.user = gm;
+  await mod.bloodlineAberrant(mm); await settle();
+  assert.match(F.dialogs[1].content, /Orc[\s\S]*Ghost/);
+});
+
 const flat = (name, msg) => mod.moduleHooks.preCreateChatMessage.find(h => h.constructor.name === name).listen(msg, {}, {}, game.user.id);

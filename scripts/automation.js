@@ -14168,7 +14168,7 @@ async function createDialog(actor, selfEffect, targets2, targetEffect, mm) {
   const content = `<form>
         <div class="form-group">
             <label>Target:</label>
-            <select name="bloodline-selector">  <option data-effect="${selfEffect}">Self</option>  ${options2}
+            <select name="bloodline-selector">  <option value="${actor?.uuid}" data-effect="${selfEffect}">Self</option>  ${options2}
             </select>
         </div>
     </form>`;
@@ -14180,9 +14180,9 @@ async function createDialog(actor, selfEffect, targets2, targetEffect, mm) {
       action: "ok",
       label: "Apply effect",
       callback: /* @__PURE__ */ __name(async (_event, _button, dialog) => {
-        const eId = dialog.element.querySelector("[name=bloodline-selector]").selectedOptions[0]?.dataset.effect;
-        let obj = await createItemObjectUuid(eId, mm);
-        addItemToActor(actor, obj);
+        const select = dialog.element.querySelector("[name=bloodline-selector]");
+        const obj = await createItemObjectUuid(select.selectedOptions[0]?.dataset.effect, mm);
+        await addItemToActor(await fromUuid(select.value), obj);
       }, "callback")
     }, { action: "cancel", label: "Cancel", default: true }]
   });
@@ -14368,12 +14368,16 @@ async function bloodlineWyrmblessed(mm) {
   createDialog(mm.mainActor, "Compendium.pf2e.feat-effects.Item.fILVhS5NuCtGXfri", targetNpcs(mm.mainActor), "Compendium.pf2e.feat-effects.Item.fILVhS5NuCtGXfri", mm);
 }
 __name(bloodlineWyrmblessed, "bloodlineWyrmblessed");
+function bloodMagicTargets(matches) {
+  return (game.combat?.turns ?? []).filter((c) => c.actor && matches(c.actor) && (game.user.isGM || !c.hidden && !c.token?.hidden)).map((c) => ({ uuid: c.actor.uuid, name: c.token && !showName(c.token) ? "Unknown token" : c.actor.name }));
+}
+__name(bloodMagicTargets, "bloodMagicTargets");
 function targetNpcs(self) {
-  return game.combat ? game.combat.turns.filter((a2) => a2.actor.isEnemyOf(self)).map((a2) => a2.actor) : [];
+  return bloodMagicTargets((actor) => actor.isEnemyOf(self));
 }
 __name(targetNpcs, "targetNpcs");
 function targetCharacters(self) {
-  return game.combat ? game.combat.turns.filter((a2) => a2.actor.isAllyOf(self)).map((a2) => a2.actor) : [];
+  return bloodMagicTargets((actor) => actor.isAllyOf(self));
 }
 __name(targetCharacters, "targetCharacters");
 var bloodlineFeatMap = {
