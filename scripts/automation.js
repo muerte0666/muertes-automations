@@ -16635,15 +16635,30 @@ Hooks.on("preCreateChatMessage", (message, data, options2, userId) => {
     }
   }
 });
+function safeListen(hook, ...args) {
+  try {
+    const result = hook.listen(...args);
+    if (result?.catch) result.catch((error) => console.error("Muerte's Automation | hook failed", hook?.constructor?.name, error));
+    return result;
+  } catch (error) {
+    console.error("Muerte's Automation | hook failed", hook?.constructor?.name, error);
+  }
+}
 async function processMessage(message) {
-  for (const h of moduleHooks.createChatMessage) await h.listen(message);
+  for (const h of moduleHooks.createChatMessage) {
+    try {
+      await h.listen(message);
+    } catch (error) {
+      console.error("Muerte's Automation | createChatMessage hook failed", h?.constructor?.name, error);
+    }
+  }
 }
 __name(processMessage, "processMessage");
 Hooks.on("createChatMessage", processMessage);
 Hooks.on(`${moduleName}.processMessage`, processMessage);
 Hooks.on("renderChatMessageHTML", async (message, html) => {
   moduleHooks.renderChatMessage.forEach((h) => {
-    h.listen(message, html);
+    safeListen(h, message, html);
   });
 });
 Hooks.on("renderCheckModifiersDialog", async (dialog, html, data) => {
@@ -16659,12 +16674,12 @@ Hooks.on("renderCheckModifiersDialog", async (dialog, html, data) => {
 });
 Hooks.on("preCreateItem", async (item2) => {
   moduleHooks.preCreateItem.forEach((h) => {
-    h.listen(item2);
+    safeListen(h, item2);
   });
 });
 Hooks.on("createItem", async (item2, data, userId) => {
   moduleHooks.createItem.forEach((h) => {
-    h.listen(item2, data, userId);
+    safeListen(h, item2, data, userId);
   });
   if (getSetting("conditionDC") && isActiveGM() && item2.slug === "sickened") {
     const value = await foundry.applications.api.DialogV2.prompt({
@@ -16685,32 +16700,32 @@ Hooks.on("createItem", async (item2, data, userId) => {
 });
 Hooks.on("applyDamageToToken", async (t7, r2) => {
   moduleHooks.applyDamageToToken.forEach((h) => {
-    h.listen(t7, r2);
+    safeListen(h, t7, r2);
   });
 });
 Hooks.on("preUpdateActor", async (actor, data, options2) => {
   moduleHooks.preUpdateActor.forEach((h) => {
-    h.listen(actor, data, options2);
+    safeListen(h, actor, data, options2);
   });
 });
 Hooks.on("preUpdateItem", (item2, data, options2, id) => {
   moduleHooks.preUpdateItem.forEach((h) => {
-    h.listen(item2, data, options2, id);
+    safeListen(h, item2, data, options2, id);
   });
 });
 Hooks.on("deleteItem", async (item2, data, id) => {
   moduleHooks.deleteItem.forEach((h) => {
-    h.listen(item2, data, id);
+    safeListen(h, item2, data, id);
   });
 });
 Hooks.on("preDeleteItem", (item2, data, id) => {
   for (const h of moduleHooks.preDeleteItem) {
-    h.listen(item2, data, id);
+    safeListen(h, item2, data, id);
   }
 });
 Hooks.on("pf2e.startTurn", async (combatant, encounter, userId) => {
   moduleHooks.startTurnHook.forEach((h) => {
-    h.listen(combatant, encounter);
+    safeListen(h, combatant, encounter);
   });
   if (getSetting("openNpcSheet") && isActiveGM() && combatant.actor?.isOfType("npc") && !combatant.actor.sheet.rendered) {
     combatant.actor.sheet.render(true);
@@ -16719,7 +16734,7 @@ Hooks.on("pf2e.startTurn", async (combatant, encounter, userId) => {
 });
 Hooks.on("pf2e.endTurn", async (combatant, encounter, userId) => {
   moduleHooks.endTurnHook.forEach((h) => {
-    h.listen(combatant, encounter);
+    safeListen(h, combatant, encounter);
   });
   if (game.userId === userId && combatant.actor) {
     const actor = combatant.actor;
@@ -16743,12 +16758,12 @@ Hooks.on("pf2e.endTurn", async (combatant, encounter, userId) => {
 });
 Hooks.on("preCreateCombatant", (combatant) => {
   moduleHooks.preCreateCombatant.forEach((h) => {
-    h.listen(combatant);
+    safeListen(h, combatant);
   });
 });
 Hooks.on("createCombatant", (combatant) => {
   moduleHooks.createCombatant.forEach((h) => {
-    h.listen(combatant);
+    safeListen(h, combatant);
   });
 });
 Hooks.on("renderPartySheetPF2e", (partySheet, html) => {
@@ -16783,12 +16798,12 @@ Hooks.on("combatStart", async (combat) => {
 });
 Hooks.on("refreshToken", async (t7, r2) => {
   moduleHooks.refreshToken.forEach((h) => {
-    h.listen(t7, r2);
+    safeListen(h, t7, r2);
   });
 });
 Hooks.on("renderEffectsPanel", async (app, html, data) => {
   moduleHooks.renderApplication.forEach((h) => {
-    h.listen(app, html, data);
+    safeListen(h, app, html, data);
   });
 });
 Hooks.on("pf2e.restForTheNight", async (actor) => {

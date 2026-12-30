@@ -27,3 +27,13 @@ test('an effect keeps its source, so that it is found again', async () => {
   await F.fire('preCreateItem', item, {flags: {core: {sourceId: uuid}}});
   assert.equal(item.sourceId, uuid);
 });
+
+test('a listener that fails does not stop the ones after it', async () => {
+  for (const [list, hook] of [['createItem', 'createItem'], ['createChatMessage', 'createChatMessage']]) {
+    const own = mod.moduleHooks[list], before = [...own], seen = [];
+    own.splice(0, own.length, {listen() { throw Error('broken'); }}, {listen() { seen.push(hook); }});
+    try { await F.fire(hook, message({actor: new Actor({name: 'Hero'})}), {}, gm.id).catch(() => {}); await settle(); }
+    finally { own.splice(0, own.length, ...before); }
+    assert.deepEqual(seen, [hook]);
+  }
+});
