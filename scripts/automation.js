@@ -68,7 +68,8 @@ async function resolveConflicts() {
     buttons: [
       { action: "reload", label: "Reload now", callback: /* @__PURE__ */ __name(() => window.location.reload(), "callback") },
       { action: "later", label: "Close" }
-    ]
+    ],
+    rejectClose: false
   });
   return conflicts;
 }
@@ -11713,7 +11714,7 @@ async function rollInitiative(rule, mm) {
   const actor = mm.mainActor;
   const items = actor?.items.filter((a2) => RollInitiativeItems.includes(a2.sourceId));
   for (const item2 of items) {
-    if (await Dialog.confirm({ title: item2.name, content: "Do you want use free action?" })) {
+    if (await foundry.applications.api.DialogV2.confirm({ window: { title: item2.name }, content: "Do you want use free action?", rejectClose: false })) {
       item2.toMessage();
       return;
     }
@@ -11722,7 +11723,7 @@ async function rollInitiative(rule, mm) {
   if (quickTempered) {
     const armor = mm.mainActor?.itemTypes.armor.find((a2) => a2.isEquipped && a2.system.category === "heavy");
     if (!mm.rollOptions.has("self:condition:encumbered") && !armor) {
-      if (await Dialog.confirm({ title: "Quick-Tempered", content: "Do you want use free action?" })) {
+      if (await foundry.applications.api.DialogV2.confirm({ window: { title: "Quick-Tempered" }, content: "Do you want use free action?", rejectClose: false })) {
         quickTempered.toMessage();
         addItemToActor(mm.mainActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.z3uyCMBddrPK5umr", mm));
       }
@@ -11777,21 +11778,14 @@ async function criticalSpecializationAxe(rule, mm) {
     handleAddDamage(mm, targets2[0], lastAttack, diceTotal, damageType);
   } else if (targets2.length > 1) {
     const selects = targets2.map((w) => `<option value=${w.uuid}>${showName(w) ? w.name : "Unknown token"}</option>`).join("");
-    const { uuid: uuid4 } = await Dialog.wait({
-      title: "Select target",
+    const { uuid: uuid4 } = (await foundry.applications.api.DialogV2.wait({
+      window: { title: "Select target" },
       content: ` <select id="map">     ${selects} </select>  `,
-      buttons: {
-        ok: {
-          label: "Attack",
-          icon: "<i class='fa-solid fa-hand-fist'></i>",
-          callback: /* @__PURE__ */ __name((html) => {
-            return { uuid: html[0].querySelector("#map").value };
-          }, "callback")
-        },
-        cancel: { label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }
-      },
-      default: "ok"
-    });
+      rejectClose: false,
+      buttons: [{ action: "ok", label: "Attack", icon: "<i class='fa-solid fa-hand-fist'></i>", default: true, callback: /* @__PURE__ */ __name((_event, _button, dialog) => {
+            return { uuid: dialog.element.querySelector("#map").value };
+          }, "callback") }, { action: "cancel", label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }]
+    })) ?? {};
     if (!uuid4) {
       return;
     }
@@ -12330,9 +12324,10 @@ async function grapple(rule, mm) {
 }
 __name(grapple, "grapple");
 async function confirmGrapple(mm, text) {
-  const confirm = await Dialog.confirm({
-    title: "Grapple Action",
-    content: text
+  const confirm = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Grapple Action" },
+    content: text,
+    rejectClose: false
   });
   if (!confirm) {
     return;
@@ -12342,9 +12337,10 @@ async function confirmGrapple(mm, text) {
 __name(confirmGrapple, "confirmGrapple");
 async function push(rule, mm) {
   if (mm.item?.system?.attackEffects?.value?.includes("push")) {
-    const confirm = await Dialog.confirm({
-      title: "Push Action",
-      content: "Do you want to push target?"
+    const confirm = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "Push Action" },
+      content: "Do you want to push target?",
+      rejectClose: false
     });
     if (!confirm) {
       return;
@@ -12355,9 +12351,10 @@ async function push(rule, mm) {
 __name(push, "push");
 async function knockdown(rule, mm) {
   if (mm.item?.system?.attackEffects?.value?.includes("knockdown") || mm.item?.system?.attackEffects?.value?.includes("improved-knockdown")) {
-    const confirm = await Dialog.confirm({
-      title: mm.item?.system?.attackEffects?.value?.includes("improved-knockdown") ? "Improved Knockdown free action" : "Knockdown action",
-      content: "Do you want to knockdown target?"
+    const confirm = await foundry.applications.api.DialogV2.confirm({
+      window: { title: mm.item?.system?.attackEffects?.value?.includes("improved-knockdown") ? "Improved Knockdown free action" : "Knockdown action" },
+      content: "Do you want to knockdown target?",
+      rejectClose: false
     });
     if (!confirm) {
       return;
@@ -12371,10 +12368,11 @@ async function tamper(rule, mm) {
   if (!parent) {
     return;
   }
-  const confirm = await Dialog.confirm({
-    title: "Target of Tamper",
+  const confirm = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Target of Tamper" },
+    rejectClose: false,
     content: `Select target</br></br><select id="map"> <option value="armor">Armor</option> <option value="weapon">Weapon</option>  </select></br></br>`,
-    yes: /* @__PURE__ */ __name((html) => html.find("#map").val(), "yes")
+    yes: { callback: /* @__PURE__ */ __name((_event, _button, dialog) => dialog.element.querySelector("#map").value, "callback") }
   });
   if (!confirm) {
     return;
@@ -12736,7 +12734,7 @@ async function dashOfHerbs(rule, mm) {
       label: "Select",
       icon: "<i class='fa-solid fa-hand-fist'></i>",
       callback: /* @__PURE__ */ __name((event2, button, form) => {
-        return { type: $(form).find("#fob1").val() };
+        return { type: form.element.querySelector("#fob1").value };
       }, "callback")
     }]
   });
@@ -13062,17 +13060,15 @@ async function channelingBlock(rule, mm) {
     const split = checkData[key].split("-");
     options2 += `<option value="${split[1]}" data-rank="${split[2]}" data-slot-idx="${split[3]}" data-entry-id="${split[0]}">${key}</option>`;
   }
-  const confirm = await Dialog.confirm({
-    title: "Channeling Block",
+  const confirm = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Channeling Block" },
+    rejectClose: false,
     content: `Select level of harm/ heal spell</br></br><select id="map"> ${options2}  </select></br></br>`,
-    yes: /* @__PURE__ */ __name((html) => {
-      return {
-        entryId: html.find("#map  :selected").data("entryId"),
-        spellId: html.find("#map").val(),
-        rank: Number(html.find("#map  :selected").data("rank")),
-        slotIdx: Number(html.find("#map  :selected").data("slotIdx"))
-      };
-    }, "yes")
+    yes: { callback: /* @__PURE__ */ __name((_event, _button, dialog) => {
+      const select = dialog.element.querySelector("#map");
+      const option = select.selectedOptions[0];
+      return { entryId: option?.dataset.entryId, spellId: select.value, rank: Number(option?.dataset.rank), slotIdx: Number(option?.dataset.slotIdx) };
+    }, "callback") }
   });
   if (!confirm) {
     return;
@@ -13199,22 +13195,15 @@ async function theOscillatingWave(rule, mm) {
   } else if (mm.rollOptions.has("conservation-of-energy:cold")) {
     await mm.mainActor.toggleRollOption("all", "conservation-of-energy", wave.id, true, "fire");
   } else {
-    const { action } = await Dialog.wait({
-      title: "The Oscillating Wave",
+    const { action } = (await foundry.applications.api.DialogV2.wait({
+      window: { title: "The Oscillating Wave" },
       content: `  <h3>Actions</h3>  <select id="map"> <option value="fire">Adding Energy</option> <option value="cold">Removing Energy</option>  </select><hr>
             `,
-      buttons: {
-        ok: {
-          label: "Use",
-          icon: "<i class='fa-solid fa-hand-fist'></i>",
-          callback: /* @__PURE__ */ __name((html) => {
-            return { action: html[0].querySelector("#map").value };
-          }, "callback")
-        },
-        cancel: { label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }
-      },
-      default: "ok"
-    });
+      rejectClose: false,
+      buttons: [{ action: "ok", label: "Use", icon: "<i class='fa-solid fa-hand-fist'></i>", default: true, callback: /* @__PURE__ */ __name((_event, _button, dialog) => {
+            return { action: dialog.element.querySelector("#map").value };
+          }, "callback") }, { action: "cancel", label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }]
+    })) ?? {};
     if (action === void 0) {
       return;
     }
@@ -13803,9 +13792,10 @@ async function agitateInformation(rule, mm) {
   if (!isActiveGM()) {
     return;
   }
-  const value = await Dialog.confirm({
-    title: "Check",
-    content: `Should damage be rolled because actor not use Stride, Fly or Swim action?`
+  const value = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Check" },
+    content: `Should damage be rolled because actor not use Stride, Fly or Swim action?`,
+    rejectClose: false
   });
   if (!value) {
     return;
@@ -13981,7 +13971,7 @@ async function doublingRings(rule, mm) {
       label: "Select",
       icon: "<i class='fa-solid fa-hand-fist'></i>",
       callback: /* @__PURE__ */ __name((event2, button, form) => {
-        return { source: $(form).find("#fob1").val(), target: $(form).find("#fob2").val() };
+        return { source: form.element.querySelector("#fob1").value, target: form.element.querySelector("#fob2").value };
       }, "callback")
     }]
   });
@@ -14135,24 +14125,20 @@ async function createDialog(actor, selfEffect, targets2, targetEffect, mm) {
             </select>
         </div>
     </form>`;
-  new Dialog({
-    title: "Bloodline Target Selector",
+  foundry.applications.api.DialogV2.wait({
+    window: { title: "Bloodline Target Selector" },
     content,
-    buttons: {
-      ok: {
-        label: "Apply effect",
-        callback: /* @__PURE__ */ __name(async (html) => {
-          const eId = html.find("[name=bloodline-selector]").find(":selected").data("effect");
-          let obj = await createItemObjectUuid(eId, mm);
-          addItemToActor(actor, obj);
-        }, "callback")
-      },
-      cancel: {
-        label: "Cancel"
-      }
-    },
-    default: "cancel"
-  }).render(true);
+    rejectClose: false,
+    buttons: [{
+      action: "ok",
+      label: "Apply effect",
+      callback: /* @__PURE__ */ __name(async (_event, _button, dialog) => {
+        const eId = dialog.element.querySelector("[name=bloodline-selector]").selectedOptions[0]?.dataset.effect;
+        let obj = await createItemObjectUuid(eId, mm);
+        addItemToActor(actor, obj);
+      }, "callback")
+    }, { action: "cancel", label: "Cancel", default: true }]
+  });
 }
 __name(createDialog, "createDialog");
 async function createDialogDamageOrTempHP(mm, damageEff, selfSpells, allySpells, comboSpells) {
@@ -14190,15 +14176,17 @@ async function createDialogDamageOrSelfEffect(mm, damageEff, selfSpells, allySpe
             </select>
         </div>
     </form>`;
-  new Dialog({
-    title: "Bloodline Target Selector",
+  foundry.applications.api.DialogV2.wait({
+    window: { title: "Bloodline Target Selector" },
     content,
-    buttons: {
-      ok: {
-        label: "Apply effect",
-        callback: /* @__PURE__ */ __name(async (html) => {
-          const tId = html.find("[name=bloodline-selector]").val();
-          const eId = html.find("[name=bloodline-selector]").find(":selected").data("effect");
+    rejectClose: false,
+    buttons: [{
+      action: "ok",
+      label: "Apply effect",
+      callback: /* @__PURE__ */ __name(async (_event, _button, dialog) => {
+          const select = dialog.element.querySelector("[name=bloodline-selector]");
+          const tId = select.value;
+          const eId = select.selectedOptions[0]?.dataset.effect;
           const aEffect2 = (await fromUuid(eId)).toObject();
           aEffect2.system.rules[0].value = mm.itemLvl;
           if (aEffect2.system.rules.length > 1) {
@@ -14210,13 +14198,8 @@ async function createDialogDamageOrSelfEffect(mm, damageEff, selfSpells, allySpe
           }
           await addItemToActor(await fromUuid(tId), aEffect2);
         }, "callback")
-      },
-      cancel: {
-        label: "Cancel"
-      }
-    },
-    default: "cancel"
-  }).render(true);
+    }, { action: "cancel", label: "Cancel", default: true }]
+  });
 }
 __name(createDialogDamageOrSelfEffect, "createDialogDamageOrSelfEffect");
 async function bloodlineAesir(mm) {
@@ -14719,9 +14702,10 @@ __name(armorInEarth, "armorInEarth");
 function hardwoodArmor(rule, mm) {
   applyEffectArmor(mm.item, "9jbCQQAzUbXNGzZq", null, async (item2) => {
     if (item2.actor?.rollOptions.all["hands-free:1"] || item2.actor.rollOptions.all["hands-free:2"]) {
-      const confirm = await Dialog.confirm({
-        title: "Hardwood Armor",
-        content: "Do you want to create Hardwood Shield?"
+      const confirm = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "Hardwood Armor" },
+        content: "Do you want to create Hardwood Shield?",
+        rejectClose: false
       });
       if (!confirm) {
         return;
@@ -14734,9 +14718,10 @@ __name(hardwoodArmor, "hardwoodArmor");
 function metalCarapace(rule, mm) {
   applyEffectArmor(mm.item, "A0AP7oLqdRwOCje7", null, async (item2) => {
     if (item2.actor?.rollOptions.all["hands-free:1"] || item2.actor.rollOptions.all["hands-free:2"]) {
-      const confirm = await Dialog.confirm({
-        title: "Metal Carapace",
-        content: "Do you want to create Rusty Steel Shield?"
+      const confirm = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "Metal Carapace" },
+        content: "Do you want to create Rusty Steel Shield?",
+        rejectClose: false
       });
       if (!confirm) {
         return;
@@ -15670,21 +15655,14 @@ async function messageIntensifyVulnerability(message) {
     for (const value of thaumFlags) {
       options2 += `<option value=${value}>${value.titleCase()}</option>`;
     }
-    const { iii } = await Dialog.wait({
-      title: "Choose Implement",
+    const { iii } = (await foundry.applications.api.DialogV2.wait({
+      window: { title: "Choose Implement" },
       content: `<select id="map">${options2}</select><hr>`,
-      buttons: {
-        ok: {
-          label: "Select",
-          icon: "<i class='fa-solid fa-hand-fist'></i>",
-          callback: /* @__PURE__ */ __name((html) => {
-            return { iii: html.find("#map").val() };
-          }, "callback")
-        },
-        cancel: { label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }
-      },
-      default: "ok"
-    });
+      rejectClose: false,
+      buttons: [{ action: "ok", label: "Select", icon: "<i class='fa-solid fa-hand-fist'></i>", default: true, callback: /* @__PURE__ */ __name((_event, _button, dialog) => {
+            return { iii: dialog.element.querySelector("#map").value };
+          }, "callback") }, { action: "cancel", label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }]
+    })) ?? {};
     if (!iii) {
       return;
     }
@@ -15797,21 +15775,14 @@ async function messageDrinkFromTheChalice(message) {
   if (message.item?.slug !== "drink-from-the-chalice") {
     return;
   }
-  const { iii } = await Dialog.wait({
-    title: "Choose type of drink",
+  const { iii } = (await foundry.applications.api.DialogV2.wait({
+    window: { title: "Choose type of drink" },
     content: `<select id="map"><option value=0>Sip</option><option value=1>Drain</option></select><hr>`,
-    buttons: {
-      ok: {
-        label: "Select",
-        icon: "<i class='fa-solid fa-hand-fist'></i>",
-        callback: /* @__PURE__ */ __name((html) => {
-          return { iii: parseInt(html.find("#map").val()) };
-        }, "callback")
-      },
-      cancel: { label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }
-    },
-    default: "ok"
-  });
+    rejectClose: false,
+    buttons: [{ action: "ok", label: "Select", icon: "<i class='fa-solid fa-hand-fist'></i>", default: true, callback: /* @__PURE__ */ __name((_event, _button, dialog) => {
+          return { iii: parseInt(dialog.element.querySelector("#map").value) };
+        }, "callback") }, { action: "cancel", label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }]
+  })) ?? {};
   if (iii === void 0 || iii === null) {
     return;
   }
@@ -16085,13 +16056,13 @@ var AvoidNoticeRollCreateCombatantHook = class {
         }, "callback")
       };
     }
-    const choice = await Dialog.wait(
-      {
-        title: `Stealth's Initiative - ${combatant.actor.name}`,
-        buttons
-      },
-      { id: moduleName, width: 450 }
-    );
+    const choice = await foundry.applications.api.DialogV2.wait({
+      window: { title: `Stealth's Initiative - ${combatant.actor.name}` },
+      position: { width: 450 },
+      content: "",
+      rejectClose: false,
+      buttons: Object.entries(buttons).map(([action, b]) => ({ action, label: b.label, ...b.callback ? { callback: /* @__PURE__ */ __name(() => b.callback(), "callback") } : {} }))
+    });
     if (!choice) return;
     if (choice === "stealth" || choice === "cover-standard" || choice === "cover-greater") {
       await combatant.actor.update({ "system.initiative.statistic": "stealth" });

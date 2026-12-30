@@ -43,7 +43,8 @@ export async function resolveConflicts() {
     buttons: [
       {action: "reload", label: "Reload now", callback: () => window.location.reload()},
       {action: "later", label: "Close"}
-    ]
+    ],
+    rejectClose: false
   });
   return conflicts;
 }

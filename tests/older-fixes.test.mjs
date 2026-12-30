@@ -177,6 +177,14 @@ test('a potion that was used up is still known to its rules', async () => {
   assert.deepEqual(seen, [uuid]);
 });
 
+test('Thaumaturge: draining the chalice posts its healing as a roll', async () => {
+  const {hero, ht, msg} = fight({type: 'action', item: 'drink-from-the-chalice'}); ht.object.setTarget = () => {};
+  answer.wait = {iii: 1};
+  await mod.messageDrinkFromTheChalice(Object.assign(msg, {token: ht})); await settle();
+  const data = chats()[0][1];
+  assert.equal(data.rolls?.length, 1); assert.equal(data.type, undefined); assert.ok(hero);
+});
+
 test('Refocus stops at the maximum', async () => {
   const {hero, mm} = fight(); hero.system.resources.focus = {value: 2, max: 2};
   await mod.refocus({}, mm);
@@ -236,4 +244,8 @@ test('the target choice has its texts in every language', () => {
     for (const key of ['SelectTarget', 'Select', 'Cancel']) assert.ok(texts[ID]?.UI?.[key] ?? texts[`${ID}.UI.${key}`], `${file}: ${key}`);
   }
   assert.doesNotMatch(F.source, /patreon-v3\.(UI|Messages)/);
+});
+
+test('the script no longer uses the old dialogs of Foundry', () => {
+  assert.deepEqual(F.source.match(/(?<![\w.])Dialog\.(confirm|wait|prompt)\(/g) ?? [], []);
 });
