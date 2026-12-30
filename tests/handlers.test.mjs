@@ -58,6 +58,19 @@ test('First Attack is switched off after attacking your own hunted prey only', a
   assert.ok(!log.some(l => l[0] === 'toggle'));
 });
 
+test('Battle Medicine: a medic may treat the same patient again once', async () => {
+  game.combat = {started: true};
+  const immune = {slug: 'effect-battle-medicine-immunity', _stats: {compendiumSource: 'Compendium.pf2e.feat-effects.Item.2XEYQNZTCGpdkyR6'}};
+  for (const [immunities, options, age, expected] of [[0, [], 0, 1], [1, [], 0, 0], [1, ['feat:medic-dedication'], 0, 1], [2, ['feat:medic-dedication'], 0, 0], [2, ['feat:medic-dedication'], 3600, 1]]) {
+    F.reset(); game.combat = {started: true};
+    const s = setup({options: ['feat:battle-medicine', ...options]});
+    s.mm.roll = new mod.GlobalNamespace.CheckRoll('1d20');
+    for (let i = 0; i < immunities; i++) s.orc.add({...immune, system: {start: {value: game.time.worldTime - age}, context: {origin: {actor: s.hero.uuid}}}});
+    await run('battleMedicineAction', s.mm);
+    assert.equal(created('Orc').length, expected, JSON.stringify([immunities, options, age]));
+  }
+});
+
 test('Shield: blocking uses up the cantrip and leaves the immunity', async () => {
   const s = setup({heroItems: [{slug: 'spell-effect-shield', _stats: {compendiumSource: 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73'}}]});
   await run('deleteShieldEffect', s.mm);

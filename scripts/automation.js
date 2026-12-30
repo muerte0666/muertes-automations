@@ -12043,7 +12043,7 @@ async function battleMedicineAction(rule, mm) {
         if (mm.rollOptions.has("feat:medic-dedication")) {
           if (immuns.length > 1) {
             applyTreatWoundsImmunity = false;
-            if (mm.mainActor.system.skills.med.rank >= 3) {
+            if (mm.mainActor.system.skills.medicine.rank >= 3) {
               const minV = Math.min(...immuns.map((a2) => game.time.worldTime - a2.system.start.value));
               if (minV >= 3600) {
                 applyTreatWoundsImmunity = true;
