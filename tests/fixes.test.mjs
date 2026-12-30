@@ -240,3 +240,17 @@ test('Regalia goes to the chosen token, not to another creature made from the sa
   delete F.documents[link];
   assert.deepEqual([base.items.size, copy.items.size], [0, 1]);
 });
+
+test('a creature on a scene the GM is not looking at does not cause errors', async () => {
+  const {hero, orc, ht, ot, mm} = fight();
+  ht.object = null;
+  assert.equal(mod.distanceIsCorrect(ht, ot, 10), false);
+  assert.equal(mod.distanceIsCorrect(undefined, ot, 10), false);
+  assert.equal(mod.distanceIsCorrect(ht, ot, null), true);
+  const spell = {rolled: 0, loadVariant() { return this; }, async rollDamage() { this.rolled++; }};
+  hero.add({name: 'Agitate', slug: 'agitate', _stats: {compendiumSource: 'Compendium.muertes-automations.effects.Item.NXzdAozn7oODIdai'}, system: {context: {origin: {item: 'spell'}}}});
+  const find = globalThis.fromUuid; globalThis.fromUuid = async u => u === 'spell' ? spell : find(u);
+  answer.confirm = true;
+  try { await mod.agitateInformation({}, mm); } finally { globalThis.fromUuid = find; }
+  assert.equal(spell.rolled, 1);
+});

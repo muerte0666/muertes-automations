@@ -1247,9 +1247,9 @@ function distanceIsCorrect(firstT, secondT, distance) {
   if (!Number.isNumeric(distance)) {
     return true;
   }
-  return (firstT instanceof foundry.canvas.placeables.Token ? firstT : firstT.object).distanceTo(
-    secondT instanceof foundry.canvas.placeables.Token ? secondT : secondT.object
-  ) <= distance;
+  // A token on a scene that is not being viewed has no object to measure from.
+  const [first, second] = [firstT, secondT].map((t7) => t7 instanceof foundry.canvas.placeables.Token ? t7 : t7?.object);
+  return !!first && !!second && first.distanceTo(second) <= distance;
 }
 __name(distanceIsCorrect, "distanceIsCorrect");
 function updateActiveRules() {
@@ -13854,9 +13854,9 @@ async function agitateInformation(rule, mm) {
     let baseSpell = await fromUuid(agitate?.system?.context?.origin?.item);
     if (baseSpell) {
       let variant = baseSpell.loadVariant({ castRank: agitate.level }) ?? baseSpell;
-      mm.mainToken.object.setTarget(true, { releaseOthers: true });
+      mm.mainToken?.object?.setTarget(true, { releaseOthers: true });
       await variant.rollDamage({});
-      mm.mainToken.object.setTarget(false);
+      mm.mainToken?.object?.setTarget(false);
       return;
     }
   }
@@ -14921,9 +14921,9 @@ async function spikeSkinDamage(rule, mm) {
     return;
   }
   if (weapon.isMelee && !weapon?.traits?.has("reach")) {
-    mm.mainToken.object.setTarget(true, { releaseOthers: true });
+    mm.mainToken?.object?.setTarget(true, { releaseOthers: true });
     await rollDamage(mm.mainActor, mm.mainToken, `2[piercing]`);
-    mm.mainToken.object.setTarget(false);
+    mm.mainToken?.object?.setTarget(false);
   }
 }
 __name(spikeSkinDamage, "spikeSkinDamage");
