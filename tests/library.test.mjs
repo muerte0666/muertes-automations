@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as F from './foundry.mjs';
+const {mod, config, documents, source, answer, dialogs, ID} = F;
+await F.start();
+const {mergeLibrary, validateLibrary, definition} = mod;
+const all = config.groups.flatMap(g => ['baseRules', 'complexRules', 'handlerRules'].flatMap(kind => (g[kind] ?? []).map(r => ({g, kind, r}))));
+const byId = list => Object.fromEntries(list.map(g => [g.uuid, structuredClone(g)]));
+const exists = uuid => documents[uuid] ?? documents[uuid.replace(/^(Compendium\.[\w-]+\.[\w-]+)\.(\w{16})$/, '$1.Item.$2')] ?? documents[uuid.replace(/^(Compendium\.[\w-]+\.[\w-]+)\.(\w{16})$/, '$1.Macro.$2')];
+
+test('the library is valid and every handler exists', () => {
+  validateLibrary(config.groups);
+  assert.deepEqual([...new Set(all.filter(x => x.kind === 'handlerRules').map(x => x.r.value))].filter(v => typeof mod.GlobalNamespace.ALL_FUNCTIONS[v] !== 'function'), []);
+});
+
+test('every trigger and target in the rules is one the script knows', () => {
+  const triggers = new Set(['use', 'postInfo', 'spell-cast', 'consumable', 'saving-throw', 'attack-roll', 'spell-attack-roll', 'damage-roll', 'damage-taken', 'healing-taken', 'skill-check', 'perception-check', 'initiative', 'flat-check', 'self-effect', 'create-item', 'delete-item', 'pre-delete-item', 'pre-update-item', 'pre-update-actor', 'start-turn', 'end-turn', 'action']);
+  assert.deepEqual(all.filter(x => !triggers.has(x.r.triggerType)).map(x => [x.g.name, x.r.triggerType]), []);
+  assert.deepEqual(all.filter(x => x.kind === 'baseRules' && !mod.BASE_RULE_TARGET_HANDLERS[x.r.target]).map(x => [x.g.name, x.r.target]), []);
+});
+
+// Dirge of Doom has no pf2e effect; its rule uses the one from PF2e Workbench when that module is installed.
+const optional = x => x.r.value.startsWith('Compendium.xdy-pf2e-workbench.');
+
+test('conditions in rules are real conditions', () => {
+  const given = all.flatMap(({g, r}) => [/AddCondition|RemoveCondition|ConditionByStep/.test(r.target) ? r.value : [], ...(r.values ?? []).flatMap(v => v.conditions ?? [])].flat().map(c => [g.name, c]));
+  assert.deepEqual(given.filter(([, c]) => !Object.hasOwn(CONFIG.PF2E.conditionTypes, c.split(' ')[0]) && !['confused', 'controlled', 'deafened', 'encumbered', 'fascinated', 'observed', 'petrified', 'quickened', 'broken'].includes(c.split(' ')[0])), []);
+});
+
+test('predicates use known operators only', () => {
+  for (const {g, r} of all) assert.doesNotThrow(() => F.matches(r.predicate, []), g.name);
+});
+
+test('upgrade: every earlier version of a rule becomes the current one', () => {
+  for (const [uuid, list] of Object.entries(config.previousDefaults)) for (const old of list) {
+    const current = config.groups.find(g => g.uuid === uuid);
+    if (!current) continue;
+    const next = mergeLibrary({[uuid]: structuredClone(old)}, config.groups, [], config.previousDefaults)[uuid];
+    assert.equal(definition(next), definition(current), current.name);
+  }
+});
+
+test('upgrade: the user\'s switches, edits and own rules stay', () => {
+  const [uuid, [old]] = Object.entries(config.previousDefaults).find(([id]) => config.groups.some(g => g.uuid === id));
+  const own = {uuid: 'mine', name: 'Mine', group: 'other', isActive: true, baseRules: [], complexRules: [], handlerRules: []};
+  const off = mergeLibrary({[uuid]: {...old, isActive: false}, mine: own}, config.groups, [], config.previousDefaults);
+  assert.equal(off[uuid].isActive, false);
+  assert.deepEqual(off.mine, own);
+  const edited = {...old, name: 'Edited by me'};
+  assert.deepEqual(mergeLibrary({[uuid]: edited}, config.groups, [], config.previousDefaults)[uuid], edited);
+});
+
+test('upgrade: switched-off files from version 1 stay off; running it twice changes nothing', () => {
+  const g = config.groups.find(x => x.legacyPath), next = mergeLibrary({}, config.groups, [g.legacyPath]);
+  assert.equal(next[g.uuid].isActive, false);
+  assert.equal(Object.keys(next).length, config.groups.length);
+  assert.deepEqual(mergeLibrary(next, config.groups, [g.legacyPath], config.previousDefaults), next);
+});
+
+test('a broken library file is refused', () => {
+  const g = config.groups[0];
+  for (const bad of [{}, [null], [{...g, uuid: '__proto__'}], [g, g], [{...g, name: ' '}], [{...g, isActive: 1}], [{...g, group: 'toString'}], [{...g, baseRules: [{}]}], [{...g, handlerRules: [{triggerType: 'use', predicate: []}]}]]) assert.throws(() => validateLibrary(bad));
+});

@@ -1,0 +1,60 @@
+import test, {beforeEach} from 'node:test';
+import assert from 'node:assert/strict';
+import * as F from './foundry.mjs';
+const {mod, gm, player, answer, log, errors, Actor, token, message, settle, created} = F;
+await F.start();
+const handlers = mod.GlobalNamespace.ALL_FUNCTIONS;
+const rules = F.config.groups.flatMap(g => (g.handlerRules ?? []).map(r => ({...r, group: g.name})));
+beforeEach(F.reset);
+
+function setup({name = 'x', trigger = 'postInfo', target = true, hasToken = true, item = 'sword', type = 'weapon', options = [], outcome = 'success', orcItems = [], heroItems = []} = {}) {
+  const hero = new Actor({name: 'Hero', owner: 'player', items: [{type, slug: item}, ...heroItems]}), orc = new Actor({name: 'Orc', type: 'npc', alliance: 'opposition', items: orcItems});
+  const ht = token(hero), ot = token(orc, 5), it = hero.items.contents[0];
+  for (const a of [hero, orc]) game.actors.set(a.id, a);
+  if (target) gm.targets.add(ot.object);
+  const msg = message({actor: hero, token: hasToken ? ht : undefined, target: target ? ot : undefined, item: it, type: trigger.includes('-') ? trigger : undefined, outcome});
+  const mm = new mod.MessageForHandling(msg, it, new Set([`outcome:${outcome}`, ...options]), {origin: {}});
+  mm.roll = {formula: '1d6', total: 12, terms: [], dice: [], instances: [], options: {}, degreeOfSuccess: 2};
+  mm.event = {trigger, rollOptions: [], targets: target ? [{actor: orc, token: ot}] : [], speaker: hasToken ? {actor: hero, token: ht} : undefined, item: it, domains: []};
+  mm.data = {system: {attributes: {hp: {value: 5}}}};
+  return {hero, orc, ht, ot, it, msg, mm};
+}
+const run = async (name, mm, rule = {}) => { await handlers[name](mod.HandlerRule.fromObj(rule), mm); await settle(); };
+
+const unhandled = [];
+process.on('unhandledRejection', e => unhandled.push(e.stack));
+
+test('Shield: blocking uses up the cantrip and leaves the immunity', async () => {
+  const s = setup({heroItems: [{slug: 'spell-effect-shield', _stats: {compendiumSource: 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73'}}]});
+  await run('deleteShieldEffect', s.mm);
+  assert.ok(log.some(l => l[0] === 'delete' && l[2] === 'spell-effect-shield'));
+  assert.equal(created('Hero').length, 1);
+});
+
+test('Demoralize: frightened, a day of immunity, and nothing against mindless creatures', async () => {
+  for (const [outcome, value] of [['success', 1], ['criticalSuccess', 2], ['failure', null]]) {
+    F.reset();
+    const s = setup({outcome});
+    await run('demoralize', s.mm);
+    assert.equal(s.orc.getCondition('frightened')?.value ?? null, value, outcome);
+    assert.ok(created('Orc').some(e => e.type === 'effect'), 'immunity');
+  }
+  F.reset();
+  const s = setup();
+  s.orc.attributes.immunities.push({type: 'mental'});
+  await run('demoralize', s.mm);
+  assert.equal(s.orc.getCondition('frightened'), null);
+});
+
+test('frightened goes down at the end of the turn', async () => {
+  const cases = [[2, [], 1], [1, [], null], [3, [{type: 'feat', slug: 'dwarven-doughtiness'}], 1], [1, [{slug: 'spell-effect-spiral-of-horrors'}], 1], [2, [{slug: 'spell-effect-spiral-of-horrors'}], 1]];
+  for (const [value, items, expected] of cases) {
+    F.reset();
+    const s = setup({heroItems: items});
+    s.hero.options = items.filter(i => i.slug.startsWith('spell')).map(() => 'self:effect:spiral-of-horrors');
+    s.hero.add(F.condition('frightened', value));
+    game.combat = {started: true, turns: []};
+    await run('mau.decreaseFrightened', s.mm);
+    assert.equal(s.hero.getCondition('frightened')?.value ?? null, expected, `${value} ${JSON.stringify(items)}`);
+  }
+});
