@@ -176,3 +176,9 @@ test('a potion that was used up is still known to its rules', async () => {
   try { await game.mau.engine.processMessage(msg); } finally { game.mau.engine.processEvent = old; }
   assert.deepEqual(seen, [uuid]);
 });
+
+test('Refocus stops at the maximum', async () => {
+  const {hero, mm} = fight(); hero.system.resources.focus = {value: 2, max: 2};
+  await mod.refocus({}, mm);
+  assert.equal(hero.system.resources.focus.value, 2);
+});

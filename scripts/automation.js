@@ -14093,7 +14093,10 @@ async function removeEffectsWhenUnconscious(rule, mm) {
 }
 __name(removeEffectsWhenUnconscious, "removeEffectsWhenUnconscious");
 async function refocus(rule, mm) {
-  mm.item.actor.update({ "system.resources.focus.value": mm.item.actor.system.resources.focus.value + 1 });
+  {
+    const focus = mm.item.actor.system.resources.focus;
+    mm.item.actor.update({ "system.resources.focus.value": Math.min(focus.value + 1, focus.max ?? focus.value + 1) });
+  }
   ui.notifications.info(`Focus point was restored`);
 }
 __name(refocus, "refocus");
