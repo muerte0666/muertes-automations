@@ -17,7 +17,7 @@ const schemas = {
   deleteChatMessage: {chatMessageUuid:string},
   updateChatMessage: {chatMessageUuid:string,tokenId:string,reroll:object},
   promptChoice: {actorUuid:string,param:object},
-  addItemToActor: {actorId:string,itemData:object},
+  addItemToActor: {actorId:string,itemData:object,messageId:string},
   addItemsToActor: {actorId:string,itemData:list},
   removeEffect: {actorId:string,effect:string},
   removeConditionFromActor: {actorId:string,condition:string},
@@ -33,7 +33,7 @@ const schemas = {
   updateMessageContent: {messageId:string,content:v=>typeof v==='string'},
   updateMessageFlags: {messageId:string,flags:object}
 };
-const optional = new Set(['addEmbeddedItem.data','addConditionToActor.messageId']);
+const optional = new Set(['addEmbeddedItem.data','addItemToActor.messageId','addConditionToActor.messageId']);
 const escape = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Embedded items inherit their permissions from the receiving actor.

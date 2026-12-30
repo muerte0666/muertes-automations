@@ -1319,7 +1319,7 @@ var schemas = {
   deleteChatMessage: { chatMessageUuid: string },
   updateChatMessage: { chatMessageUuid: string, tokenId: string, reroll: object },
   promptChoice: { actorUuid: string, param: object },
-  addItemToActor: { actorId: string, itemData: object },
+  addItemToActor: { actorId: string, itemData: object, messageId: string },
   addItemsToActor: { actorId: string, itemData: list },
   removeEffect: { actorId: string, effect: string },
   removeConditionFromActor: { actorId: string, condition: string },
@@ -1336,7 +1336,7 @@ var schemas = {
   updateMessageContent: { messageId: string, content: /* @__PURE__ */ __name((v) => typeof v === "string", "content") },
   updateMessageFlags: { messageId: string, flags: object }
 };
-var optional = /* @__PURE__ */ new Set(["addEmbeddedItem.data", "addConditionToActor.messageId"]);
+var optional = /* @__PURE__ */ new Set(["addEmbeddedItem.data", "addItemToActor.messageId", "addConditionToActor.messageId"]);
 var escape2 = /* @__PURE__ */ __name((v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]), "escape");
 function embeddedItemSource(source2) {
   const { ownership, permission, ...data } = source2;
@@ -1479,7 +1479,7 @@ function socketListener() {
       await authorizeRemote(type, payload, game.users.get(senderId));
       switch (type) {
         case ADD_ITEM_SOCKET_TYPE:
-          await addItemToActor(await fromUuid(payload.actorId), payload.itemData);
+          await addItemToActor(await fromUuid(payload.actorId), payload.itemData, payload.messageId);
           break;
         case ADD_ITEMS_SOCKET_TYPE:
           await addItemsToActor(await fromUuid(payload.actorId), payload.itemData);
@@ -1552,7 +1552,7 @@ async function addItemToActor(actor, itemData, messageId) {
     return;
   }
   if (!actor?.canUserModify(game.user, "update")) {
-    executeAsGM(ADD_ITEM_SOCKET_TYPE, { actorId: actor.uuid, itemData: embeddedItemSource(itemData) });
+    executeAsGM(ADD_ITEM_SOCKET_TYPE, { actorId: actor.uuid, itemData: embeddedItemSource(itemData), messageId });
     return;
   }
   let res = await actor.createEmbeddedDocuments("Item", [itemData]);
@@ -12191,8 +12191,8 @@ async function setFeintEffect(mm, isCrit = false, isCritFail = false) {
   aEffect.system.rules[1].predicate[1] = aEffect.system.rules[1].predicate[1].replace("attacker", actorId);
   aEffect.system.rules[1].predicate[2] = aEffect.system.rules[1].predicate[2].replace("attacker", actorId).replace("target", targetId);
   aEffect.name += ` ${target.name}`;
-  addItemToActor(actor, aEffect);
-  addItemToActor(target, effect3);
+  addItemToActor(actor, aEffect, mm.messageId);
+  addItemToActor(target, effect3, mm.messageId);
   if (isCrit) {
     let qq = getEffectBySourceId(actor, effectUUID("VQlbBXSi4o6xZ9XM"));
     if (qq) {
@@ -12215,21 +12215,21 @@ async function demoralize(rule, mm) {
     } else {
       const decryThief = mm.rollOptions.has("feat:decry-thief");
       if (mm.rollOptions.has("outcome:success")) {
-        addConditionForActor(targetActor, "frightened 1");
+        addConditionForActor(targetActor, "frightened 1", mm.messageId);
         if (decryThief) {
-          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm, { choiceSetSelection: { speed: -5, stealth: -2 } }));
+          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm, { choiceSetSelection: { speed: -5, stealth: -2 } }), mm.messageId);
         }
       } else if (mm.rollOptions.has("outcome:criticalSuccess")) {
-        addConditionForActor(targetActor, "frightened 2");
+        addConditionForActor(targetActor, "frightened 2", mm.messageId);
         if (decryThief) {
-          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm, { choiceSetSelection: { speed: -10, stealth: -4 } }));
+          addItemToActor(targetActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.FyaekbWsazkJhJda", mm, { choiceSetSelection: { speed: -10, stealth: -4 } }), mm.messageId);
         }
       }
     }
     let itemData = await createItemObjectUuid(effectUUID("DFLW2gzu0PGeX6zu"), mm);
     itemData.img = mm.mainToken?.texture?.src ?? mm.mainActor.img;
     itemData.name += `  (${mm.mainActor.name})`;
-    addItemToActor(targetActor, itemData);
+    addItemToActor(targetActor, itemData, mm.messageId);
   }
 }
 __name(demoralize, "demoralize");

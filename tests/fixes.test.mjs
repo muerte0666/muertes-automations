@@ -139,3 +139,24 @@ test('the combat tracker gets its skill initiative button once', async () => {
   } finally { foundry.utils.parseHTML = parse; }
   assert.equal(buttons.length, 1);
 });
+
+test('a reroll can take back everything Demoralize and Feint did', async () => {
+  for (const [name, outcome, options] of [['demoralize', 'failure', []], ['demoralize', 'success', ['feat:decry-thief']], ['feint', 'success', []], ['feint', 'criticalSuccess', []]]) {
+    F.reset();
+    const {hero, orc, msg, mm} = fight({trigger: 'skill-check', outcome, options});
+    await mod.GlobalNamespace.ALL_FUNCTIONS[name]({}, mm); await settle();
+    const made = [...hero.items.contents.slice(1), ...orc.items.contents].map(i => i.uuid).sort();
+    assert.ok(made.length, name);
+    assert.deepEqual(Object.values(msg.getFlag('pf2e', F.ID)?.addedItems ?? {}).sort(), made, `${name} ${outcome}`);
+  }
+});
+
+test('the GM keeps note of what a player\'s roll added, so that a reroll can take it back', () => {
+  const {orc, msg} = fight({trigger: 'attack-roll'});
+  game.user = player;
+  mod.addItemToActor(orc, {name: 'Effect: X', type: 'effect', system: {}}, msg.id);
+  const [{type, payload}] = F.emitted;
+  assert.equal(payload.messageId, msg.id);
+  assert.doesNotThrow(() => mod.validateRemotePayload(type, payload));
+  assert.doesNotThrow(() => mod.validateRemotePayload(type, {actorId: orc.uuid, itemData: {}}));
+});
