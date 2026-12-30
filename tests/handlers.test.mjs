@@ -117,3 +117,16 @@ test('dread runes keep an enemy frightened', async () => {
     assert.equal(s.hero.getCondition('frightened')?.value ?? null, expected, `${rune} from ${start}, degree ${degree}`);
   }
 });
+
+test('fast healing over time heals up to the maximum and never hurts', async () => {
+  class FastHealingRuleElement { value = 1; test() { return true; } resolveValue(v) { return v; } }
+  await game.settings.set(F.ID, 'fastHealingTime', true);
+  const hero = new Actor({name: 'Hero', hp: {value: 10, max: 30, temp: 0}, items: [{slug: 'fh', live: {rules: [new FastHealingRuleElement()]}}]});
+  const party = new Actor({name: 'Party', type: 'party'}); party.members = [hero];
+  for (const a of [hero, party]) game.actors.set(a.id, a);
+  const hp = async seconds => { log.length = 0; await F.fire('updateWorldTime', 0, seconds); await settle(); return log.filter(l => l[0] === 'updateActor').map(l => l[2]['system.attributes.hp.value']); };
+  assert.deepEqual(await hp(6), [17]);
+  hero.system.attributes.hp.value = 25; assert.deepEqual(await hp(60), [30]);
+  hero.system.attributes.hp.value = 10; assert.deepEqual(await hp(-600), [], 'turning the clock back');
+  await game.settings.set(F.ID, 'fastHealingTime', false);
+});

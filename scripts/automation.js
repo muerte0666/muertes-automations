@@ -11457,7 +11457,7 @@ Hooks.on("updateWorldTime", (_newTime, seconds, _options, _userId) => {
   if (!isActiveGM()) {
     return;
   }
-  if (getSetting("fastHealingTime")) {
+  if (seconds > 0 && getSetting("fastHealingTime")) {
     handleFastHealingTime(seconds);
   }
   handleDecrementWithTime();
