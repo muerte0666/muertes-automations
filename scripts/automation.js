@@ -15637,7 +15637,7 @@ async function messageIntensifyVulnerability(message) {
   const thaumFlags = Object.keys(message.actor?.flags?.["pf2e-thaum-vuln"]?.["selectedImplements"] ?? {});
   if (!thaumFlags.length) {
   } else if (thaumFlags.length === 1) {
-    await intensifyVulnerability(message.actor, thaumFlags[0]);
+    await intensifyVulnerability(message, thaumFlags[0]);
   } else {
     let options2 = "";
     for (const value of thaumFlags) {
@@ -15723,7 +15723,7 @@ async function intensifyVulnerability(message, implementation) {
         "roll": null,
         "target": null
       });
-      message.token.scene.tokens.filter((t7) => t7.actor && t7.actor.itemTypes.effect.find((e10) => e10.slug === `effect-primary-ev-target-${game.pf2e.system.sluggify("thu")}`)).map((t7) => t7.actor).forEach((a2) => {
+      message.token.scene.tokens.filter((t7) => t7.actor && t7.actor.itemTypes.effect.find((e10) => e10.slug === `effect-primary-ev-target-${game.pf2e.system.sluggify(message.actor.name)}`)).map((t7) => t7.actor).forEach((a2) => {
         addItemToActor(a2, tEff);
       });
     }
@@ -15812,8 +15812,8 @@ async function messageDrinkFromTheChalice(message) {
       },
       flavor: "3 Hit Points for each level",
       content: String(value),
-      roll,
-      type: 5
+      rolls: [roll],
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER
     });
     target.setTarget(false);
   }
