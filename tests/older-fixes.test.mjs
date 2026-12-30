@@ -1,0 +1,29 @@
+// Fixes that came before the stand-in: each test fails without its fix.
+import test, {beforeEach} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as F from './foundry.mjs';
+const {mod, gm, player, answer, log, errors, emitted, dialogs, config, Actor, Item, condition, token, message, settle, created, ID} = F;
+const wrappers = new Map();
+globalThis.libWrapper = {register: (_id, target, fn, type) => wrappers.set(target, {fn, type})};
+await F.start();
+beforeEach(() => { F.reset(); mod.runtime.enabled = true; for (const k of [...F.settingsStore.keys()]) if (/blindRoll|BlindRoll|avoidNotice|flatCheck/.test(k)) F.settingsStore.delete(k); });
+
+function fight({type = 'weapon', item = 'sword', trigger = 'attack-roll', outcome = 'success', options = [], system = {}, ...extra} = {}) {
+  const hero = new Actor({name: 'Hero', owner: 'player', items: [{type, slug: item, system: {slug: item, rules: [], traits: {value: []}, ...system}}]}), orc = new Actor({name: 'Orc', type: 'npc', alliance: 'opposition'});
+  const ht = token(hero), ot = token(orc, 5), it = hero.items.contents[0];
+  const msg = message({actor: hero, token: ht, target: ot, item: it, type: trigger, outcome, ...extra});
+  return {hero, orc, ht, ot, it, msg, mm: new mod.MessageForHandling(msg, it, new Set(options), {origin: {}})};
+}
+const chats = () => log.filter(l => l[0] === 'chat');
+const group = name => config.groups.find(g => g.name === name);
+const rulesFor = (name, options, trigger) => { const g = group(name); return [...g?.baseRules ?? [], ...g?.handlerRules ?? []].filter(r => (!trigger || r.triggerType === trigger) && F.matches(r.predicate, options)); };
+const hookOf = (list, name) => mod.moduleHooks[list].find(h => h.constructor.name === name);
+
+// First, because the script builds its patterns once.
+
+test('an effect keeps its source, so that it is found again', async () => {
+  const uuid = 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73', item = new Item({type: 'effect', name: 'X', flags: {core: {sourceId: uuid}}, system: {slug: 'x'}}, new Actor({name: 'Hero'}));
+  await F.fire('preCreateItem', item, {flags: {core: {sourceId: uuid}}});
+  assert.equal(item.sourceId, uuid);
+});

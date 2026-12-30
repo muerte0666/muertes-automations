@@ -16606,6 +16606,12 @@ function createModuleHooks() {
 __name(createModuleHooks, "createModuleHooks");
 
 // .build/rules/src/index.ts
+// Items are created with flags.core.sourceId at many call sites. pf2e (v14) only reads _stats.compendiumSource,
+// so mirror the legacy flag there; otherwise item.sourceId is null and every lookup/stacking/removal by sourceId fails.
+Hooks.on("preCreateItem", (item2, data) => {
+  const legacy = data?.flags?.core?.sourceId;
+  if (legacy && !item2._stats?.compendiumSource) item2.updateSource({ "_stats.compendiumSource": legacy });
+});
 var moduleHooks = createModuleHooks();
 Hooks.on("init", () => {
   moduleHooks.init.forEach((h) => {
