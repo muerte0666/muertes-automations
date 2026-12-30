@@ -194,3 +194,18 @@ test('Eternal Legend: the other changes of an update are kept', async () => {
     assert.equal(mod.protectUpdatedCondition(item, {system: {value: {value: 2}}}), false);
   } finally { await game.settings.set(ID, 'rulesV3', old); }
 });
+
+test('a new exploration activity is announced, also when an old one no longer exists', async () => {
+  const {hero, mm} = fight(), search = hero.add({type: 'action', name: 'Search', slug: 'search'}), scout = hero.add({type: 'action', name: 'Scout', slug: 'scout'});
+  hero.system.exploration = [scout.id];
+  Object.assign(mm, {data: {system: {exploration: [scout.id, 'deleted']}}, previousExploration: [search.id, 'gone']});
+  await mod.notifyExplorationActivity({}, mm); await settle();
+  assert.match(JSON.stringify(chats()), /Scout/); assert.match(JSON.stringify(chats()), /Search/);
+});
+
+test('the start of a fight clears exploration for characters only', async () => {
+  F.settingsStore.set(`${ID}.deleteExploration`, true);
+  const {hero, orc} = fight();
+  await F.fire('combatStart', {turns: [{actor: null}, {actor: orc}, {actor: hero}]});
+  assert.deepEqual(log.filter(l => l[0] === 'updateActor').map(l => l[1]), ['Hero']);
+});

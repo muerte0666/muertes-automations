@@ -11638,8 +11638,8 @@ async function notifyExplorationActivity(rule, mm) {
   if (!actor.system.exploration) {
     return;
   }
-  const newActivity = data.system.exploration.map((a2) => actor.items.get(a2).name);
-  const oldActivity = foundry.utils.deepClone(actor.system.exploration).map((a2) => actor.items.get(a2).name);
+  const newActivity = data.system.exploration.map((a2) => actor.items.get(a2)?.name).filter(Boolean);
+  const oldActivity = foundry.utils.deepClone(mm.previousExploration ?? actor.system.exploration).map((a2) => actor.items.get(a2)?.name).filter(Boolean);
   const messages = [];
   const stop = oldActivity.filter((x) => !newActivity.includes(x));
   let stopWord;
@@ -15185,6 +15185,7 @@ var RulePreUpdateActorHook = class {
     });
     mm.mainActor = actor;
     mm.data = foundry.utils.deepClone(data);
+    mm.previousExploration = foundry.utils.deepClone(actor.system?.exploration ?? []);
     await game.mau.engine.dispatch("pre-update-actor", mm);
   }
 };
@@ -16855,7 +16856,7 @@ Hooks.on("combatStart", async (combat) => {
   }
   if (getSetting("deleteExploration") && isActiveGM()) {
     for (const combatant of combat.turns) {
-      await combatant.actor.update({ "system.exploration": [] });
+      if (combatant.actor?.isOfType("character")) await combatant.actor.update({ "system.exploration": [] });
     }
   }
 });
