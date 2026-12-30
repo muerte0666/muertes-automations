@@ -12,6 +12,32 @@ function popupEscape(value) {
 
 // current/scripts/gate.js
 var runtime = { enabled: false, conflicts: [], ready: false };
+// Cooperation with other automation modules: when a module already provides a feature, muertes stands down
+// instead of applying it twice. A GM can force overlap with the world setting "allowModuleOverlap".
+function moduleActive(id) {
+  return !!game.modules.get(id)?.active;
+}
+function externalSetting(id, key, fallback = false) {
+  try {
+    if (!moduleActive(id) || !game.settings.settings.has(`${id}.${key}`)) return fallback;
+    return game.settings.get(id, key);
+  } catch {
+    return fallback;
+  }
+}
+function overlapAllowed() {
+  try {
+    return game.settings.get("muertes-automations", "allowModuleOverlap") === true;
+  } catch {
+    return false;
+  }
+}
+function externalHandles(id, key) {
+  return !overlapAllowed() && !!externalSetting(id, key, false);
+}
+function externalActive(id) {
+  return !overlapAllowed() && moduleActive(id);
+}
 var Hooks = {
   on(event2, callback) {
     return globalThis.Hooks.on(event2, function(...args) {
@@ -1889,6 +1915,7 @@ __name(isRelevantEvent, "isRelevantEvent");
 
 // .build/rules/src/hooks/functions.ts
 function applySelfEffect(rule, mm) {
+  if (externalHandles("pf2e-toolbelt", "actionable.apply")) return;
   foundry.utils.debounce(async () => {
     ui.chat.element.querySelector(`[data-message-id="${mm.messageId}"] [data-action="apply-effect"], [data-message-id="${mm.messageId}"] [data-action="applyEffect"]`)?.click();
     return true;
@@ -9569,7 +9596,7 @@ var actions12 = [
       if (!data.item?.isOfType("condition")) return;
       if (!data.item.parent) return;
       if (!utils_exports.Roll.isRolledDamageRoll(data.roll)) return;
-      if (!(game.modules.get("xdy-pf2e-workbench")?.active && game.settings.get("xdy-pf2e-workbench", "applyPersistentDamage"))) {
+      if (!externalHandles("xdy-pf2e-workbench", "applyPersistentDamage")) {
         await data.speaker.actor.applyDamage({
           damage: data.roll,
           token: data.speaker.token,
@@ -9581,7 +9608,7 @@ var actions12 = [
           skipIWR: false
         });
       }
-      if (!(game.modules.get("xdy-pf2e-workbench")?.active && game.settings.get("xdy-pf2e-workbench", "applyPersistentDamageRecoveryRoll"))) {
+      if (!externalHandles("xdy-pf2e-workbench", "applyPersistentDamageRecoveryRoll")) {
         await data.item.rollRecovery();
       }
     }, "process")
@@ -9603,7 +9630,7 @@ var actions13 = [
       if (!data.speaker) return;
       if (!data.speaker) return;
       if (!utils_exports.Roll.isRolledDamageRoll(data.roll)) return;
-      if (!(game.modules.get("xdy-pf2e-workbench")?.active && game.settings.get("xdy-pf2e-workbench", "applyPersistentHealing"))) {
+      if (!externalHandles("xdy-pf2e-workbench", "applyPersistentHealing")) {
         await data.speaker.actor.applyDamage({
           damage: -(data.roll.total ?? 0),
           token: data.speaker.token,
@@ -10896,7 +10923,7 @@ async function runSelfTest() {
     const config2 = await response.json();
     report.groups = config2.groups.length;
     // Only rules in use: previousDefaults repeats hundreds of retired links. Links into modules that are not installed are optional.
-    const installed = /* @__PURE__ */ __name((uuid4) => uuid4.startsWith("Compendium.pf2e.") || game.modules.get(uuid4.split(".")[1])?.active, "installed");
+    const installed = /* @__PURE__ */ __name((uuid4) => uuid4.startsWith("Compendium.pf2e.") || moduleActive(uuid4.split(".")[1]), "installed");
     const uuids = [...new Set(JSON.stringify(config2.groups).match(/Compendium\.[\w-]+\.[\w-]+\.(?:Item|Actor|JournalEntry|Macro)\.\w+/g) ?? [])].filter(installed);
     report.uuids = uuids.length;
     const batch = 40;
@@ -11307,6 +11334,12 @@ var PlayerSettings = class extends SubSettings {
         type: Boolean,
         requiresReload: true
       },
+      allowModuleOverlap: {
+        name: `${moduleName}.SETTINGS.allowModuleOverlap.name`,
+        hint: `${moduleName}.SETTINGS.allowModuleOverlap.hint`,
+        default: false,
+        type: Boolean
+      },
       useAutomationThaumaturge: {
         name: `${moduleName}.SETTINGS.useAutomationThaumaturge.name`,
         hint: `${moduleName}.SETTINGS.useAutomationThaumaturge.hint`,
@@ -11522,7 +11555,7 @@ __name(handleFastHealingTime, "handleFastHealingTime");
 // .build/rules/src/handlers/frightened.ts
 async function decreaseFrightenedValue(combatant, encounter) {
   if (!isActiveGM()) return;
-  if (game.modules.get("xdy-pf2e-workbench")?.active && game.settings.get("xdy-pf2e-workbench", "decreaseFrightenedConditionEachTurn")) return;
+  if (externalHandles("xdy-pf2e-workbench", "decreaseFrightenedConditionEachTurn")) return;
   const actor = combatant.actor;
   if (!actor) return;
   const rollOptions = actor.getRollOptions();
@@ -15688,7 +15721,7 @@ var ThaumaturgeHook = class {
     __name(this, "ThaumaturgeHook");
   }
   listen(message) {
-    if (!getSetting("useAutomationThaumaturge")) {
+    if (!getSetting("useAutomationThaumaturge") || externalActive("pf2e-thaum-vuln")) {
       return;
     }
     messageIntensifyVulnerability(message);

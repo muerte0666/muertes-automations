@@ -197,3 +197,12 @@ test('several requests are asked one after another', async () => {
   assert.equal(most, 1);
   assert.equal(s.orc.items.size, 3);
 });
+
+test('other modules: a feature someone else provides is not applied twice', async () => {
+  game.modules.set('pf2e-toolbelt', {active: true}); game.settings.settings.set('pf2e-toolbelt.actionable.apply', {default: true});
+  assert.equal(mod.externalHandles('pf2e-toolbelt', 'actionable.apply'), true);
+  assert.equal(mod.externalHandles('pf2e-toolbelt', 'unknown.setting'), false);
+  await game.settings.set(ID, 'allowModuleOverlap', true);
+  assert.equal(mod.externalHandles('pf2e-toolbelt', 'actionable.apply'), false);
+  await game.settings.set(ID, 'allowModuleOverlap', false); game.modules.delete('pf2e-toolbelt');
+});
