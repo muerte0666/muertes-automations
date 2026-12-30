@@ -22142,7 +22142,7 @@
             {
               "gte": [
                 "item:rank",
-                3
+                2
               ]
             },
             {
@@ -22166,7 +22166,7 @@
             {
               "gte": [
                 "item:rank",
-                3
+                2
               ]
             },
             {
@@ -22371,7 +22371,7 @@
             {
               "lt": [
                 "item:rank",
-                6
+                7
               ]
             }
           ],
@@ -22383,7 +22383,7 @@
           "type": "handler",
           "triggerType": "spell-cast",
           "predicate": [
-            "item:angelic-wings",
+            "item:deep-sight",
             {
               "gte": [
                 "item:rank",

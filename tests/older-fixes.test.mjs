@@ -49,3 +49,10 @@ test('persistent damage and fast healing are found by what pf2e says about the r
   assert.equal(rulesFor('Persistent Damage', ['item:type:condition', 'item:persistent-damage'], 'damage-roll').length, 1);
   assert.equal(rulesFor('Persistent Healing', ['self:condition:fast-healing'], 'damage-roll').length, 1);
 });
+
+test('Tangle Vine and Deep Sight have one rule for every rank', () => {
+  for (let rank = 1; rank <= 10; rank++) {
+    for (const outcome of ['success', 'critical-success']) assert.equal(rulesFor('Tangle Vine', ['item:type:spell', 'item:tangle-vine', `check:outcome:${outcome}`, `item:rank:${rank}`]).length, 1, `Tangle Vine ${outcome}, rank ${rank}`);
+    if (rank >= 3) assert.equal(rulesFor('Deep Sight', ['item:deep-sight', `item:rank:${rank}`]).length, 1, `Deep Sight, rank ${rank}`);
+  }
+});

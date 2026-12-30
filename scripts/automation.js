@@ -10081,7 +10081,7 @@ var actions30 = [
       "item:type:spell",
       "item:tangle-vine",
       "check:outcome:success",
-      { gte: ["item:rank", 3] },
+      { gte: ["item:rank", 2] },
       { lt: ["item:rank", 4] }
     ],
     process: /* @__PURE__ */ __name(async (data) => {
@@ -10113,7 +10113,7 @@ var actions30 = [
       "item:type:spell",
       "item:tangle-vine",
       "check:outcome:critical-success",
-      { gte: ["item:rank", 3] },
+      { gte: ["item:rank", 2] },
       { lt: ["item:rank", 4] }
     ],
     process: /* @__PURE__ */ __name(async (data) => {
@@ -10313,7 +10313,7 @@ var path36 = ["Spells", "3rd Rank", "Deep Sight"];
 var actions35 = [
   {
     trigger: "spell-cast",
-    predicate: ["item:deep-sight", { lt: ["item:rank", 6] }],
+    predicate: ["item:deep-sight", { lt: ["item:rank", 7] }],
     process: /* @__PURE__ */ __name(async (data) => {
       if (!data.speaker) return;
       if (!data.item?.isOfType("spell")) return;
@@ -10326,7 +10326,7 @@ var actions35 = [
   },
   {
     trigger: "spell-cast",
-    predicate: ["item:angelic-wings", { gte: ["item:rank", 7] }],
+    predicate: ["item:deep-sight", { gte: ["item:rank", 7] }],
     process: /* @__PURE__ */ __name(async (data) => {
       if (!data.speaker) return;
       if (!data.item?.isOfType("spell")) return;
