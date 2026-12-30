@@ -1832,7 +1832,7 @@ async function stealthRoll(actor, effect3) {
     effect3?.setFlag(moduleName, "roll", roll.total);
     effect3?.setFlag(moduleName, "rollMap", map);
   }, "updateStealthEffect");
-  const context = getSetting("avoidNoticeRollSecret") ? { rollMode: getRollMode() } : {};
+  const context = getSetting("avoidNoticeRollSecret") ? { messageMode: getRollMode() } : {};
   context.callback = updateStealthEffect;
   context.callbackEffect = effect3;
   await actor.skills.stealth.roll(context);
@@ -14364,7 +14364,7 @@ function checkCall(wrapped, ...args) {
   const check = args[0];
   if (!context) return wrapped(...args);
   const options2 = context?.options instanceof Set ? context.options : /* @__PURE__ */ new Set();
-  if (context.messageMode !== "gmroll" && context.messageMode !== "blindroll") {
+  if (!["gm", "blind", "self"].includes(context.messageMode)) {
     if (getSetting("blindRoll")) {
       if (["skill-check", "perception-check"].includes(context.type)) {
         const onlySkills = getSetting("onlySkillBlindRoll")?.split(",").map((a2) => a2.trim().toLowerCase()).filter((s) => !!s);
@@ -16223,7 +16223,7 @@ function flatMessage(message, roll, condition, dcValue, user, target = false, se
       speaker: ChatMessage.getSpeaker({ token: message.token, actor: message.actor, user }),
       style: CONST.CHAT_MESSAGE_STYLES.OTHER
     },
-    { rollMode: !secret ? "roll" : getRollMode() }
+    { messageMode: !secret ? "public" : getRollMode() }
   );
   return isFail;
 }

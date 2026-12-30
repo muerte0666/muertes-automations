@@ -121,3 +121,10 @@ test('a combatant without an actor or a token causes no error', async () => {
   await F.fire('pf2e.endTurn', {actor: hero, token: ht}, encounter, gm.id); await settle();
   assert.deepEqual(errors, []);
 });
+
+test('a secret Stealth roll says so in the way Foundry 14 reads it', async () => {
+  F.settingsStore.set(`${ID}.avoidNoticeRollSecret`, true);
+  const {hero} = fight(); let context; hero.skills.stealth = {roll: async c => { context = c; }};
+  await mod.stealthRoll(hero, {setFlag() {}});
+  assert.ok(['gm', 'blind'].includes(context.messageMode), String(context.messageMode));
+});
