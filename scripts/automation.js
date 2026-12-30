@@ -10758,7 +10758,7 @@ var AutomationEngine = class {
   }
   processSaveEvent(data) {
     const message = data.nativeMessage;
-    const dedicated = message?.flags?.pf2e?.context?.type === "saving-throw";
+    const dedicated = !!message?.id && message?.flags?.pf2e?.context?.type === "saving-throw";
     const key = dedicated ? `${message.uuid ?? message.id}:${message.flags?.pf2e?.context?.outcome ?? ""}:${message.isReroll ?? false}` : `save:${data.chatMessage.uuid ?? data.chatMessage.id}:${data.speaker?.token.id}:${data.roll?.total}:${data.roll?.degreeOfSuccess}:${data.revision ?? ""}`;
     if (this.messages.has(key)) return this.messages.get(key);
     const operation = this.processEvent(data).catch((error) => {
@@ -11800,7 +11800,7 @@ async function handleAddDamage(mm, target, lastAttack, totalDamage, damageType) 
       {
         speaker: mm.speaker,
         flags: {
-          "pf2e-toolbelt.targetHelper.targets": [target.uuid],
+          "pf2e-toolbelt": { targetHelper: { targets: [target.uuid] } },
           pf2e: {
             target: { actor: target.actor.uuid, token: target.uuid },
             context: { target: { actor: target.actor.uuid, token: target.uuid } }

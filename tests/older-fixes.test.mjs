@@ -150,3 +150,11 @@ test('a reroll is undone before the new result, and the roll is not lost when th
   await settle();
   assert.equal(order.at(-1), 'rolled'); assert.equal(result, 'result');
 });
+
+test('bonus damage of a critical specialization points at its target for PF2e Toolbelt', async () => {
+  const {ot, mm} = fight(); let data; const toMessage = Roll.prototype.toMessage;
+  ot.actor.getStatistic = () => ({dc: {value: 10}});
+  Roll.prototype.toMessage = async d => { data = d; };
+  try { await mod.handleAddDamage(mm, ot, 20, 3, 'fire'); } finally { Roll.prototype.toMessage = toMessage; }
+  assert.deepEqual(data.flags['pf2e-toolbelt'], {targetHelper: {targets: [ot.uuid]}});
+});
