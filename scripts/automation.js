@@ -11916,7 +11916,7 @@ async function disarm(rule, mm) {
         w = availableWeapons[0];
       } else {
         const weaponOptions = availableWeapons.map((w2) => `<option value=${w2.id}>${w2.name}</option>`).join("");
-        const { currentWeapon } = await foundry.applications.api.DialogV2.wait({
+        const { currentWeapon } = (await foundry.applications.api.DialogV2.wait({
           window: { title: "Select target" },
           content: ` <select id="fob1" autofocus>     ${weaponOptions} </select>  `,
           buttons: [{
@@ -11928,7 +11928,7 @@ async function disarm(rule, mm) {
             }, "callback")
           }, { action: "cancel", label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>" }],
           default: "ok"
-        });
+        })) ?? {};
         if (!currentWeapon) {
           return;
         }
@@ -12568,7 +12568,7 @@ async function weaponShockRune(rule, mm) {
     return obj;
   }, {});
   const options2 = tokens.map((t7) => `<option value="${t7.uuid}">${t7.name} (${t7.combatant?.initiative || "-"})</option>`).join("");
-  const { data } = await foundry.applications.api.DialogV2.wait({
+  const { data } = (await foundry.applications.api.DialogV2.wait({
     window: { title: "Select up to 2 targets for Shock rune damage" },
     content: `
                     <select id="fob1" autofocus multiple style="height: 150px; max-width: 100%">
@@ -12591,7 +12591,7 @@ async function weaponShockRune(rule, mm) {
       icon: "<i class='fa-solid fa-ban'></i>"
     }],
     default: "ok"
-  });
+  })) ?? {};
   if (!data) {
     return;
   }
@@ -12639,7 +12639,7 @@ async function wardingStatuetteAttack(rule, mm) {
     return obj;
   }, {});
   const options2 = tokens.map((t7) => `<option value="${t7.uuid}">${t7.name}</option>`).join("");
-  const { data } = await foundry.applications.api.DialogV2.wait({
+  const { data } = (await foundry.applications.api.DialogV2.wait({
     window: { title: game.i18n.localize("muertes-automations.UI.SelectTarget") },
     content: `
                     <select id="fob1" autofocus style="height: 50px; max-width: 100%">
@@ -12662,7 +12662,7 @@ async function wardingStatuetteAttack(rule, mm) {
       icon: "<i class='fa-solid fa-ban'></i>"
     }],
     default: "ok"
-  });
+  })) ?? {};
   if (!data) {
     return;
   }
@@ -12768,7 +12768,7 @@ async function dashOfHerbs(rule, mm) {
     ui.notifications.info(`Target has immunity to action`);
     return;
   }
-  const { type } = await foundry.applications.api.DialogV2.wait({
+  const { type } = (await foundry.applications.api.DialogV2.wait({
     window: { title: "Select type" },
     content: ` <select id="fob1" autofocus>     <option value="confused">Confused</option>     <option value="disease">Disease</option>     <option value="poison">Poison</option>     <option value="sickened">Sickened</option>     <option value="injuries">Injuries</option> </select>  `,
     buttons: [{
@@ -12779,7 +12779,7 @@ async function dashOfHerbs(rule, mm) {
         return { type: form.element.querySelector("#fob1").value };
       }, "callback")
     }]
-  });
+  })) ?? {};
   if (!type) {
     return;
   }
@@ -13433,7 +13433,7 @@ async function monsterHunter(rule, mm) {
     return obj;
   }, {});
   const options2 = Object.values(allies).map((t7) => `<option value="${t7.uuid}">${t7.name}</option>`).join("");
-  const { data } = await foundry.applications.api.DialogV2.wait({
+  const { data } = (await foundry.applications.api.DialogV2.wait({
     window: { title: "Select ally for help" },
     content: `
                     <select id="fob1" autofocus>
@@ -13455,7 +13455,7 @@ async function monsterHunter(rule, mm) {
       icon: "<i class='fa-solid fa-ban'></i>"
     }],
     default: "ok"
-  });
+  })) ?? {};
   let actorsForAddEffects = [mm.mainActor];
   if (data && allies[data]) {
     actorsForAddEffects.push(allies[data]?.actor);
@@ -13995,7 +13995,7 @@ async function doublingRings(rule, mm) {
     return;
   }
   const opts = weapons.map((w) => `<option value="${w.id}">${w.name}</option>`);
-  let { source: source2, target } = await foundry.applications.api.DialogV2.wait({
+  let { source: source2, target } = (await foundry.applications.api.DialogV2.wait({
     window: { title: "Doubling Rings" },
     content: ` <label for="fob1">Choose a source:</label> <select id="fob1" autofocus>${opts}</select> <label for="fob2">Choose a target:</label> <select id="fob2" autofocus>${opts}</select>  `,
     buttons: [{
@@ -14006,7 +14006,7 @@ async function doublingRings(rule, mm) {
         return { source: form.element.querySelector("#fob1").value, target: form.element.querySelector("#fob2").value };
       }, "callback")
     }]
-  });
+  })) ?? {};
   source2 = weapons.find((w) => w.id === source2);
   target = weapons.find((w) => w.id === target);
   if (!source2 || !target) {
@@ -15892,7 +15892,7 @@ async function messageRegaliaIntensify(message) {
       mode: "any"
     })).map((t7) => t7.actor);
     const options2 = allies.map((a2) => `<option value="${a2.id}">${a2.name}</option>`).join("");
-    const { actorId } = await foundry.applications.api.DialogV2.wait({
+    const { actorId } = (await foundry.applications.api.DialogV2.wait({
       title: "Choose ally",
       content: `<select id="map">${options2}</select><hr>`,
       buttons: [
@@ -15911,7 +15911,7 @@ async function messageRegaliaIntensify(message) {
           icon: "<i class='fa-solid fa-ban'></i>"
         }
       ]
-    });
+    })) ?? {};
     if (actorId === void 0 || actorId === null) {
       return;
     }
@@ -16917,7 +16917,7 @@ async function rollCombatInitiativeWithSkills(combat) {
   }
   const options2 = [`<option value="perception">${game.i18n.localize("PF2E.PerceptionLabel")}</option>`];
   options2.push(...Object.entries(CONFIG.PF2E.skills).map((s) => ({ value: s[0], label: s[1].label })).map((row) => `<option value=${row.value}>${game.i18n.localize(row.label)}</option>`));
-  const { data } = await foundry.applications.api.DialogV2.wait({
+  const { data } = (await foundry.applications.api.DialogV2.wait({
     window: { title: "Select skill for NPCs initiative roll" },
     content: `
                     <select id="fob1" autofocus>
@@ -16939,7 +16939,7 @@ async function rollCombatInitiativeWithSkills(combat) {
       icon: "<i class='fa-solid fa-ban'></i>"
     }],
     default: "ok"
-  });
+  })) ?? {};
   if (!data) {
     return;
   }

@@ -257,3 +257,9 @@ test('Bless cast again raises the effect that is there', () => {
   assert.deepEqual(rulesFor('Bless', again).map(r => r.target), ['IncreaseBadgeEffect']);
   assert.deepEqual(rulesFor('Bless', again.slice(0, 1)).map(r => r.target), ['SelfEffect']);
 });
+
+test('closing the choice of a Warding Statuette with the X is no error', async () => {
+  const {hero, mm} = fight(), friend = new Actor({name: 'Friend'}); token(friend, 6); answer.wait = null;
+  await mod.wardingStatuetteAttack({}, mm);
+  assert.equal(dialogs.length, 1); assert.ok(hero);
+});
