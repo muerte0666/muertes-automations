@@ -16806,7 +16806,7 @@ Hooks.on("createItem", async (item2, data, userId) => {
         callback: /* @__PURE__ */ __name((event2, button, dialog) => button.form.elements.map.valueAsNumber, "callback")
       }
     });
-    if (!value) {
+    if (!value || !item2.actor?.items.has(item2.id)) {
       return;
     }
     item2.setFlag(moduleName, "dc", value);

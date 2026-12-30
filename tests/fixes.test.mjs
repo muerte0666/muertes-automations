@@ -195,3 +195,16 @@ test('the Shock rune does not tell a player about hidden tokens or names they do
   await mod.weaponShockRune({}, mm);
   assert.match(F.dialogs[1].content, /Ghost/);
 });
+
+test('the DC of sickened is not written to a condition that is gone by then', async () => {
+  F.settingsStore.set(`${F.ID}.conditionDC`, true);
+  const {hero} = fight(), sick = hero.add(condition('sickened'));
+  answer.prompt = async () => { await sick.delete(); return 20; };
+  await F.fire('createItem', sick, {}, 'someone');
+  assert.deepEqual(log.filter(l => l[0] === 'update'), []);
+  const again = hero.add(condition('sickened'));
+  answer.prompt = 20;
+  await F.fire('createItem', again, {}, 'someone'); await settle();
+  assert.equal(again.getFlag(F.ID, 'dc'), 20);
+  F.settingsStore.delete(`${F.ID}.conditionDC`);
+});
