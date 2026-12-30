@@ -16172,7 +16172,7 @@ function isSpellCard(message) {
 __name(isSpellCard, "isSpellCard");
 var correctTypes = ["postInfo", "spell-cast", "damage-taken"];
 function flatPreCreateChatMessage(message, data, options2, userId) {
-  if (!correctTypes.includes(triggerType(message))) {
+  if (!message.actor || !correctTypes.includes(triggerType(message))) {
     return;
   }
   const user = game.users.get(userId);
@@ -16252,6 +16252,8 @@ function flatMessage(message, roll, condition, dcValue, user, target = false, se
       "flags.pf2e.flatCheck.result": "fail"
     });
   }
+  // The check of a whispered action is whispered too, but whoever rolled may always see it.
+  const whisper = secret ? ChatMessage.getWhisperRecipients("GM").map((u) => u.id) : message.whisper?.length ? [...new Set([...message.whisper, user?.id ?? game.user.id])] : null;
   const success = game.i18n.localize(`PF2E.Check.Result.Degree.Check.success`).toUpperCase();
   const failure = game.i18n.localize(`PF2E.Check.Result.Degree.Check.failure`).toUpperCase();
   ChatMessage.create(
@@ -16259,12 +16261,12 @@ function flatMessage(message, roll, condition, dcValue, user, target = false, se
       flags: {
         [moduleName]: {}
       },
-      whisper: secret ? ChatMessage.getWhisperRecipients("GM").map((u) => u.id) : null,
+      whisper,
       blind: secret,
       rolls: [roll],
       content: `
                 <div>
-                    <b>${target ? "Target" : message.actor.name}</b> is <b>${condition}</b></br>
+                    <b>${target ? "Target" : popupEscape(message.actor.name)}</b> is <b>${condition}</b></br>
                     Flat Check DC is <b>${dcValue}</b>.
                 </div>
                 <div class="dice-roll">
@@ -16276,7 +16278,7 @@ function flatMessage(message, roll, condition, dcValue, user, target = false, se
       speaker: ChatMessage.getSpeaker({ token: message.token, actor: message.actor, user }),
       style: CONST.CHAT_MESSAGE_STYLES.OTHER
     },
-    { messageMode: !secret ? "public" : getRollMode() }
+    secret ? { messageMode: getRollMode() } : whisper ? {} : { messageMode: "public" }
   );
   return isFail;
 }
@@ -16496,7 +16498,7 @@ var FailFlatRenderMessageHook = class {
     if (message?.flags?.pf2e?.flatCheck?.result !== "fail") {
       return;
     }
-    const hint = foundry.utils.parseHTML(`<i class="flat-check-hint">${message.actor.name} tried to use action and failed the flat check</i>`);
+    const hint = foundry.utils.parseHTML(`<i class="flat-check-hint">${popupEscape(message.actor?.name)} tried to use action and failed the flat check</i>`);
     if (html.querySelector(".message-content .dice-roll")) {
       html.querySelector(".message-content .dice-roll").before(hint);
     } else if (html.querySelector(".card-footer")) {
@@ -16517,7 +16519,7 @@ var PartialFailFlatRenderMessageHook = class {
     if (message?.flags?.pf2e?.flatCheck?.result !== "partial") {
       return;
     }
-    const hint = foundry.utils.parseHTML(`<i class="partial-check-hint">${message.actor.name} tried to use action and get partial fail</i>`);
+    const hint = foundry.utils.parseHTML(`<i class="partial-check-hint">${popupEscape(message.actor?.name)} tried to use action and get partial fail</i>`);
     if (html.querySelector(".message-content .dice-roll")) {
       html.querySelector(".message-content .dice-roll").before(hint);
     } else if (html.querySelector(".card-footer")) {

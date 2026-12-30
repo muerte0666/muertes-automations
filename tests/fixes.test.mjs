@@ -108,3 +108,24 @@ test('Life Link: the card keeps its shape however often it is used and undone, n
 });
 
 const flat = (name, msg) => mod.moduleHooks.preCreateChatMessage.find(h => h.constructor.name === name).listen(msg, {}, {}, game.user.id);
+test('flat checks: a card without an actor is left alone', () => {
+  F.settingsStore.set(`${F.ID}.flatCheck`, 'all');
+  const msg = message({item: new Item({type: 'action', name: 'Stride', system: {slug: 'stride', traits: {value: []}}})});
+  assert.doesNotThrow(() => flat('FlatHook', msg));
+  assert.deepEqual(chats(), []);
+});
+
+test('flat checks: a whispered action does not give itself away', () => {
+  F.settingsStore.set(`${F.ID}.flatCheck`, 'all');
+  const {orc} = fight(); orc.name = 'Orc <b>x</b>'; orc.add(condition('grabbed'));
+  const item = orc.add({type: 'action', name: 'Trick', slug: 'trick', system: {slug: 'trick', rules: [], traits: {value: ['manipulate']}}});
+  for (const whisper of [[], [gm.id]]) {
+    log.length = 0;
+    const msg = message({actor: orc, item}); msg.whisper = whisper;
+    flat('FlatHook', msg);
+    const [, chat, options] = log.find(l => l[0] === 'chat');
+    assert.deepEqual(chat.whisper ?? [], whisper);
+    assert.equal(options?.messageMode, whisper.length ? undefined : 'public', 'a public mode would clear the whisper');
+    assert.doesNotMatch(chat.content, /<b>x/);
+  }
+});
