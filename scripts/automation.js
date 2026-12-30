@@ -16615,7 +16615,7 @@ var ProtectorTreeMessageHook = class {
     if (!message?.flags?.pf2e?.context?.options?.includes("origin:action:slug:strike")) {
       return;
     }
-    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => treeAlliance(td.actor) === message.actor?.alliance).filter((td) => td != token && token.object && td.object && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
+    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => treeAlliance(td.actor) === message.actor?.alliance).filter((td) => td != token && token.object && td.object && (token.object.isAdjacentTo(td.object) || token.object.distanceTo(td.object) === 0)).filter((td) => td.actor?.hitPoints.value > 0);
     if (!adjacentTokens.length) {
       return;
     }

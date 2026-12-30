@@ -96,6 +96,12 @@ test('no offer for a tree that Kineticist\'s Companion handles itself', async ()
   assert.deepEqual(await hit(), []);
 });
 
+test('an ally in the square of the tree is protected too', async () => {
+  tree({sourceId: HELPER, x: 0});
+  const offers = await hit();
+  assert.equal(offers.length, 1); assert.equal(transfer(offers[0]).value, 8);
+});
+
 test('with a tree in the same square and one beside it, there is one offer', async () => {
   tree({sourceId: HELPER, x: 0}); tree({sourceId: HELPER, x: 5});
   assert.equal((await hit()).length, 1);
