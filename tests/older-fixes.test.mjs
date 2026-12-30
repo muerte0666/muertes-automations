@@ -168,3 +168,11 @@ test('flat checks: applied damage makes a confused creature check, a skill check
   mod.flatAttackPreCreateChatMessage(Object.assign(message({actor: hero, target: ot, type: 'saving-throw', options: ['attack'], domains: ['all']}), {isCheckRoll: true}), {}, {}, gm.id);
   assert.equal(chats().length, 0);
 });
+
+test('a potion that was used up is still known to its rules', async () => {
+  const uuid = 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73', {msg} = fight(), seen = [], old = game.mau.engine.processEvent;
+  msg.item = undefined; msg.flags.pf2e.origin = {sourceId: uuid};
+  game.mau.engine.processEvent = async data => { seen.push(data.item?.uuid); };
+  try { await game.mau.engine.processMessage(msg); } finally { game.mau.engine.processEvent = old; }
+  assert.deepEqual(seen, [uuid]);
+});

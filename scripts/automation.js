@@ -10784,6 +10784,10 @@ var AutomationEngine = class {
       chatMessage: message,
       speaker: message.actor && message.token ? { actor: message.actor, token: message.token } : void 0
     };
+    if (!data.item) {
+      const sourceId = message.flags?.pf2e?.origin?.sourceId;
+      if (sourceId) data.item = await fromUuid(sourceId) ?? void 0;
+    }
     return this.processEvent(data);
   }
 };
