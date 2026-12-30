@@ -31,6 +31,21 @@ test('each kind of rule does what it says, to the right creature', async () => {
   }
 });
 
+test('conditions are given to and taken from the right creature', async () => {
+  for (const [target, value, before, hero, orc] of [
+    ['SelfAddCondition', 'frightened 2', {}, 2, null], ['TargetAddCondition', 'frightened 2', {}, null, 2], ['TargetAddCondition', 'frightened 1', {orc: 2}, null, 2], ['TargetAddCondition', 'frightened 3', {orc: 1}, null, 3],
+    ['SelfRemoveCondition', 'frightened', {hero: 2, orc: 2}, null, 2], ['TargetRemoveCondition', 'frightened', {hero: 2, orc: 2}, 2, null],
+    ['IncreaseConditionByStep', 'frightened 1', {hero: 1, orc: 1}, 2, 1], ['IncreaseTargetConditionByStep', 'frightened 1', {hero: 1, orc: 1}, 1, 2],
+    ['SelfDecreaseCondition', 'frightened 1', {hero: 2, orc: 2}, 1, 2]
+  ]) {
+    F.reset(); await useRules([rule({target, value})]);
+    const s = cast();
+    for (const [who, v] of Object.entries(before)) s[who].add(F.condition('frightened', v));
+    await process(s.send());
+    assert.deepEqual([s.hero.getCondition('frightened')?.value ?? null, s.orc.getCondition('frightened')?.value ?? null], [hero, orc], `${target} ${value} ${JSON.stringify(before)}`);
+  }
+});
+
 test('a rule only runs for its trigger, its conditions and its author', async () => {
   await useRules([rule({predicate: ['outcome:criticalSuccess', {not: 'target:condition:prone'}]})]);
   const s = cast();

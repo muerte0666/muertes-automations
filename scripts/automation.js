@@ -2182,7 +2182,7 @@ function handleIncreaseTargetConditionByStep(mm, rule) {
 }
 __name(handleIncreaseTargetConditionByStep, "handleIncreaseTargetConditionByStep");
 function handleSelfDecreaseCondition(mm, rule) {
-  decreaseConditionByStepForActor(mm.targetActor, rule.value);
+  decreaseConditionByStepForActor(mm.mainActor, rule.value);
 }
 __name(handleSelfDecreaseCondition, "handleSelfDecreaseCondition");
 function handleSelfAddPersistentDamage(mm, rule) {
