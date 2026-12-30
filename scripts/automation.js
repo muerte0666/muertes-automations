@@ -12797,7 +12797,7 @@ async function dashOfHerbs(rule, mm) {
             token: mm.mainToken?.id,
             domains: ["healing"],
             traits: mm.item.system.traits.value,
-            target: { actor: targetActor.uuid, token: target.document.uuid },
+            target: { actor: targetActor.uuid, token: target.uuid },
             options: [...mm.rollOptions]
           },
           origin: mm.item.getOriginData(),
