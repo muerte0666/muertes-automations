@@ -229,3 +229,14 @@ test('effect lines are drawn once, also when a token is refreshed twice in a row
     globalThis.PIXI = saved.PIXI; foundry.canvas.containers = saved.containers; canvas.interface = saved.iface; canvas.tokens.highlightObjects = saved.high; CONFIG.Canvas.objectBorderThickness = saved.config; CONFIG.canvasTextStyle = saved.style;
   }
 });
+
+test('Regalia goes to the chosen token, not to another creature made from the same actor', async () => {
+  const {hero, ht, ot, it} = fight(), base = new Actor({name: 'Guard', type: 'npc'}), copy = new Actor({name: 'Guard Two', type: 'npc'});
+  copy.id = base.id; game.actors.set(base.id, base); token(copy, 5);
+  const link = 'Compendium.pf2e-thaum-vuln.thaumaturge-effects.Item.gEfHdas8he98C9rR';
+  F.documents[link] = {type: 'effect', name: 'Effect: Regalia', system: {slug: 'effect-regalia', rules: []}};
+  answer.wait = F.pressOk;
+  await mod.messageRegaliaIntensify(message({actor: hero, token: ht, target: ot, item: it, type: 'attack-roll', outcome: 'success', options: ['self:effect:regalia-intensify-vulnerability', 'target:mark:exploit-vulnerability']})); await settle();
+  delete F.documents[link];
+  assert.deepEqual([base.items.size, copy.items.size], [0, 1]);
+});

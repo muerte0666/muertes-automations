@@ -15913,7 +15913,7 @@ async function messageRegaliaIntensify(message) {
       type: "sight",
       mode: "any"
     })).map((t7) => t7.actor);
-    const options2 = allies.map((a2) => `<option value="${a2.id}">${a2.name}</option>`).join("");
+    const options2 = allies.map((a2) => `<option value="${popupEscape(a2.uuid)}">${popupEscape(a2.name)}</option>`).join("");
     const { actorId } = (await foundry.applications.api.DialogV2.wait({
       title: "Choose ally",
       content: `<select id="map">${options2}</select><hr>`,
@@ -15951,7 +15951,7 @@ async function messageRegaliaIntensify(message) {
         "roll": null,
         "target": null
       });
-      addItemToActor(game.actors.get(actorId), obj);
+      addItemToActor(await fromUuid(actorId), obj);
     }
   }
 }
