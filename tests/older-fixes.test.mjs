@@ -215,3 +215,11 @@ test('every spell in the sustain reminder has working buttons', () => {
   hookOf('renderChatMessage', 'SustainRenderMessageHook').listen(message({}), {querySelector: () => buttons[0], querySelectorAll: () => buttons});
   assert.ok(buttons.every(b => b.n > 0));
 });
+
+test('Unleash Psyche takes effect, and leaves the psychic stupefied afterwards', async () => {
+  assert.equal(rulesFor('Unleash Psyche', ['origin:item:unleash-psyche'], 'postInfo').length, 1);
+  assert.equal(rulesFor('Unleash Psyche', ['effect:unleash-psyche'], 'delete-item').length, 1);
+  const {hero, mm} = fight(); game.combat = {started: true, turns: []}; hero.combatant = {};
+  await mod.unleashPsycheBacklash({}, mm); await settle();
+  assert.deepEqual(created('Hero').map(d => [d.system.slug, d.system.duration.value]), [['effect-unleash-psyche-backlash', 2]]);
+});

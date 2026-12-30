@@ -11734,6 +11734,19 @@ async function rageImmunity(rule, mm) {
   addItemToActor(mm.mainActor, await createItemObjectUuid("Compendium.pf2e.feat-effects.Item.MaepXeSHiMoWDm7u", mm));
 }
 __name(rageImmunity, "rageImmunity");
+async function unleashPsycheBacklash(rule, mm) {
+  const actor = mm.mainActor;
+  if (!actor || !game.combat?.started || !actor.combatant) return;
+  const condition = game.pf2e.ConditionManager.getCondition("stupefied");
+  const effect3 = foundry.utils.deepClone(EMPTY_EFFECT);
+  effect3._id = foundry.utils.randomID();
+  effect3.name = "Effect: Unleash Psyche (Backlash)";
+  effect3.system.slug = "effect-unleash-psyche-backlash";
+  effect3.system.duration = { value: 2, unit: "rounds", sustained: false, expiry: "turn-start" };
+  effect3.system.rules = [{ key: "GrantItem", uuid: condition.sourceId, onDeleteActions: { grantee: "cascade" }, alterations: [{ mode: "override", property: "badge-value", itemType: "condition", value: 1 }] }];
+  await game.mau.effects.createEmbeddedItem(actor, effect3);
+}
+__name(unleashPsycheBacklash, "unleashPsycheBacklash");
 async function criticalSpecializationSpear(rule, mm) {
   addItemToActor(mm.targetActor, await createItemObjectUuid(effectUUID("lsICo0LAyrWy2cDm"), mm));
 }
@@ -14906,6 +14919,7 @@ var ReadyGlobalVariablesHook = class {
       "conjureBullet": conjureBullet,
       "rollInitiative": rollInitiative,
       "rageImmunity": rageImmunity,
+      "unleashPsycheBacklash": unleashPsycheBacklash,
       "doublingRings": doublingRings,
       "shieldsOfTheSpiritDamage": shieldsOfTheSpiritDamage,
       "criticalSpecializationBow": criticalSpecializationBow,

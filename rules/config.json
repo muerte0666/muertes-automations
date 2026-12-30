@@ -2249,12 +2249,24 @@
           "value": "Compendium.pf2e.feat-effects.Item.939OHjW9y8uCmDk3",
           "target": "SelfEffect",
           "predicate": [
-            "origin:item:unleash-psyche",
-            "target:condition:stupefied"
+            "origin:item:unleash-psyche"
           ]
         }
       ],
-      "complexRules": []
+      "complexRules": [],
+      "handlerRules": [
+        {
+          "type": "handler",
+          "triggerType": "delete-item",
+          "extend": null,
+          "range": null,
+          "value": "unleashPsycheBacklash",
+          "target": "none",
+          "predicate": [
+            "effect:unleash-psyche"
+          ]
+        }
+      ]
     },
     {
       "uuid": "FpmXDev3B3A4C9wB",
