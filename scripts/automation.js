@@ -1738,7 +1738,7 @@ async function rollDamage(actor, token, formula) {
   if (!actor) {
     return;
   }
-  const roll = new GlobalNamespace.DamageRoll(parseFormula(formula, actor, item));
+  const roll = new GlobalNamespace.DamageRoll(parseFormula(formula, actor, void 0));
   await roll.evaluate();
   roll.toMessage({ speaker: { alias: actor.name } });
 }
@@ -12616,7 +12616,7 @@ var ACTION_FUNCTIONS = {
 
 // .build/rules/src/handlers/feats.ts
 async function forcibleEnergy(r2, mm) {
-  const parent = game.user.targets.first().actor;
+  const parent = game.user.targets.first()?.actor;
   if (!parent) {
     ui.notifications.info(`Need to select target`);
     return;
@@ -12666,7 +12666,7 @@ async function redGoldMortalityHealing(rule, mm) {
   if (!dc) {
     return;
   }
-  const healing = Math.abs(options?.damageTaken);
+  const healing = Math.abs(mm.optionalData?.damageTaken);
   const result = await actorRollSaveThrow(
     mm.mainActor,
     "will",
@@ -12945,7 +12945,7 @@ async function stumblingStanceStrike(rule, mm) {
 __name(stumblingStanceStrike, "stumblingStanceStrike");
 async function stumblingStanceOffGuard(rule, mm) {
   const aEffect = (await fromUuid(effectUUID("ESDysTknpmThdvQs"))).toObject();
-  aEffect.name = aEffect.name.slice(0, -10) + `${showName(mm.mainToken) ? mm.mainToken : "Target"} is ` + aEffect.name.slice(-10);
+  aEffect.name = aEffect.name.slice(0, -10) + `${showName(mm.mainToken) ? mm.mainToken.name : "Target"} is ` + aEffect.name.slice(-10);
   aEffect.system.rules[0].predicate.push(`target:signature:${mm.mainActor.signature}`);
   aEffect.system.slug = `effect-stumbling-stance-${mm.mainActor.signature}`;
   addItemToActor(mm.mainActor, aEffect);
@@ -13220,8 +13220,7 @@ async function strategicBypass(rule, mm) {
   }
   let search = Object.keys(GlobalNamespace.LOCALIZED_RESISTANCES).filter((v) => !!v).join("|");
   const regex = new RegExp(search.trim(), "gi");
-  let matches = damage.match(regex);
-  matches = matches.filter((m) => !!m);
+  const matches = (damage.match(regex) ?? []).filter((m) => !!m);
   if (!matches.length) {
     return;
   }
@@ -13500,7 +13499,8 @@ async function rollSavingThrowVsBane(rule, mm) {
   if (!source2) {
     return;
   }
-  const dc = source2.spellcasting.statistic.dc.value;
+  const dc = source2?.spellcasting?.statistic?.dc?.value;
+  if (dc === void 0) return;
   actorRollSaveThrow(mm?.targetActor, "will", { dc: { value: dc }, item: source2, origin: mm.mainActor });
 }
 __name(rollSavingThrowVsBane, "rollSavingThrowVsBane");
@@ -13727,7 +13727,7 @@ async function dehydrateEffect(rule, mm) {
     "onDeleteActions": { "grantee": "cascade" },
     "uuid": cond.sourceId
   };
-  const dices = Math.round(spell.level / 2 - 1) * 3 + 1;
+  const dices = Math.round((mm.item?.rank ?? mm.messageFlags?.pf2e?.origin?.castRank ?? 1) / 2 - 1) * 3 + 1;
   newRule["alterations"] = [{
     "mode": "override",
     "property": "persistent-damage",
@@ -13740,7 +13740,7 @@ async function dehydrateEffect(rule, mm) {
   const item2 = mm?.messageFlags?.pf2e?.origin?.uuid;
   newEffect.system.context = foundry.utils.mergeObject(newEffect.system.context ?? {}, {
     origin: {
-      actor: mm?.messageFlags?.flags?.pf2e?.origin?.actor ?? mm?.messageFlags?.flags?.pf2e?.context?.origin?.actor,
+      actor: mm?.messageFlags?.pf2e?.origin?.actor ?? mm?.messageFlags?.pf2e?.context?.origin?.actor,
       item: item2
     }
   });
@@ -13826,7 +13826,7 @@ async function forbiddingWard(rule, mm) {
 }
 __name(forbiddingWard, "forbiddingWard");
 async function elementalBetrayal(r2, mm) {
-  const parent = game.user.targets.first().actor;
+  const parent = game.user.targets.first()?.actor;
   if (!parent) {
     ui.notifications.info(`Need to select target`);
     return;
@@ -13944,7 +13944,7 @@ async function doublingRings(rule, mm) {
     return;
   }
   const weapons = actor?.system.actions.filter((a2) => a2.ready && !a2.item?.system?.traits?.value?.includes("unarmed")).map((a2) => a2.item);
-  if (weapons < 2) {
+  if (weapons.length < 2) {
     ui.notifications.info("Need to have at least 2 weapons");
     return;
   }
@@ -13969,7 +13969,7 @@ async function doublingRings(rule, mm) {
   const newEffect = foundry.utils.deepClone(EMPTY_EFFECT);
   newEffect._id = foundry.utils.randomID();
   newEffect.name = `Effect: Doubling Rings (${source2.name} -> ${target.name})`;
-  newEffect.slug = "effect-doubling-rings";
+  newEffect.system.slug = "effect-doubling-rings";
   if (source2.system.runes.potency) {
     newEffect.system.rules.push({
       "key": "WeaponPotency",
@@ -15127,7 +15127,7 @@ var RegenApplyDamageToTokenHook = class {
       return;
     }
     const token = await fromUuid(t7);
-    if (!token.actor) {
+    if (!token?.actor) {
       return;
     }
     const action = token.actor.itemTypes.action.find((a2) => a2.rules.find((r3) => r3.key === "FastHealing" && !r3.ignored && r3.type === "regeneration"));

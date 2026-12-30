@@ -103,3 +103,13 @@ test('requests to the GM: a deleted message or item is no error, and raising an 
   mod.increaseBadgeEffect(orc, 'x'); await settle();
   assert.match(JSON.stringify(emitted), /increase/i); assert.doesNotMatch(JSON.stringify(emitted), /decrease/i);
 });
+
+test('handlers stop quietly when a target, a weapon or a spellcaster is missing', async () => {
+  const {hero, mm} = fight();
+  await mod.forcibleEnergy({}, mm); await mod.elementalBetrayal({}, mm);
+  await mod.rollSavingThrowVsBane({}, mm);
+  mm.item.isInvested = true; hero.system.actions = [{ready: true, item: {id: 'a', name: 'Sword', system: {traits: {value: []}}}}];
+  await mod.doublingRings({}, mm);
+  assert.equal(dialogs.length, 0);
+  assert.ok(log.some(l => l[0] === 'notify' && /at least 2 weapons/.test(l[1])));
+});
