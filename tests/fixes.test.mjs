@@ -52,4 +52,23 @@ test('Blood magic does not tell a player about hidden enemies or names they do n
   assert.match(F.dialogs[1].content, /Orc[\s\S]*Ghost/);
 });
 
+test('the sustain reminder says how long an effect lasts', () => {
+  const format = game.i18n.format;
+  game.i18n.format = (key, data) => `${key.split('.').at(-1)} ${JSON.stringify(data ?? {})}`;
+  try {
+    assert.deepEqual([7200, 600, 60, 6, 3].map(s => mod.getRemainingDurationLabel(s, 0, 'turn-end')), ['MultipleHours {"hours":2}', 'MultipleMinutes {"minutes":10}', 'MultipleRounds {"rounds":10}', 'SingleRound {}', 'MultipleSeconds {"seconds":3}']);
+  } finally { game.i18n.format = format; }
+});
+
+test('the sustain reminder of a hidden creature goes to the GM only, and names are plain text', () => {
+  const {orc, hero} = fight(), effect = hero.add({name: 'Effect <b>x</b>', slug: 'x', live: {remainingDuration: {remaining: 60}}});
+  for (const [hidden, whisper] of [[true, [gm.id]], [false, []]]) {
+    log.length = 0;
+    mod.createSustainMessage({name: 'Orc', actor: orc, hidden, token: {hidden: false}}, [effect]);
+    const [chat] = chats();
+    assert.deepEqual(chat.whisper ?? [], whisper);
+    assert.doesNotMatch(chat.content, /<b>x/);
+  }
+});
+
 const flat = (name, msg) => mod.moduleHooks.preCreateChatMessage.find(h => h.constructor.name === name).listen(msg, {}, {}, game.user.id);

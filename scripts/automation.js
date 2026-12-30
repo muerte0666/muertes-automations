@@ -17014,7 +17014,7 @@ function createSustainMessage(combatant, effectsByActor) {
             <li data-item-id="${m.uuid}" data-owner-id="${combatant.actor.uuid}" class="spell-message-item">
                 <img src="${m.img}">
                 <span class="spell-li">
-                    <span class="spell-li-text">${m.actor.name} - ${m.name} (${duration3})</span>
+                    <span class="spell-li-text">${popupEscape(m.actor.name)} - ${popupEscape(m.name)} (${duration3})</span>
                 </span> &nbsp; &nbsp;
                 <div class="spell-message-item-sub">
                     <a class="dismiss-spell-item" title="Dismiss"><i class="fas fa-user-slash"></i>Dismiss</a>
@@ -17032,6 +17032,7 @@ function createSustainMessage(combatant, effectsByActor) {
     },
     user: game.user.id,
     speaker: { alias: `${combatant.name} has sustained spells` },
+    whisper: combatant.hidden || combatant.token?.hidden ? ChatMessage.getWhisperRecipients("GM").map((u) => u.id) : [],
     content,
     style: CONST.CHAT_MESSAGE_STYLES.OTHER
   });
@@ -17043,9 +17044,9 @@ var DURATION_LABELS = [
   { value: 1209600, labelPart: "MultipleWeeks", divisor: 604800, key: "weeks" },
   { value: 604800, labelPart: "SingleWeek" },
   { value: 172800, labelPart: "MultipleDays", divisor: 86400, key: "days" },
-  { value: 7200, labelPart: "MultipleHours", divisor: 3600, hours: "hours" },
-  { value: 120, labelPart: "MultipleMinutes", divisor: 60, hours: "minutes" },
-  { value: 12, labelPart: "MultipleRounds", divisor: 6, hours: "rounds" },
+  { value: 7200, labelPart: "MultipleHours", divisor: 3600, key: "hours" },
+  { value: 120, labelPart: "MultipleMinutes", divisor: 60, key: "minutes" },
+  { value: 12, labelPart: "MultipleRounds", divisor: 6, key: "rounds" },
   { value: 6, labelPart: "SingleRound" },
   { value: 2, labelPart: "MultipleSeconds", key: "seconds" },
   { value: 1, labelPart: "SingleSecond" }
