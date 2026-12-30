@@ -12574,15 +12574,16 @@ async function weaponShockRune(rule, mm) {
   if (!electrDamage) {
     return;
   }
-  let tokens = mm.targetToken.scene.tokens.contents.filter((a2) => distanceIsCorrect(a2, mm.targetToken, 10)).filter((t7) => t7 !== mm.targetToken).filter((t7) => t7 !== mm.mainToken);
+  let tokens = mm.targetToken.scene.tokens.contents.filter((a2) => distanceIsCorrect(a2, mm.targetToken, 10)).filter((t7) => t7 !== mm.targetToken).filter((t7) => t7 !== mm.mainToken).filter((t7) => t7.actor && (game.user.isGM || !t7.hidden));
   if (!tokens.length) {
     return;
   }
+  const tokenName = (t7) => showName(t7) ? t7.name : "Unknown token";
   let tokensMap = tokens.reduce(function(obj, t7) {
     obj[t7.uuid] = t7;
     return obj;
   }, {});
-  const options2 = tokens.map((t7) => `<option value="${t7.uuid}">${t7.name} (${t7.combatant?.initiative || "-"})</option>`).join("");
+  const options2 = tokens.map((t7) => `<option value="${popupEscape(t7.uuid)}">${popupEscape(tokenName(t7))} (${popupEscape(t7.combatant?.initiative || "-")})</option>`).join("");
   const { data } = (await foundry.applications.api.DialogV2.wait({
     window: { title: "Select up to 2 targets for Shock rune damage" },
     content: `

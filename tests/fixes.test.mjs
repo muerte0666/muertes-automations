@@ -180,3 +180,18 @@ test('tokens and combatants whose actor was deleted do not stop an automation', 
   mm.item = {getFlag: () => ({gone: {id: 'deleted'}})};
   assert.doesNotThrow(() => mod.blazingArmoryDelete({}, mm));
 });
+
+test('the Shock rune does not tell a player about hidden tokens or names they do not know', async () => {
+  const {ot, mm} = fight({trigger: 'damage-roll'});
+  const ghost = token(new Actor({name: 'Ghost', type: 'npc'}), 5), goblin = token(new Actor({name: 'Goblin', type: 'npc'}), 5);
+  ghost.hidden = true; goblin.playersCanSeeName = ot.playersCanSeeName = false;
+  F.settingsStore.set('pf2e.metagame_tokenSetsNameVisibility', true);
+  mm.roll = {instances: [{options: {flavor: 'electricity'}, total: 4}]};
+  game.user = player;
+  await mod.weaponShockRune({}, mm);
+  assert.doesNotMatch(F.dialogs[0].content, />(?:Ghost|Goblin|Orc)/);
+  assert.match(F.dialogs[0].content, /Unknown token/);
+  game.user = gm;
+  await mod.weaponShockRune({}, mm);
+  assert.match(F.dialogs[1].content, /Ghost/);
+});
