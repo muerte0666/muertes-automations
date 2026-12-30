@@ -28,7 +28,11 @@ async function hit({lost = 8, options = STRIKE, onScreen = true, name = 'Ally'} 
 const transfer = c => c.flags[F.ID].hpTransfer;
 
 for (const [label, options] of Object.entries({
-  'summoned with PF2e Summons Helper': {sourceId: HELPER}
+  'summoned with PF2e Summons Helper': {sourceId: HELPER},
+  'summoned with PF2e Summons Assistant': {sourceId: ASSISTANT},
+  'made by hand': {},
+  'made by hand and named after the impulse': {name: 'Timber Sentinel'},
+  'renamed after summoning': {sourceId: ASSISTANT, name: 'Old Oak'}
 })) test(`a tree ${label} offers to take the damage`, async () => {
   const {actor} = tree(options), offers = await hit();
   assert.equal(offers.length, 1);

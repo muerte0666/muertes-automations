@@ -16568,6 +16568,15 @@ var EndTurnHook = class {
 };
 
 // .build/rules/src/hooks/tree.ts
+// Each summoning module brings its own copy of the tree. Trees made by hand are recognised by name.
+var PROTECTOR_TREES = new Set([
+  "Compendium.pf2e-summons-helper.summons-actors.Actor.QqE1NLXmtnGBKv6H",
+  "Compendium.pf2e-summons-assistant.pf2e-summons-assistant-actors.Actor.jVsAEp6bR4mXtwHQ"
+]);
+function isProtectorTree(actor) {
+  return !!actor && (PROTECTOR_TREES.has(actor.sourceId) || ["protector tree", "timber sentinel"].includes(actor.name?.trim().toLowerCase()));
+}
+__name(isProtectorTree, "isProtectorTree");
 var ProtectorTreeMessageHook = class {
   static {
     __name(this, "ProtectorTreeMessageHook");
@@ -16583,7 +16592,7 @@ var ProtectorTreeMessageHook = class {
     if (!message?.flags?.pf2e?.context?.options?.includes("origin:action:slug:strike")) {
       return;
     }
-    let adjacentTokens = token.scene.tokens.filter((td) => td.actor?.sourceId === "Compendium.pf2e-summons-helper.summons-actors.Actor.QqE1NLXmtnGBKv6H").filter((td) => td.actor?.alliance === message.actor?.alliance).filter((td) => td != token && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
+    let adjacentTokens = token.scene.tokens.filter((td) => isProtectorTree(td.actor)).filter((td) => td.actor?.alliance === message.actor?.alliance).filter((td) => td != token && token.object.isAdjacentTo(td.object)).filter((td) => td.actor?.hitPoints.value > 0);
     if (!adjacentTokens.length) {
       return;
     }
