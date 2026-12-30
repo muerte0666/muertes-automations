@@ -1066,6 +1066,7 @@ var MessageForHandling = class {
   rollOptions;
   messageFlags;
   messageId;
+  content;
   item;
   strike;
   data;
@@ -1083,6 +1084,7 @@ var MessageForHandling = class {
     this.rollOptions = rollOptions;
     this.messageFlags = message?.flags;
     this.messageId = message?.id;
+    this.content = message?.content;
     this.speaker = message?.speaker;
     this.item = item2;
     this.roll = message?.rolls?.[0];

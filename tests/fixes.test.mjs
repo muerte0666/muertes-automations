@@ -39,6 +39,18 @@ test('Blood magic goes to the creature chosen in the popup', async () => {
   }
 });
 
+test('a spell card with the bloodline text opens the blood magic popup', async () => {
+  const {it, orc, ot, hero} = fight({type: 'spell', item: 'spirit-blast', trigger: 'spell-cast'});
+  game.combat = {turns: [{actor: hero}, {actor: orc, token: ot}]};
+  const cast = async content => mod.bloodlines({}, new mod.MessageForHandling(Object.assign(message({actor: hero, item: it, type: 'spell-cast'}), {content}), it, new Set(), {origin: {}}));
+  const key = 'PF2E.SpecificRule.Sorcerer.Bloodline.';
+  await cast('<p>Another spell</p>'); await settle();
+  assert.equal(F.dialogs.length, 0);
+  await cast(`<p>${game.i18n.localize(`${key}BloodMagicDescription.Title`)}</p><p>${game.i18n.localize(`${key}BloodMagicLabel.Aberrant`)}</p>`); await settle();
+  assert.equal(F.dialogs.length, 1);
+  assert.match(F.dialogs[0].content, /Orc/);
+});
+
 test('Blood magic does not tell a player about hidden enemies or names they do not know', async () => {
   const {hero, orc, ot, mm} = fight({type: 'spell', item: 'spirit-blast', trigger: 'spell-cast'}), ghost = new Actor({name: 'Ghost', type: 'npc', alliance: 'opposition'});
   F.settingsStore.set('pf2e.metagame_tokenSetsNameVisibility', true); ot.playersCanSeeName = false;
