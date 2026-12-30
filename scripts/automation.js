@@ -1552,12 +1552,11 @@ async function addItemToActor(actor, itemData, messageId) {
   }
   let res = await actor.createEmbeddedDocuments("Item", [itemData]);
   if (res && messageId) {
-    let mes = game.messages.get(messageId);
-    let oldData = mes?.getFlag("pf2e", moduleName)?.addedItems || [];
-    if (mes) updateMessageFlags(mes, {
+    // Keyed by id so that several changes at once, also from different clients, do not overwrite each other.
+    updateMessageFlags(game.messages.get(messageId), {
       "pf2e": {
         [moduleName]: {
-          addedItems: oldData.concat(res.map((item2) => item2.id))
+          addedItems: Object.fromEntries(res.map((item2) => [item2.id, item2.uuid]))
         }
       }
     });
@@ -1614,13 +1613,12 @@ function addConditionForActor(actor, condition, messageId) {
     return;
   } else if (ex && ex.value) {
     if (ex.value < cond.value) {
+      const previousValue = ex.value;
       actor.increaseCondition(cond.slug, { max: cond.value, value: cond.value });
       updateMessageFlags(game.messages.get(messageId), {
         "pf2e": {
           [moduleName]: {
-            updateConditions: [
-              { id: ex.id, value: ex.value }
-            ]
+            updateConditions: { [ex.id]: { uuid: ex.uuid, value: previousValue } }
           }
         }
       });
@@ -10773,12 +10771,24 @@ var AutomationEngine = class {
     if (this.messages.size > 1e3) this.messages.delete(this.messages.keys().next().value);
     return operation;
   }
+  /** Take back what the replaced roll did, on whichever creature it did it. */
+  async undoMessage(message) {
+    const added = message.getFlag("pf2e", `${moduleName}.addedItems`) ?? {};
+    const updated = message.getFlag("pf2e", `${moduleName}.updateConditions`) ?? {};
+    // Up to 14.0.10 these were lists of ids on the rolling actor.
+    const own = (id) => message.actor?.items.get(id);
+    const items = Array.isArray(added) ? added.map(own) : await Promise.all(Object.values(added).map((uuid4) => fromUuid(uuid4)));
+    const conditions2 = Array.isArray(updated) ? updated.map((c) => [own(c.id), c.value]) : await Promise.all(Object.values(updated).map(async (c) => [await fromUuid(c.uuid), c.value]));
+    try {
+      for (const item2 of items) if (item2) await game.mau.effects.deleteEmbeddedItem(item2);
+      for (const [item2, value] of conditions2) if (item2) await game.mau.effects.updateEmbeddedItem(item2, { "system.value.value": value });
+    } catch (error) {
+      console.error("Muerte's Automation | reroll undo failed", error);
+    }
+  }
   async runMessage(message) {
     await this.initialize();
-    if (message.isReroll) {
-      for (const id of message.getFlag("pf2e", `${moduleName}.addedItems`) ?? []) await message.actor?.items.get(id)?.delete();
-      for (const c of message.getFlag("pf2e", `${moduleName}.updateConditions`) ?? []) await message.actor?.items.get(c.id)?.update({ "system.value.value": c.value });
-    }
+    if (message.isReroll) await this.undoMessage(message);
     let data = await normalizeMessage(message);
     data ??= {
       trigger: triggerType(message),

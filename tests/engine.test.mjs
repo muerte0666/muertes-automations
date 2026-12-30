@@ -83,6 +83,30 @@ test('timed conditions and immunities become effects with that duration', async 
   assert.equal(immunity.system.slug, 'aura-immunity');
 });
 
+test('a reroll takes back what the first roll did, on the target too', async () => {
+  for (const [target, value, before] of [['SelfAddCondition', 'prone', {}], ['TargetAddCondition', 'prone', {}], ['TargetAddCondition', 'frightened 2', {orc: 1}], ['TargetAddCondition', 'frightened 2', {}]]) {
+    F.reset(); await useRules([rule({target, value, predicate: ['outcome:success']})]);
+    const s = cast(), slug = value.split(' ')[0];
+    for (const [who, v] of Object.entries(before)) s[who].add(F.condition(slug, v));
+    const state = () => [s.hero, s.orc].map(a => a.getCondition(slug)?.value ?? !!a.getCondition(slug));
+    const start = state(), first = s.send();
+    await process(first);
+    assert.notDeepEqual(state(), start);
+    await process(s.send({outcome: 'failure', isReroll: true, pf2e: {[ID]: structuredClone(first.flags.pf2e[ID])}}));
+    assert.deepEqual(state(), start, `${target} ${value}`);
+  }
+});
+
+test('a reroll takes back every condition when several were given at once', async () => {
+  await useRules([rule({target: 'TargetAddCondition', value: 'prone', predicate: ['outcome:success']}), rule({target: 'TargetAddCondition', value: 'dazzled', predicate: ['outcome:success']}), rule({target: 'SelfAddCondition', value: 'off-guard', predicate: ['outcome:success']})]);
+  const s = cast(), first = s.send();
+  await process(first);
+  assert.equal(s.orc.items.size, 2);
+  await process(s.send({outcome: 'failure', isReroll: true, pf2e: {[ID]: structuredClone(first.flags.pf2e[ID])}}));
+  assert.equal(s.orc.items.size, 0);
+  assert.equal(s.hero.itemTypes.condition.length, 0);
+});
+
 test('undo data written by the previous version still works', async () => {
   const s = cast(), c = s.hero.add(F.condition('prone')), f = s.hero.add(F.condition('frightened', 3));
   await process(s.send({outcome: 'failure', isReroll: true, pf2e: {[ID]: {addedItems: [c.id], updateConditions: [{id: f.id, value: 1}]}}}));
