@@ -10852,7 +10852,13 @@ function protectUpdatedCondition(item2, change) {
   const incoming = change["system.value.value"] ?? change.system?.value?.value;
   const current = Number(item2._source.system.value.value);
   if (typeof incoming !== "number" || incoming <= current) return;
-  if (incoming - 1 <= current) return false;
+  if (incoming - 1 <= current) {
+    const others = Object.keys(foundry.utils.flattenObject(change)).filter((k) => k !== "_id" && k !== "system.value.value");
+    if (!others.length) return false;
+    if (Object.hasOwn(change, "system.value.value")) delete change["system.value.value"];
+    else delete change.system.value.value;
+    return;
+  }
   if (Object.hasOwn(change, "system.value.value")) change["system.value.value"] = incoming - 1;
   else change.system.value.value = incoming - 1;
 }

@@ -182,3 +182,15 @@ test('Refocus stops at the maximum', async () => {
   await mod.refocus({}, mm);
   assert.equal(hero.system.resources.focus.value, 2);
 });
+
+test('Eternal Legend: the other changes of an update are kept', async () => {
+  const old = game.settings.get(ID, 'rulesV3'), hero = new Actor({name: 'Hero', items: [{type: 'feat', slug: 'eternal-legend-dedication'}]}), item = hero.add(condition('clumsy', 1));
+  hero.flags.world = {eternalLegendChoice: {condition: 'clumsy'}};
+  await game.settings.set(ID, 'rulesV3', {...old, mauMythic_legend: {isActive: true, baseRules: [], complexRules: [], handlerRules: []}});
+  try {
+    assert.equal(mod.protectedCondition(hero), 'clumsy');
+    const change = {system: {value: {value: 2}, note: 'kept'}};
+    assert.notEqual(mod.protectUpdatedCondition(item, change), false); assert.deepEqual(change, {system: {value: {}, note: 'kept'}});
+    assert.equal(mod.protectUpdatedCondition(item, {system: {value: {value: 2}}}), false);
+  } finally { await game.settings.set(ID, 'rulesV3', old); }
+});
