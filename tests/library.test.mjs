@@ -20,6 +20,12 @@ test('every trigger and target in the rules is one the script knows', () => {
   assert.deepEqual(all.filter(x => x.kind === 'baseRules' && !mod.BASE_RULE_TARGET_HANDLERS[x.r.target]).map(x => [x.g.name, x.r.target]), []);
 });
 
+test('every compendium link in rules and script exists in pf2e 8.7 or this module', () => {
+  const links = new Set(`${JSON.stringify(config.groups)}${source}`.match(/Compendium\.(?:pf2e|muertes-automations)\.[\w-]+\.(?:Item\.|Macro\.)?[A-Za-z0-9]{16}\b/g));
+  assert.ok(links.size > 1000);
+  assert.deepEqual([...links].filter(u => !exists(u)), []);
+});
+
 // Dirge of Doom has no pf2e effect; its rule uses the one from PF2e Workbench when that module is installed.
 const optional = x => x.r.value.startsWith('Compendium.xdy-pf2e-workbench.');
 test('rules that give an effect link to an effect', () => {
