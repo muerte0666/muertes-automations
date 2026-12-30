@@ -21,8 +21,8 @@ var Hooks = {
     });
   },
   off: /* @__PURE__ */ __name((...args) => globalThis.Hooks.off(...args), "off"),
-  call: /* @__PURE__ */ __name((...args) => runtime.enabled && globalThis.Hooks.call(...args), "call"),
-  callAll: /* @__PURE__ */ __name((...args) => runtime.enabled && globalThis.Hooks.callAll(...args), "callAll")
+  call: /* @__PURE__ */ __name((...args) => runtime.enabled ? globalThis.Hooks.call(...args) : void 0, "call"),
+  callAll: /* @__PURE__ */ __name((...args) => runtime.enabled ? globalThis.Hooks.callAll(...args) : void 0, "callAll")
 };
 
 // current/scripts/conflicts.js
@@ -14329,6 +14329,7 @@ __name(effectHagBloodMagic, "effectHagBloodMagic");
 
 // .build/rules/src/hooks/override/checkCall.ts
 function checkCall(wrapped, ...args) {
+  if (!runtime.enabled) return wrapped(...args);
   const context = args[1];
   const check = args[0];
   if (!context) return wrapped(...args);
@@ -14638,6 +14639,7 @@ __name(drawConnection, "drawConnection");
 
 // .build/rules/src/hooks/override/castSpell.ts
 function castSpell(wrapped, ...args) {
+  if (!runtime.enabled) return wrapped(...args);
   const spell2 = args[0];
   const data = args[1];
   if (spell2?.type === "spell" && ["extend-boost", "fortissimo-composition", "lingering-composition"].includes(spell2?.slug)) {

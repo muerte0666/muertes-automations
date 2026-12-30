@@ -15,6 +15,6 @@ export const Hooks = {
     });
   },
   off: (...args) => globalThis.Hooks.off(...args),
-  call: (...args) => runtime.enabled && globalThis.Hooks.call(...args),
-  callAll: (...args) => runtime.enabled && globalThis.Hooks.callAll(...args)
+  call: (...args) => runtime.enabled ? globalThis.Hooks.call(...args) : undefined,
+  callAll: (...args) => runtime.enabled ? globalThis.Hooks.callAll(...args) : undefined
 };

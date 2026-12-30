@@ -37,3 +37,10 @@ test('a listener that fails does not stop the ones after it', async () => {
     assert.deepEqual(seen, [hook]);
   }
 });
+
+test('a switched-off automation leaves rolls and spells alone', () => {
+  F.settingsStore.set(`${ID}.hiddenTokenBlindRoll`, true); mod.runtime.enabled = false;
+  const context = {type: 'skill-check', options: new Set(), token: {hidden: true}}, spell = {consume: true};
+  mod.checkCall(() => {}, {}, context); mod.castSpell(() => {}, {type: 'spell', slug: 'lingering-composition'}, spell);
+  assert.deepEqual([context.messageMode, spell.consume], [undefined, true]);
+});
