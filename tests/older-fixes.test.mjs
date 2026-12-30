@@ -228,3 +228,12 @@ test('six psychic feats and spells have a rule', () => {
   for (const [name, ...options] of [['Psychic Rapport', 'feat:psychic-rapport', 'origin:item:trait:mental'], ['Emotional Surge', 'origin:item:emotional-surge'], ['Psi Strikes', 'origin:item:psi-strikes'], ['Glimpse Weakness', 'origin:item:glimpse-weakness'], ['Thermal Stasis', 'origin:item:thermal-stasis'], ['Ghostly Shift', 'origin:item:ghostly-shift']])
     assert.equal(rulesFor(name, options).length, 1, name);
 });
+
+test('the target choice has its texts in every language', () => {
+  const dir = new URL('../languages/', import.meta.url);
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+    const texts = JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'));
+    for (const key of ['SelectTarget', 'Select', 'Cancel']) assert.ok(texts[ID]?.UI?.[key] ?? texts[`${ID}.UI.${key}`], `${file}: ${key}`);
+  }
+  assert.doesNotMatch(F.source, /patreon-v3\.(UI|Messages)/);
+});

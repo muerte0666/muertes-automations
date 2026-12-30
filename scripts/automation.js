@@ -12600,7 +12600,7 @@ async function wardingStatuetteAttack(rule, mm) {
   }, {});
   const options2 = tokens.map((t7) => `<option value="${t7.uuid}">${t7.name}</option>`).join("");
   const { data } = await foundry.applications.api.DialogV2.wait({
-    window: { title: game.i18n.localize("patreon-v3.Messages.SelectTarget") },
+    window: { title: game.i18n.localize("muertes-automations.UI.SelectTarget") },
     content: `
                     <select id="fob1" autofocus style="height: 50px; max-width: 100%">
                         ${options2}
@@ -12608,7 +12608,7 @@ async function wardingStatuetteAttack(rule, mm) {
                 `,
     buttons: [{
       action: "ok",
-      label: game.i18n.localize("patreon-v3.UI.Select"),
+      label: game.i18n.localize("muertes-automations.UI.Select"),
       icon: "<i class='fa-solid fa-hand-fist'></i>",
       callback: /* @__PURE__ */ __name((event2, button, form) => {
         const select = form.element.querySelector("#fob1");
@@ -12618,7 +12618,7 @@ async function wardingStatuetteAttack(rule, mm) {
       }, "callback")
     }, {
       action: "cancel",
-      label: game.i18n.localize("patreon-v3.UI.Cancel"),
+      label: game.i18n.localize("muertes-automations.UI.Cancel"),
       icon: "<i class='fa-solid fa-ban'></i>"
     }],
     default: "ok"

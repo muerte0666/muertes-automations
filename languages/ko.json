@@ -98,6 +98,11 @@
       "showEffectRelationship.choices.always": "효과 관계를 항상 표시",
       "incapacitation.name": "무력화 모드",
       "incapacitation.hint": ""
+    },
+    "UI": {
+      "SelectTarget": "대상 선택",
+      "Select": "선택",
+      "Cancel": "취소"
     }
   }
 }

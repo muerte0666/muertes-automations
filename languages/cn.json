@@ -98,6 +98,11 @@
       "showEffectRelationship.choices.always": "始终显示效果关系",
       "incapacitation.name": "失能模式",
       "incapacitation.hint": " "
+    },
+    "UI": {
+      "SelectTarget": "选择目标",
+      "Select": "选择",
+      "Cancel": "取消"
     }
   }
 }

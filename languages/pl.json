@@ -98,6 +98,11 @@
       "showEffectRelationship.choices.always": "Zawsze pokazuj relacje między efektami",
       "incapacitation.name": "Tryb obezwładnienia",
       "incapacitation.hint": ""
+    },
+    "UI": {
+      "SelectTarget": "Wybierz cel",
+      "Select": "Wybierz",
+      "Cancel": "Anuluj"
     }
   }
 }
