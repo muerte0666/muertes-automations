@@ -158,3 +158,13 @@ test('bonus damage of a critical specialization points at its target for PF2e To
   try { await mod.handleAddDamage(mm, ot, 20, 3, 'fire'); } finally { Roll.prototype.toMessage = toMessage; }
   assert.deepEqual(data.flags['pf2e-toolbelt'], {targetHelper: {targets: [ot.uuid]}});
 });
+
+test('flat checks: applied damage makes a confused creature check, a skill check is no attack', () => {
+  F.settingsStore.set(`${ID}.flatCheck`, 'all');
+  const {hero, orc, ot} = fight(); hero.add(condition('confused')); orc.add(condition('concealed'));
+  mod.flatPreCreateChatMessage(message({actor: hero, type: 'damage-taken', pf2e: {appliedDamage: {uuid: hero.uuid, updates: []}}}), {}, {}, gm.id);
+  assert.equal(chats().length, 1);
+  log.length = 0;
+  mod.flatAttackPreCreateChatMessage(Object.assign(message({actor: hero, target: ot, type: 'saving-throw', options: ['attack'], domains: ['all']}), {isCheckRoll: true}), {}, {}, gm.id);
+  assert.equal(chats().length, 0);
+});

@@ -16115,7 +16115,7 @@ function isSpellCard(message) {
   return triggerType(message) === "spell-cast";
 }
 __name(isSpellCard, "isSpellCard");
-var correctTypes = ["postInfo", "spell-cast", "taken-damage"];
+var correctTypes = ["postInfo", "spell-cast", "damage-taken"];
 function flatPreCreateChatMessage(message, data, options2, userId) {
   if (!correctTypes.includes(triggerType(message))) {
     return;
@@ -16417,7 +16417,7 @@ function flatAttackPreCreateChatMessage(message, data, options2, userId) {
   if (message.actor?.isOfType("hazard")) {
     return;
   }
-  if (triggerType(message) !== "attack-roll" && !(triggerType(message) !== "skill-check" && hasOption(message, "attack"))) {
+  if (!(triggerType(message) === "attack-roll" || triggerType(message) === "skill-check" && hasOption(message, "attack"))) {
     return;
   }
   if (!(message.target && message.isCheckRoll)) {
