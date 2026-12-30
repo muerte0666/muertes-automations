@@ -71,4 +71,14 @@ test('the sustain reminder of a hidden creature goes to the GM only, and names a
   }
 });
 
+test('Suffocating: death removes the effect and nothing touches it afterwards', async () => {
+  for (const [degree, expected] of [[0, ['delete']], [1, ['update']], [2, ['update']]]) {
+    F.reset();
+    const {hero, mm} = fight(), effect = hero.add({name: 'Effect: Suffocating', slug: 'effect-suffocating', system: {badge: {value: 2}}});
+    hero.saves = {fortitude: {roll: async () => ({degreeOfSuccess: degree})}};
+    await mod.suffocatingEndTurn({}, mm); await settle();
+    assert.deepEqual(log.filter(l => l[2] === effect.slug).map(l => l[0]), expected);
+  }
+});
+
 const flat = (name, msg) => mod.moduleHooks.preCreateChatMessage.find(h => h.constructor.name === name).listen(msg, {}, {}, game.user.id);

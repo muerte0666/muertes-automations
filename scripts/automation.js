@@ -12514,9 +12514,10 @@ async function suffocatingEndTurn(rule, mm) {
       },
       user: game.user.id,
       speaker: ChatMessage.getSpeaker(),
-      content: `${ef.actor.name} is dead`
+      content: `${popupEscape(ef.actor.name)} is dead`
     });
-    ef.delete();
+    await ef.delete();
+    return;
   } else if (result?.degreeOfSuccess === 1) {
     const roll = new GlobalNamespace.DamageRoll(`${damageCount}d10`);
     await roll.evaluate();
