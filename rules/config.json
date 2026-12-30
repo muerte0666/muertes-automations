@@ -21857,7 +21857,7 @@
           "type": "handler",
           "triggerType": "spell-cast",
           "predicate": [
-            "item:infectious_enthusiasm"
+            "item:infectious-enthusiasm"
           ],
           "selectors": [],
           "target": "None",

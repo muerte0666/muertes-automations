@@ -160,3 +160,10 @@ test('the GM keeps note of what a player\'s roll added, so that a reroll can tak
   assert.doesNotThrow(() => mod.validateRemotePayload(type, payload));
   assert.doesNotThrow(() => mod.validateRemotePayload(type, {actorId: orc.uuid, itemData: {}}));
 });
+
+test('rules ask for items by a name that pf2e can produce', () => {
+  // pf2e slugs have no underscores, so "item:infectious_enthusiasm" never matches.
+  const all = F.config.groups.flatMap(g => ['baseRules', 'complexRules', 'handlerRules'].flatMap(k => (g[k] ?? []).map(r => [g.name, JSON.stringify(r.predicate)])));
+  assert.deepEqual(all.filter(([, p]) => /"(?:[a-z]+:)*item:(?:slug:)?[a-z-]*_/.test(p)), []);
+  assert.doesNotMatch(F.source, /"item:[a-z-]+_[a-z_-]+"/);
+});

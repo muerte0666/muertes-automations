@@ -9809,7 +9809,7 @@ var path23 = ["Spells", "1st Rank", "Infectious Enthusiasm"];
 var actions22 = [
   {
     trigger: "spell-cast",
-    predicate: ["item:infectious_enthusiasm"],
+    predicate: ["item:infectious-enthusiasm"],
     process: /* @__PURE__ */ __name(async (data) => {
       if (!data.speaker) return;
       if (!data.item?.isOfType("spell")) return;
