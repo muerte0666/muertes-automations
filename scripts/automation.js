@@ -1549,8 +1549,8 @@ async function addItemToActor(actor, itemData, messageId) {
   let res = await actor.createEmbeddedDocuments("Item", [itemData]);
   if (res && messageId) {
     let mes = game.messages.get(messageId);
-    let oldData = mes.getFlag("pf2e", "moduleName")?.addedItems || [];
-    updateMessageFlags(game.messages.get(messageId), {
+    let oldData = mes?.getFlag("pf2e", moduleName)?.addedItems || [];
+    if (mes) updateMessageFlags(mes, {
       "pf2e": {
         [moduleName]: {
           addedItems: oldData.concat(res.map((item2) => item2.id))
@@ -1648,7 +1648,7 @@ function increaseBadgeEffect(actor, effect3) {
     return;
   }
   if (!actor?.canUserModify(game.user, "update")) {
-    executeAsGM(DECREASE_EFFECT_SOCKET_TYPE, { actorId: actor.uuid, effect: effect3 });
+    executeAsGM(INCREASE_EFFECT_SOCKET_TYPE, { actorId: actor.uuid, effect: effect3 });
     return;
   }
   actor.itemTypes.effect.find((e10) => e10.sourceId === effect3)?.increase();
@@ -1774,6 +1774,7 @@ function sendGMNotification(content) {
 }
 __name(sendGMNotification, "sendGMNotification");
 function updateItem(item2, data) {
+  if (!item2) return;
   if (!item2.canUserModify(game.user, "update")) {
     executeAsGM(UPDATE_ITEM_SOCKET_TYPE, { itemId: item2.uuid, data });
     return;
@@ -1793,6 +1794,7 @@ function deleteItem(item2) {
 }
 __name(deleteItem, "deleteItem");
 function changeCarryTypeToWorn(item2) {
+  if (!item2?.actor) return;
   if (!item2.actor?.canUserModify(game.user, "update")) {
     executeAsGM(CHANGE_CARRY_TYPE_TO_WORN_SOCKET_TYPE, { itemId: item2.uuid });
     return;
@@ -1801,6 +1803,7 @@ function changeCarryTypeToWorn(item2) {
 }
 __name(changeCarryTypeToWorn, "changeCarryTypeToWorn");
 function updateMessageContent(message, content) {
+  if (!message) return;
   if (!isActiveGM()) {
     executeAsGM(UPDATE_MESSAGE_CONTENT_SOCKET_TYPE, { messageId: message.id, content });
     return;
@@ -1887,6 +1890,7 @@ async function createItemObjectUuid(uuid4, mm, rule) {
   let obj = await fromUuid(uuid4);
   if (!obj) {
     console.warn(`Cannot create item object with id "${uuid4}"`);
+    return;
   }
   obj = obj.toObject();
   if (mm.itemLvl) {

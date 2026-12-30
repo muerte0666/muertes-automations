@@ -93,3 +93,13 @@ test('Life Link: a card moves its Hit Points once, and not beyond the limits', a
   await clicks[0]({});
   assert.deepEqual([orc.system.attributes.hp.value, hero.system.attributes.hp.value], [20, 10]);
 });
+
+test('requests to the GM: a deleted message or item is no error, and raising an effect is not lowering it', async () => {
+  const {hero, orc} = fight();
+  await mod.addItemToActor(hero, {type: 'effect', name: 'X', system: {slug: 'x', rules: []}}, 'gone');
+  assert.doesNotThrow(() => { mod.updateItem(undefined, {}); mod.changeCarryTypeToWorn(undefined); mod.updateMessageContent(undefined, ''); });
+  assert.equal(await mod.createItemObjectUuid('Compendium.pf2e.spell-effects.Item.gone000000000000', {}), undefined);
+  game.user = player; emitted.length = 0;
+  mod.increaseBadgeEffect(orc, 'x'); await settle();
+  assert.match(JSON.stringify(emitted), /increase/i); assert.doesNotMatch(JSON.stringify(emitted), /decrease/i);
+});
