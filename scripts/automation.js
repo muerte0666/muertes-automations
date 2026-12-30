@@ -2692,22 +2692,12 @@ function isFastHealing(chatMessage) {
 __name(isFastHealing, "isFastHealing");
 var SHIELD_BLOCK_REGEX;
 function isShieldBlock(chatMessage) {
-  SHIELD_BLOCK_REGEX ??= [
-    new RegExp(
-      game.i18n.localize("PF2E.Actor.ApplyDamage.DamagedForNShield", {
-        actor: "(.*)",
-        absorbedDamage: "([0-9]*)",
-        hpDamage: "([0-9]*)"
-      }).replace("<actor>", '<span class="target-name">').replace("</actor>", "</span>")
-    ),
-    new RegExp(
-      game.i18n.localize("PF2E.Actor.ApplyDamage.ShieldAbsorbsAll", {
-        actor: "(.*)",
-        absorbedDamage: "([0-9]*)",
-        hpDamage: "([0-9]*)"
-      }).replace("<actor>", '<span class="target-name">').replace("</actor>", "</span>")
-    )
-  ];
+  const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const build = (key) => {
+    const text = game.i18n.format(key, { actor: "@@A@@", absorbedDamage: "@@B@@", hpDamage: "@@C@@" }).replace("<actor>", '<span class="target-name">').replace("</actor>", "</span>");
+    return new RegExp(escapeRe(text).replaceAll("@@A@@", "(.*)").replaceAll("@@B@@", "([0-9]*)").replaceAll("@@C@@", "([0-9]*)"));
+  };
+  SHIELD_BLOCK_REGEX ??= [build("PF2E.Actor.ApplyDamage.DamagedForNShield"), build("PF2E.Actor.ApplyDamage.ShieldAbsorbsAll")];
   return SHIELD_BLOCK_REGEX.some((value) => value.test(chatMessage.content));
 }
 __name(isShieldBlock, "isShieldBlock");

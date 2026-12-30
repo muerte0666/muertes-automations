@@ -21,6 +21,15 @@ const rulesFor = (name, options, trigger) => { const g = group(name); return [..
 const hookOf = (list, name) => mod.moduleHooks[list].find(h => h.constructor.name === name);
 
 // First, because the script builds its patterns once.
+test('a shield block is recognised by the text of pf2e', () => {
+  const {localize, format} = game.i18n, text = '<actor>{actor}</actor> takes {hpDamage} damage (shield absorbs {absorbedDamage}).';
+  game.i18n.localize = key => /NShield|AbsorbsAll/.test(key) ? text : key;
+  game.i18n.format = (key, data) => game.i18n.localize(key).replace(/\{(\w+)\}/g, (_m, k) => data?.[k] ?? '');
+  try {
+    assert.equal(mod.isShieldBlock({content: '<span class="target-name">Hero</span> takes 4 damage (shield absorbs 5).'}), true);
+    assert.equal(mod.isShieldBlock({content: '<span class="target-name">Hero</span> takes 4 damage.'}), false);
+  } finally { Object.assign(game.i18n, {localize, format}); }
+});
 
 test('an effect keeps its source, so that it is found again', async () => {
   const uuid = 'Compendium.pf2e.spell-effects.Item.Jemq5UknGdMO7b73', item = new Item({type: 'effect', name: 'X', flags: {core: {sourceId: uuid}}, system: {slug: 'x'}}, new Actor({name: 'Hero'}));
