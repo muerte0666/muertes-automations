@@ -13166,7 +13166,7 @@ function handleRollDefDice(r2) {
     for (const rr of r2.term.operands) {
       handleRollDefDice(rr);
     }
-  } else if (r2 instanceof Die) {
+  } else if (typeof r2.faces === "number") {
     r2._evaluated = true;
     r2.results = r2.results.map((q) => {
       return { result: Math.ceil(r2.faces / 2 + 1), active: q.active };
