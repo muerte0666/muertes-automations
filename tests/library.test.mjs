@@ -32,6 +32,16 @@ test('conditions in rules are real conditions', () => {
   assert.deepEqual(given.filter(([, c]) => !Object.hasOwn(CONFIG.PF2E.conditionTypes, c.split(' ')[0]) && !['confused', 'controlled', 'deafened', 'encumbered', 'fascinated', 'observed', 'petrified', 'quickened', 'broken'].includes(c.split(' ')[0])), []);
 });
 
+test('rules ask for the current names of the effects they place', () => {
+  // Effects placed by the bundled rules and handlers; the roll option is the slug without its prefix.
+  const names = new Set(Object.values(documents).filter(d => d.type === 'effect').map(d => (d.system.slug ?? '').replace(/^(?:[a-z]+-)?(?:effect|stance)-/, '')));
+  for (const outdated of ['aura-bless', 'shield-amp']) {
+    assert.ok(!names.has(outdated));
+    assert.deepEqual(all.filter(x => JSON.stringify(x.r.predicate).includes(`self:effect:${outdated}"`)).map(x => x.g.name), []);
+  }
+  assert.ok(names.has('bless') && names.has('shield-amped'));
+});
+
 test('predicates use known operators only', () => {
   for (const {g, r} of all) assert.doesNotThrow(() => F.matches(r.predicate, []), g.name);
 });
