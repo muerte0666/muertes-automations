@@ -82,3 +82,18 @@ test('a broken library file is refused', () => {
   const g = config.groups[0];
   for (const bad of [{}, [null], [{...g, uuid: '__proto__'}], [g, g], [{...g, name: ' '}], [{...g, isActive: 1}], [{...g, group: 'toString'}], [{...g, baseRules: [{}]}], [{...g, handlerRules: [{triggerType: 'use', predicate: []}]}]]) assert.throws(() => validateLibrary(bad));
 });
+
+test('self-test: reports nothing on this library, quickly, and names what is missing', async () => {
+  const real = globalThis.fromUuid; let open = 0, most = 0, calls = 0;
+  globalThis.fromUuid = async u => { calls++; most = Math.max(most, ++open); await new Promise(r => setTimeout(r, 1)); open--; return real(u); };
+  try {
+    let report = await mod.runSelfTest();
+    assert.deepEqual([report.missingUuids, report.missingHandlers, report.errors], [[], [], []]);
+    assert.ok(calls < 1300, `${calls} lookups: old rule versions are not checked`);
+    assert.ok(most > 1 && most <= 50, `${most} at a time`);
+    globalThis.fromUuid = async u => u === config.groups.flatMap(g => g.baseRules)[0].value ? null : real(u);
+    report = await mod.runSelfTest();
+    assert.equal(report.missingUuids.length, 1);
+    assert.match(dialogs.at(-1).window.title, /problems/);
+  } finally { globalThis.fromUuid = real; }
+});

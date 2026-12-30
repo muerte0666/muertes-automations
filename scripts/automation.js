@@ -10886,18 +10886,17 @@ async function runSelfTest() {
   try {
     const response = await fetch(`modules/${ID}/rules/config.json`);
     if (!response.ok) throw new Error("rules/config.json could not be loaded");
-    const text = await response.text();
-    const config2 = JSON.parse(text);
+    const config2 = await response.json();
     report.groups = config2.groups.length;
-    const uuids = [...new Set(text.match(/Compendium.[A-Za-z0-9_.-]+?.(?:Item|Actor|JournalEntry|Macro).[A-Za-z0-9]+/g) ?? [])];
-    for (const uuid4 of uuids) {
-      report.uuids++;
-      let found = null;
-      try {
-        found = await fromUuid(uuid4);
-      } catch {
-      }
-      if (!found) report.missingUuids.push(uuid4);
+    // Only rules in use: previousDefaults repeats hundreds of retired links. Links into modules that are not installed are optional.
+    const installed = /* @__PURE__ */ __name((uuid4) => uuid4.startsWith("Compendium.pf2e.") || game.modules.get(uuid4.split(".")[1])?.active, "installed");
+    const uuids = [...new Set(JSON.stringify(config2.groups).match(/Compendium\.[\w-]+\.[\w-]+\.(?:Item|Actor|JournalEntry|Macro)\.\w+/g) ?? [])].filter(installed);
+    report.uuids = uuids.length;
+    const batch = 40;
+    for (let i2 = 0; i2 < uuids.length; i2 += batch) {
+      const part = uuids.slice(i2, i2 + batch);
+      const found = await Promise.all(part.map((uuid4) => fromUuid(uuid4).catch(() => null)));
+      report.missingUuids.push(...part.filter((_uuid, index) => !found[index]));
     }
     const handlerValues = /* @__PURE__ */ new Set();
     for (const g of config2.groups) for (const r2 of g.handlerRules ?? []) handlerValues.add(r2.value);
