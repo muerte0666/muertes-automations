@@ -113,3 +113,11 @@ test('handlers stop quietly when a target, a weapon or a spellcaster is missing'
   assert.equal(dialogs.length, 0);
   assert.ok(log.some(l => l[0] === 'notify' && /at least 2 weapons/.test(l[1])));
 });
+
+test('a combatant without an actor or a token causes no error', async () => {
+  const {hero, ht} = fight(); hero.add(condition('frightened', 2));
+  const nobody = {actor: null, token: null}, encounter = {turns: [nobody, {actor: hero, token: ht}], combatants: []}; game.combat = encounter; errors.length = 0;
+  await F.fire('preCreateCombatant', {...nobody, updateSource() {}});
+  await F.fire('pf2e.endTurn', {actor: hero, token: ht}, encounter, gm.id); await settle();
+  assert.deepEqual(errors, []);
+});

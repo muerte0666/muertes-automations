@@ -11475,7 +11475,7 @@ async function decreaseFrightenedValue(combatant, encounter) {
     console.log("Frightened condition not decreased - Bogeyman Breath");
     return;
   }
-  const runes = encounter.turns.filter((c) => c.actor.isEnemyOf(actor)).filter((c) => distanceIsCorrect(c.token, combatant.token, 30)).filter((c) => !CONFIG.Canvas.polygonBackends.move.testCollision(c.token.center, combatant.token.center, {
+  const runes = encounter.turns.filter((c) => c.actor?.isEnemyOf(actor)).filter((c) => distanceIsCorrect(c.token, combatant.token, 30)).filter((c) => !CONFIG.Canvas.polygonBackends.move.testCollision(c.token.center, combatant.token.center, {
     type: "sight",
     mode: "any"
   })).map((c) => c.actor.itemTypes.armor.find((a2) => a2.isEquipped && (a2.isInvested || c.actor.isOfType("npc")))).filter((b) => !!b).map((a2) => {
@@ -15994,7 +15994,7 @@ var AvoidNoticeRollPreCreateCombatantHook = class {
     __name(this, "AvoidNoticeRollPreCreateCombatantHook");
   }
   listen(combatant) {
-    const roll = combatant.actor.itemTypes.effect.find((a2) => a2.slug === "action-effect-avoid-notice")?.getFlag(moduleName, "roll");
+    const roll = combatant.actor?.itemTypes.effect.find((a2) => a2.slug === "action-effect-avoid-notice")?.getFlag(moduleName, "roll");
     if (roll) {
       combatant.actor.update({ "system.initiative.statistic": "stealth" });
     }
@@ -16799,7 +16799,7 @@ Hooks.on("pf2e.endTurn", async (combatant, encounter, userId) => {
     if (!effects.length) {
       return;
     }
-    combatant.token.object.setTarget(true, { releaseOthers: true });
+    combatant.token?.object?.setTarget(true, { releaseOthers: true });
     for (const a1 of effects.map((a2) => a2.flags[moduleName].rollEffect.item)) {
       (await fromUuid(a1))?.toMessage();
     }
