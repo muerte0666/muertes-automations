@@ -16926,11 +16926,12 @@ Hooks.on("pf2e.restForTheNight", async (actor) => {
   await actor.update({ "system.exploration": [] });
 });
 Hooks.on("renderAbstractSidebarTab", async (enc) => {
-  if (enc?.id !== "combat") {
+  // Only parts of the tracker are redrawn, so the button may still be there.
+  if (enc?.id !== "combat" || enc.element.querySelector(".mau-skill-initiative")) {
     return;
   }
   const clear = foundry.utils.parseHTML(`
-        <a class="combat-button combat-control" data-tooltip="Roll With specific skill" role="button">
+        <a class="combat-button combat-control mau-skill-initiative" data-tooltip="Roll With specific skill" role="button">
                 <i class="fas fa-user-tag"></i>
             </a>`);
   clear.addEventListener("click", (e10) => {

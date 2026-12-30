@@ -129,3 +129,13 @@ test('flat checks: a whispered action does not give itself away', () => {
     assert.doesNotMatch(chat.content, /<b>x/);
   }
 });
+
+test('the combat tracker gets its skill initiative button once', async () => {
+  const parse = foundry.utils.parseHTML, buttons = [];
+  foundry.utils.parseHTML = html => ({html, addEventListener() {}});
+  try {
+    const enc = {id: 'combat', element: {querySelector: s => s.includes('COMBAT.RollNPC') ? {insertAdjacentElement: (_p, b) => buttons.push(b)} : buttons.find(b => b.html.includes(s.replace(/^\./, ''))) ?? null}};
+    await F.fire('renderAbstractSidebarTab', enc); await F.fire('renderAbstractSidebarTab', enc);
+  } finally { foundry.utils.parseHTML = parse; }
+  assert.equal(buttons.length, 1);
+});
