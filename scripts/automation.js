@@ -8883,6 +8883,15 @@ var Socket = class {
       }) ?? [];
     }
     if (conditionSlug === "persistent-damage" && persistent === void 0) return [];
+    if (conditionSlug !== "persistent-damage") {
+      const existing = actor.itemTypes.condition.find((c) => c.slug === conditionSlug && !c.isLocked && typeof c.value === "number");
+      if (existing) {
+        const wanted = value ?? 1;
+        const previous = existing.toObject();
+        if (wanted > existing.value) await game.pf2e.ConditionManager.updateConditionValue(existing.id, actor, wanted);
+        return [{ actor: actor.uuid, id: existing.id, source: previous }];
+      }
+    }
     const conditionSource = game.pf2e.ConditionManager.getCondition(conditionSlug).toObject();
     const conditionValue = e5(conditionSource.system.value.value) ? Math.clamp(conditionSource.system.value.value, value ?? 1, Number.MAX_SAFE_INTEGER) : null;
     conditionSource.system.value.value = conditionValue;
@@ -8909,7 +8918,11 @@ var Socket = class {
     const conditions2 = actor.itemTypes.condition.filter((c) => c.slug === conditionSlug && !c.isLocked);
     const conditionSources = conditions2.map((c) => ({ actor: actor.uuid, id: c.id, source: c.toObject() }));
     for (const condition of conditions2) {
-      await condition.delete();
+      try {
+        await condition.delete();
+      } catch (error) {
+        console.error("Muerte's Automation | could not remove condition", error);
+      }
     }
     return conditionSources;
   }

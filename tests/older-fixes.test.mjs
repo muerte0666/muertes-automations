@@ -56,3 +56,11 @@ test('Tangle Vine and Deep Sight have one rule for every rank', () => {
     if (rank >= 3) assert.equal(rulesFor('Deep Sight', ['item:deep-sight', `item:rank:${rank}`]).length, 1, `Deep Sight, rank ${rank}`);
   }
 });
+
+test('a condition that is there already is raised, not added again', async () => {
+  for (const [value, expected] of [[1, 2], [3, 3]]) {
+    const orc = new Actor({name: 'Orc', type: 'npc', items: [condition('clumsy', 2)]});
+    await game.mau.effects.addCondition(orc, 'clumsy', {value});
+    assert.deepEqual(orc.itemTypes.condition.map(c => c.value), [expected]);
+  }
+});
