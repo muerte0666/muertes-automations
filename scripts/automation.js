@@ -14404,7 +14404,8 @@ async function bloodlines(rule, mm) {
 __name(bloodlines, "bloodlines");
 async function effectHagBloodMagic(rule, mm) {
   const eff = getEffectBySourceId(mm.mainActor, "Compendium.pf2e.feat-effects.Item.6fb15XuSV4TNuVAT");
-  ui.notifications.info(`${mm.mainActor} has Effect: Hag Blood Magic. Attacker should take ${eff.level} damage`);
+  if (!eff) return;
+  ui.notifications.info(`${mm.mainActor.name} has Effect: Hag Blood Magic. Attacker should take ${eff.level} damage`);
   deleteItem(eff);
 }
 __name(effectHagBloodMagic, "effectHagBloodMagic");

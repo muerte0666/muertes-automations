@@ -23,6 +23,25 @@ const run = async (name, mm, rule = {}) => { await handlers[name](mod.HandlerRul
 
 const unhandled = [];
 process.on('unhandledRejection', e => unhandled.push(e.stack));
+for (const [label, options] of Object.entries({
+  'every dialog closed with the X': {ok: false},
+  'nobody targeted': {target: false},
+  'an actor without a token': {hasToken: false}
+})) test(`no handler of the bundled rules crashes with ${label}`, async () => {
+  const failures = [];
+  for (const rule of new Map(rules.map(r => [r.value, r])).values()) {
+    const needsTarget = JSON.stringify(rule.predicate).includes('"target');
+    if (options.target === false && needsTarget) continue;
+    F.reset(); unhandled.length = 0;
+    if (options.ok) { answer.wait = F.pressOk; answer.confirm = true; }
+    const {mm} = setup({trigger: rule.triggerType, ...options});
+    if (options.ok && rule.value === 'mau.collectRemnant') continue;
+    try { await handlers[rule.value](mod.HandlerRule.fromObj(rule), mm); } catch (e) { failures.push(`${rule.value}: ${e.message}`); }
+    await settle();
+    failures.push(...[...unhandled, ...errors].map(e => `${rule.value}: ${e.split('\n')[0]}`));
+  }
+  assert.deepEqual(failures, []);
+});
 
 test('Dehydrate and Petrify put their effect on the creature that failed', async () => {
   for (const [name, slug] of [['dehydrateEffect', 'effect-dehydrate'], ['petrifyEffect', 'effect-petrify-failure']]) {
@@ -76,6 +95,12 @@ test('Shield: blocking uses up the cantrip and leaves the immunity', async () =>
   await run('deleteShieldEffect', s.mm);
   assert.ok(log.some(l => l[0] === 'delete' && l[2] === 'spell-effect-shield'));
   assert.equal(created('Hero').length, 1);
+});
+
+test('Hag Blood Magic names the character', async () => {
+  const s = setup({heroItems: [{slug: 'effect-hag-blood-magic', _stats: {compendiumSource: 'Compendium.pf2e.feat-effects.Item.6fb15XuSV4TNuVAT'}, system: {level: {value: 3}}}]});
+  await run('effectHagBloodMagic', s.mm);
+  assert.match(log.find(l => l[0] === 'notify')[1], /^Hero has .* 3 damage/);
 });
 
 test('Demoralize: frightened, a day of immunity, and nothing against mindless creatures', async () => {
